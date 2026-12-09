@@ -3,24 +3,35 @@
 
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f6f6f8, #0f0f13);
-  --card: light-dark(#ffffff, #1b1b22);
-  --ink: light-dark(#17171c, #f2f2f6);
-  --mute: light-dark(#6b6b78, #a3a3b2);
-  --line: light-dark(#e7e7ee, #2c2c36);
-  --a: light-dark(#4f4fd8, #8f8fff);
-  --aS: light-dark(#ececfd, #25254a);
-  --f: light-dark(#e5533a, #ff8a72);
-  --fS: light-dark(#fdebe7, #45231d);
+  --bg: light-dark(rgba(240, 242, 252, .85), rgba(30, 24, 58, .85));
+  --card: light-dark(rgba(255, 255, 255, .84), rgba(20, 16, 42, .80));
+  --ink: light-dark(#141428, #f2f0fa);
+  --mute: light-dark(#5d5f78, #b3adc9);
+  --line: light-dark(rgba(60, 70, 140, .14), rgba(255, 255, 255, .12));
+  --a: light-dark(#2f5fe0, #7ea2ff);
+  --aS: light-dark(#e3ebff, #1e2b5c);
+  --f: light-dark(#7c3fd6, #b48cff);
+  --fS: light-dark(#efe6fd, #352256);
   --ok: light-dark(#1f8a55, #5fd49a);
   --warn: light-dark(#b26a00, #f3b55a);
   --bad: light-dark(#c62f3f, #ff7381);
+  --kopf: #ffffff;
+}
+
+/* Festes Hintergrundbild: Morgendämmerung im hellen, Sternennacht im dunklen Modus.
+   Als eigene, fest stehende Ebene, weil iPhones „background-attachment: fixed“ nicht können. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: #2f5fe0 url("../img/hintergrund.webp") center / cover no-repeat;
+}
+@media (prefers-color-scheme: dark) {
+  body::before { background: #120d33 url("../img/hintergrund-dunkel.webp") center / cover no-repeat; }
 }
 
 * { box-sizing: border-box; min-width: 0; }
 body {
   margin: 0;
-  background: var(--bg);
+  background: #1a1440;
   color: var(--ink);
   font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   overflow-x: clip;
@@ -39,11 +50,11 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
   padding: calc(env(safe-area-inset-top) + 8px) 16px calc(96px + env(safe-area-inset-bottom));
 }
 .top { display: flex; align-items: center; gap: 8px; min-height: 56px; }
-.top h1 { font-size: 28px; line-height: 1.1; margin: 0; font-weight: 800; letter-spacing: -.01em; }
-.back { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-left: -8px; }
+.top h1 { font-size: 28px; line-height: 1.1; margin: 0; font-weight: 800; letter-spacing: -.01em; color: var(--kopf); text-shadow: 0 1px 10px rgba(10, 10, 60, .35); }
+.back { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-left: -8px; color: var(--kopf); }
 .back svg { width: 24px; height: 24px; }
 .back[hidden], .sub[hidden] { display: none; }
-.sub { color: var(--mute); margin: 0 0 14px; font-size: 15px; }
+.sub { color: var(--kopf); opacity: .92; margin: 0 0 14px; font-size: 15px; text-shadow: 0 1px 8px rgba(10, 10, 60, .35); }
 
 /* Tab-Leiste */
 .tabs {
@@ -64,7 +75,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 .tabs button[data-tab="fitness"][aria-current="page"] { color: var(--f); }
 
 /* Karten */
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-bottom: 12px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .card h2 { font-size: 17px; margin: 0 0 10px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .card h2 small { margin-left: auto; font-size: 13px; font-weight: 500; color: var(--mute); }
 .note { font-size: 14px; color: var(--mute); margin: 8px 0 0; }
@@ -78,13 +89,14 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 
 /* Bereichs-Kopf und Kacheln */
 .area { display: flex; gap: 10px; align-items: center; margin: 0 0 12px; padding: 14px 16px; border-radius: 20px; color: #fff; }
-.area.alltag { background: var(--a); }
-.area.fitness { background: var(--f); }
+.area.alltag { background: #2f5fe0; }
+.area.fitness { background: #7c3fd6; }
 .area p { margin: 0; font-size: 15px; opacity: .95; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .tile {
   background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px;
   text-align: left; display: flex; flex-direction: column; gap: 8px; min-height: 132px;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
 }
 .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; }
 .ic svg { width: 22px; height: 22px; }
@@ -99,7 +111,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; }
 
 /* Knöpfe und Eingaben */
 .btn { min-height: 48px; padding: 0 20px; border-radius: 14px; font-weight: 700; background: var(--bg); border: 1px solid var(--line); }
-.btn.pri { background: var(--a); color: #fff; border-color: var(--a); }
+.btn.pri { background: #2f5fe0; color: #fff; border-color: #2f5fe0; }
 .btn.voll { width: 100%; }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .alert { padding: 12px 14px; border-radius: 14px; font-size: 15px; margin-top: 10px; }

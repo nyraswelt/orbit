@@ -5,7 +5,7 @@
 // – Ohne Internet kommt die zuletzt geladene Version aus dem Zwischenspeicher.
 // Deine Daten liegen nicht hier, sondern in der Datenbank (core/speicher.js).
 
-const CACHE = 'orbit-v1';
+const CACHE = 'orbit-v2';
 
 const GRUNDDATEIEN = [
   './',
@@ -13,8 +13,10 @@ const GRUNDDATEIEN = [
   './app.js',
   './css/style.css',
   './manifest.webmanifest',
-  './icons/icon.svg',
-  './icons/apple-touch-icon.png'
+  './icons/favicon.png',
+  './icons/apple-touch-icon.png',
+  './img/hintergrund.webp',
+  './img/hintergrund-dunkel.webp'
 ];
 
 self.addEventListener('install', event => {
