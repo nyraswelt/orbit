@@ -86,7 +86,7 @@ function bereichZeichnen(view, area) {
     <div class="area ${area}"><p>${text}</p></div>
     <div class="grid ${area}">
       ${MODULE.filter(m => m.area === area).map(m => `
-        <button class="tile" data-modul="${m.id}">
+        <button class="tile" data-kachel="${m.id}">
           <span class="ic">${icon(m.icon)}</span>
           <b>${esc(m.title)}</b>
           <span class="d">${esc(m.beschreibung || '')}</span>
@@ -146,8 +146,8 @@ async function mehrZeichnen(view) {
       <p class="note" style="margin:0">Deine Daten liegen nur auf diesem Gerät. Speichere ab und zu eine Sicherung, zum Beispiel in der Dateien-App oder in einer Mail an dich selbst.</p>
       <p class="note">Letzte Sicherung: <b>${esc(letzteText)}</b></p>
       <div class="btns">
-        <button class="btn pri" data-aktion="sichern">Sicherung speichern</button>
-        <button class="btn" data-aktion="wiederherstellen">Sicherung einspielen</button>
+        <button class="btn pri" data-app-aktion="sichern">Sicherung speichern</button>
+        <button class="btn" data-app-aktion="wiederherstellen">Sicherung einspielen</button>
       </div>
       <input class="datei" type="file" id="sicherungDatei" accept="application/json,.json">
       <div id="sicherungMeldung" role="status"></div>
@@ -205,14 +205,14 @@ async function wiederherstellen(datei) {
 /* ---------- Ereignisse ---------- */
 
 document.addEventListener('click', e => {
-  const tab = e.target.closest('[data-tab]');
+  const tab = e.target.closest('.tabs [data-tab]');
   if (tab) { gehe(tab.dataset.tab); return; }
-  const kachel = e.target.closest('[data-modul]');
-  if (kachel) { gehe('modul-' + kachel.dataset.modul); return; }
-  const aktion = e.target.closest('[data-aktion]');
+  const kachel = e.target.closest('[data-kachel]');
+  if (kachel) { gehe('modul-' + kachel.dataset.kachel); return; }
+  const aktion = e.target.closest('[data-app-aktion]');
   if (!aktion) return;
-  if (aktion.dataset.aktion === 'sichern') sichern().catch(err => meldung('Das Speichern hat nicht geklappt: ' + err.message, 'warn'));
-  if (aktion.dataset.aktion === 'wiederherstellen') $('sicherungDatei').click();
+  if (aktion.dataset.appAktion === 'sichern') sichern().catch(err => meldung('Das Speichern hat nicht geklappt: ' + err.message, 'warn'));
+  if (aktion.dataset.appAktion === 'wiederherstellen') $('sicherungDatei').click();
 });
 
 document.addEventListener('change', e => {

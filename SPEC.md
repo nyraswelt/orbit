@@ -1,6 +1,6 @@
 # Orbit – Spezifikation
 
-Stand: 09.12.2026 · Version 0.5
+Stand: 10.12.2026 · Version 0.6
 
 Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
 
@@ -122,7 +122,8 @@ Das Modul ist für beliebige Sprachen gebaut. Jede Sprache ist ein eigener Kurs 
 
 **Änderungen gegenüber der Vorlage:**
 - Das Modul „Laute, Schrift & Aussprache“ wird in A1 an den Anfang gezogen.
-- Reihenfolge in A1 nach Reisebedarf: Laute → Ankommen & begrüßen → Zahlen & Preise → Café & Restaurant → Unterwegs → Hotel → Hilfe & Notfälle → übrige Module.
+- Reihenfolge in A1 nach Reisebedarf: Laute → Ankommen & begrüßen → Zahlen & Uhrzeit → Café & Restaurant → Unterwegs → Hotel → Hilfe & Notfälle → Über mich → Einkaufen → Reise & Ausflüge → Essen & Trinken → Alltag.
+- Im Lehrplan ist pro Modul vermerkt, ob es schon Inhalte gibt (`inhalt: true`). Die Inhalte eines Moduls liegen in `content/sprachen/pl/<modul-id>.json` (Lektionen mit Karten, optional Dialog, plus Probegespräch).
 - Grammatik gibt es nicht als eigene Lektion, sondern nur als freiwillige Randnotiz an einzelnen Sätzen (z. B. „Warum kawę statt kawa?“).
 
 **Lautschrift-Regeln Polnisch (deutsch):** `sch/tsch` hart wie in „Schule“; `sch'/tsch'/dsch'` weich; `sh` stimmhaft wie J in „Journal“; `s` summend; `ß` scharf; `y` dumpfes i; `ł` wie englisches w. Betonung in GROSSBUCHSTABEN.
@@ -151,11 +152,13 @@ Das Modul ist für beliebige Sprachen gebaut. Jede Sprache ist ein eigener Kurs 
 
 **Prüfung beim Nachsprechen:** exakt richtig → „Super“; nur Sonderzeichen falsch → „Fast“; Ähnlichkeit ab 75 % (Levenshtein) → „Nah dran“; sonst „Nochmal hören“. Die Prüfung testet, ob die Spracherkennung die Nutzerin verstanden hat, sie ersetzt kein menschliches Ohr.
 
-**Wiederholung:** über `core/wiederholung.js`. Karten, die noch nicht sitzen, kommen nach festen Abständen automatisch wieder (z. B. 1, 3, 7, 14 Tage). Eine Karte gilt als sicher, wenn sie zweimal in Folge richtig war.
+**Wiederholung:** über `core/wiederholung.js`. Mit dem Abschluss einer Lektion kommen ihre Karten in die Wiederholung, erstmals am nächsten Tag. Danach kommen Karten nach festen Abständen wieder (1, 3, 7, 14, 30, 60 Tage). Falsch oder „Lösung zeigen“ → morgen wieder. Eine Karte gilt als sicher, wenn sie zweimal in Folge richtig war. Antworten im Schritt „Verstehen“ zählen bereits für die Wiederholung.
 
 **Probegespräche:**
 - Nach jedem Modul ein kurzes Gespräch: Die App spielt ein Gegenüber (z. B. Kellnerin), stellt Fragen in der Fremdsprache, die Nutzerin antwortet frei. Szenen werden zufällig aus dem bereits Gelernten gemischt. Geprüft wird, ob Schlüsselwörter vorkommen, nicht ein bestimmter Satz.
 - Nach jedem dritten Modul ein großes Gespräch, das mehrere Situationen verbindet.
+- Beim Modul „Laute“ gibt es statt eines Gesprächs eine Leseprobe (Städtenamen vorlesen).
+- Jeder Schritt eines Gesprächs hat eine Aufgabe auf Deutsch (z. B. „Frag, was das kostet“). Gibt es zu einer Antwort noch keine passende Lösung, zeigt die App einen Beispielsatz zum Anhören.
 - Für ein wirklich freies Gespräch erzeugt die App eine Rollenspiel-Anweisung zum Kopieren, mit Szene, Niveau und den bisher gelernten Wörtern. Die Nutzerin fügt sie in Claude ein und übt dort per Sprachmodus.
 
 **Einrichtungshilfe:** Anleitung, wie man die Tastatur der jeweiligen Sprache und die Diktierfunktion auf dem iPhone aktiviert.

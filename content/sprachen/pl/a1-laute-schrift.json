@@ -1,0 +1,345 @@
+{
+ "id": "a1-laute-schrift",
+ "lektionen": [
+  {
+   "intro": "Polnisch nutzt das lateinische Alphabet wie wir. Die meisten Buchstaben klingen wie im Deutschen – nur ein paar sind anders. Hier die wichtigsten Unterschiede.",
+   "karten": [
+    {
+     "pl": "co",
+     "lt": "zo",
+     "ipa": "[t͡sɔ]",
+     "de": "was?",
+     "hinweis": "c klingt immer wie das deutsche z in „Zeit“.",
+     "buchstabe": "c"
+    },
+    {
+     "pl": "sok",
+     "lt": "ßok",
+     "ipa": "[sɔk]",
+     "de": "Saft",
+     "hinweis": "s ist immer scharf wie in „Fuß“, nie summend.",
+     "buchstabe": "s"
+    },
+    {
+     "pl": "zupa",
+     "lt": "SU-pa",
+     "ipa": "[ˈzupa]",
+     "de": "Suppe",
+     "hinweis": "z summt wie das s in „Sonne“.",
+     "buchstabe": "z"
+    },
+    {
+     "pl": "woda",
+     "lt": "WO-da",
+     "ipa": "[ˈvɔda]",
+     "de": "Wasser",
+     "hinweis": "w klingt wie das deutsche w.",
+     "buchstabe": "w"
+    },
+    {
+     "pl": "ty",
+     "lt": "ty",
+     "ipa": "[tɨ]",
+     "de": "du",
+     "hinweis": "y ist ein dumpfes i, die Zunge liegt etwas weiter hinten. Klingt fast wie i in „bitte“.",
+     "buchstabe": "y"
+    },
+    {
+     "pl": "jak",
+     "lt": "jak",
+     "ipa": "[jak]",
+     "de": "wie",
+     "hinweis": "j klingt wie im Deutschen.",
+     "buchstabe": "j"
+    },
+    {
+     "pl": "ser",
+     "lt": "ßer",
+     "ipa": "[sɛr]",
+     "de": "Käse",
+     "hinweis": "e ist immer offen, wie ä in „Bär“, aber kurz.",
+     "buchstabe": "e"
+    },
+    {
+     "pl": "rower",
+     "lt": "RO-wer",
+     "ipa": "[ˈrɔvɛr]",
+     "de": "Fahrrad",
+     "hinweis": "r wird mit der Zungenspitze gerollt.",
+     "buchstabe": "r"
+    },
+    {
+     "pl": "chleb",
+     "lt": "chlep",
+     "ipa": "[xlɛp]",
+     "de": "Brot",
+     "hinweis": "ch und h klingen beide wie ch in „Bach“. Am Wortende wird b zu p.",
+     "buchstabe": "ch / h"
+    }
+   ]
+  },
+  {
+   "intro": "Diese neun Buchstaben gibt es nur im Polnischen. Hör sie dir in Ruhe an – das sind die Laute, an denen man Polnisch sofort erkennt.",
+   "karten": [
+    {
+     "pl": "są",
+     "lt": "ßong",
+     "ipa": "[sɔ̃]",
+     "de": "(sie) sind",
+     "hinweis": "ą ist ein o, das durch die Nase klingt – wie im Französischen „bon“.",
+     "buchstabe": "ą"
+    },
+    {
+     "pl": "język",
+     "lt": "JEN-sik",
+     "ipa": "[ˈjɛ̃zɨk]",
+     "de": "Sprache, Zunge",
+     "hinweis": "ę ist ein e durch die Nase. Am Wortende klingt es meist wie ein normales e.",
+     "buchstabe": "ę"
+    },
+    {
+     "pl": "łyżka",
+     "lt": "WYSCH-ka",
+     "ipa": "[ˈwɨʂka]",
+     "de": "Löffel",
+     "hinweis": "ł ist kein l! Es klingt wie das englische w in „water“.",
+     "buchstabe": "ł"
+    },
+    {
+     "pl": "koń",
+     "lt": "konj",
+     "ipa": "[kɔɲ]",
+     "de": "Pferd",
+     "hinweis": "ń klingt wie gn in „Champagner“.",
+     "buchstabe": "ń"
+    },
+    {
+     "pl": "mój",
+     "lt": "muj",
+     "ipa": "[muj]",
+     "de": "mein",
+     "hinweis": "ó klingt genau wie u.",
+     "buchstabe": "ó"
+    },
+    {
+     "pl": "środa",
+     "lt": "SCH'RO-da",
+     "ipa": "[ˈɕrɔda]",
+     "de": "Mittwoch",
+     "hinweis": "ś ist ein weiches sch: Zungenspitze unten, fast wie „sch“ mit einem Hauch von „j“.",
+     "buchstabe": "ś"
+    },
+    {
+     "pl": "źle",
+     "lt": "sh'le",
+     "ipa": "[ʑlɛ]",
+     "de": "schlecht",
+     "hinweis": "ź ist die summende Version von ś.",
+     "buchstabe": "ź"
+    },
+    {
+     "pl": "żaba",
+     "lt": "SHA-ba",
+     "ipa": "[ˈʐaba]",
+     "de": "Frosch",
+     "hinweis": "ż klingt wie das J in „Journal“.",
+     "buchstabe": "ż"
+    },
+    {
+     "pl": "być",
+     "lt": "bytsch'",
+     "ipa": "[bɨt͡ɕ]",
+     "de": "sein",
+     "hinweis": "ć ist ein weiches tsch.",
+     "buchstabe": "ć"
+    }
+   ]
+  },
+  {
+   "intro": "Polnisch schreibt manche Laute mit zwei Buchstaben. Eine wichtige Regel: Ein i nach einem Mitlaut macht ihn weich – ci klingt wie ć, si wie ś, zi wie ź, ni wie ń.",
+   "karten": [
+    {
+     "pl": "szafa",
+     "lt": "SCHA-fa",
+     "ipa": "[ˈʂafa]",
+     "de": "Schrank",
+     "hinweis": "sz klingt wie das deutsche sch.",
+     "buchstabe": "sz"
+    },
+    {
+     "pl": "czas",
+     "lt": "tschaß",
+     "ipa": "[t͡ʂas]",
+     "de": "Zeit",
+     "hinweis": "cz klingt wie tsch in „deutsch“.",
+     "buchstabe": "cz"
+    },
+    {
+     "pl": "rzeka",
+     "lt": "SHE-ka",
+     "ipa": "[ˈʐɛka]",
+     "de": "Fluss",
+     "hinweis": "rz klingt genau wie ż. Nach p, t oder k wird es zu sch: przepraszam.",
+     "buchstabe": "rz"
+    },
+    {
+     "pl": "dach",
+     "lt": "dach",
+     "ipa": "[dax]",
+     "de": "Dach",
+     "hinweis": "ch wie im Deutschen – dieses Wort kennst du schon!",
+     "buchstabe": "ch"
+    },
+    {
+     "pl": "dzwon",
+     "lt": "dswon",
+     "ipa": "[d͡zvɔn]",
+     "de": "Glocke",
+     "hinweis": "dz ist ein d mit summendem s.",
+     "buchstabe": "dz"
+    },
+    {
+     "pl": "dżem",
+     "lt": "dschem",
+     "ipa": "[d͡ʐɛm]",
+     "de": "Marmelade",
+     "hinweis": "dż klingt wie dsch in „Dschungel“.",
+     "buchstabe": "dż"
+    },
+    {
+     "pl": "dziś",
+     "lt": "dsch'isch'",
+     "ipa": "[d͡ʑiɕ]",
+     "de": "heute",
+     "hinweis": "dź oder dzi ist ein weiches dsch.",
+     "buchstabe": "dź / dzi"
+    },
+    {
+     "pl": "ciocia",
+     "lt": "TSCH'O-tsch'a",
+     "ipa": "[ˈt͡ɕɔt͡ɕa]",
+     "de": "Tante",
+     "hinweis": "ci vor einem Vokal klingt wie ć.",
+     "buchstabe": "ci"
+    },
+    {
+     "pl": "Szczecin",
+     "lt": "SCHTSCHE-tsch'in",
+     "ipa": "[ˈʂt͡ʂɛt͡ɕin]",
+     "de": "Stettin",
+     "hinweis": "szcz ist einfach sz + cz hintereinander: sch-tsch.",
+     "buchstabe": "szcz"
+    }
+   ]
+  },
+  {
+   "intro": "Zwei Regeln helfen beim Vorlesen: Fast immer wird die vorletzte Silbe betont. Und am Wortende werden b, d, g, w, z zu p, t, k, f, s – wie im Deutschen bei „Hund“.",
+   "karten": [
+    {
+     "pl": "Polska",
+     "lt": "POL-ska",
+     "ipa": "[ˈpɔlska]",
+     "de": "Polen",
+     "hinweis": "Betonung auf der vorletzten Silbe: POL-ska."
+    },
+    {
+     "pl": "Warszawa",
+     "lt": "war-SCHA-wa",
+     "ipa": "[varˈʂava]",
+     "de": "Warschau"
+    },
+    {
+     "pl": "Kraków",
+     "lt": "KRA-kuf",
+     "ipa": "[ˈkrakuf]",
+     "de": "Krakau",
+     "hinweis": "Am Ende wird w zu f: Kra-kuf."
+    },
+    {
+     "pl": "Gdańsk",
+     "lt": "gdanjßk",
+     "ipa": "[ɡdaɲsk]",
+     "de": "Danzig"
+    },
+    {
+     "pl": "Wrocław",
+     "lt": "WRO-zwaf",
+     "ipa": "[ˈvrɔt͡swaf]",
+     "de": "Breslau",
+     "hinweis": "ł klingt wie englisches w, das w am Ende wie f."
+    },
+    {
+     "pl": "obiad",
+     "lt": "O-bjat",
+     "ipa": "[ˈɔbjat]",
+     "de": "Mittagessen",
+     "hinweis": "Am Ende wird d zu t."
+    },
+    {
+     "pl": "dziękuję",
+     "lt": "dsch'en-KU-je",
+     "ipa": "[d͡ʑɛŋˈkujɛ]",
+     "de": "danke",
+     "hinweis": "Ganz wichtiges Wort! Vorletzte Silbe betonen: dsch'en-KU-je."
+    },
+    {
+     "pl": "przepraszam",
+     "lt": "psche-PRA-scham",
+     "ipa": "[pʂɛˈpraʂam]",
+     "de": "Entschuldigung",
+     "hinweis": "rz nach p klingt wie sch."
+    }
+   ]
+  }
+ ],
+ "probe": {
+  "art": "lesen",
+  "titel": "Leseprobe: polnische Städte",
+  "einleitung": "Lies die Städtenamen laut vor. Achte auf die Betonung der vorletzten Silbe.",
+  "woerter": [
+   {
+    "pl": "Warszawa",
+    "lt": "war-SCHA-wa",
+    "ipa": "[varˈʂava]",
+    "de": "Warschau"
+   },
+   {
+    "pl": "Kraków",
+    "lt": "KRA-kuf",
+    "ipa": "[ˈkrakuf]",
+    "de": "Krakau"
+   },
+   {
+    "pl": "Gdańsk",
+    "lt": "gdanjßk",
+    "ipa": "[ɡdaɲsk]",
+    "de": "Danzig"
+   },
+   {
+    "pl": "Wrocław",
+    "lt": "WRO-zwaf",
+    "ipa": "[ˈvrɔt͡swaf]",
+    "de": "Breslau"
+   },
+   {
+    "pl": "Łódź",
+    "lt": "wutsch'",
+    "ipa": "[wut͡ɕ]",
+    "de": "Lodz",
+    "hinweis": "Ł wie w, ó wie u, dź am Ende wird zu ć."
+   },
+   {
+    "pl": "Poznań",
+    "lt": "POS-nanj",
+    "ipa": "[ˈpɔznaɲ]",
+    "de": "Posen"
+   },
+   {
+    "pl": "Szczecin",
+    "lt": "SCHTSCHE-tsch'in",
+    "ipa": "[ˈʂt͡ʂɛt͡ɕin]",
+    "de": "Stettin"
+   }
+  ]
+ }
+}

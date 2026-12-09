@@ -1,0 +1,441 @@
+{
+ "id": "a1-zahlen-uhrzeit",
+ "lektionen": [
+  {
+   "intro": "Zahlen brauchst du ständig: Preise, Zimmernummern, Uhrzeiten. Merk dir: 11 bis 19 enden auf „-naście“.",
+   "karten": [
+    {
+     "pl": "zero",
+     "lt": "SE-ro",
+     "ipa": "[ˈzɛrɔ]",
+     "de": "0"
+    },
+    {
+     "pl": "jeden",
+     "lt": "JE-den",
+     "ipa": "[ˈjɛdɛn]",
+     "de": "1"
+    },
+    {
+     "pl": "dwa",
+     "lt": "dwa",
+     "ipa": "[dva]",
+     "de": "2"
+    },
+    {
+     "pl": "trzy",
+     "lt": "tschy",
+     "ipa": "[tʂɨ]",
+     "de": "3",
+     "hinweis": "trz klingt wie tsch."
+    },
+    {
+     "pl": "cztery",
+     "lt": "TSCHTE-ry",
+     "ipa": "[ˈt͡ʂtɛrɨ]",
+     "de": "4"
+    },
+    {
+     "pl": "pięć",
+     "lt": "pjentsch'",
+     "ipa": "[pjɛɲt͡ɕ]",
+     "de": "5"
+    },
+    {
+     "pl": "sześć",
+     "lt": "schesch'tsch'",
+     "ipa": "[ʂɛɕt͡ɕ]",
+     "de": "6"
+    },
+    {
+     "pl": "siedem",
+     "lt": "SCH'E-dem",
+     "ipa": "[ˈɕɛdɛm]",
+     "de": "7"
+    },
+    {
+     "pl": "osiem",
+     "lt": "O-sch'em",
+     "ipa": "[ˈɔɕɛm]",
+     "de": "8"
+    },
+    {
+     "pl": "dziewięć",
+     "lt": "DSCH'E-wjentsch'",
+     "ipa": "[ˈd͡ʑɛvjɛɲt͡ɕ]",
+     "de": "9"
+    },
+    {
+     "pl": "dziesięć",
+     "lt": "DSCH'E-sch'entsch'",
+     "ipa": "[ˈd͡ʑɛɕɛɲt͡ɕ]",
+     "de": "10"
+    },
+    {
+     "pl": "jedenaście",
+     "lt": "je-de-NASCH'-tsch'e",
+     "ipa": "[jɛdɛˈnaɕt͡ɕɛ]",
+     "de": "11"
+    },
+    {
+     "pl": "dwanaście",
+     "lt": "dwa-NASCH'-tsch'e",
+     "ipa": "[dvaˈnaɕt͡ɕɛ]",
+     "de": "12"
+    },
+    {
+     "pl": "piętnaście",
+     "lt": "pjet-NASCH'-tsch'e",
+     "ipa": "[pjɛtˈnaɕt͡ɕɛ]",
+     "de": "15"
+    },
+    {
+     "pl": "dwadzieścia",
+     "lt": "dwa-DSCH'ESCH'-tsch'a",
+     "ipa": "[dvaˈd͡ʑɛɕt͡ɕa]",
+     "de": "20"
+    }
+   ]
+  },
+  {
+   "intro": "In Polen bezahlst du mit Złoty (zł). Die Endung ändert sich mit der Zahl: 1 złoty, 2 bis 4 złote, ab 5 złotych. Keine Sorge – man versteht dich auch, wenn du dich vertust.",
+   "karten": [
+    {
+     "pl": "trzydzieści",
+     "lt": "tschy-DSCH'ESCH'-tsch'i",
+     "ipa": "[tʂɨˈd͡ʑɛɕt͡ɕi]",
+     "de": "30"
+    },
+    {
+     "pl": "czterdzieści",
+     "lt": "tschter-DSCH'ESCH'-tsch'i",
+     "ipa": "[t͡ʂtɛrˈd͡ʑɛɕt͡ɕi]",
+     "de": "40"
+    },
+    {
+     "pl": "pięćdziesiąt",
+     "lt": "pjenj-DSCH'E-sch'ont",
+     "ipa": "[pjɛɲˈd͡ʑɛɕɔnt]",
+     "de": "50"
+    },
+    {
+     "pl": "sto",
+     "lt": "ßto",
+     "ipa": "[stɔ]",
+     "de": "100"
+    },
+    {
+     "pl": "Ile to kosztuje?",
+     "lt": "I-le to kosch-TU-je",
+     "ipa": "[ˈilɛ tɔ kɔʂˈtujɛ]",
+     "de": "Was kostet das?"
+    },
+    {
+     "pl": "jeden złoty",
+     "lt": "JE-den SWO-ty",
+     "ipa": "[ˈjɛdɛn ˈzwɔtɨ]",
+     "de": "1 Złoty"
+    },
+    {
+     "pl": "dwa złote",
+     "lt": "dwa SWO-te",
+     "ipa": "[dva ˈzwɔtɛ]",
+     "de": "2 Złoty",
+     "hinweis": "2, 3 und 4 → złote."
+    },
+    {
+     "pl": "pięć złotych",
+     "lt": "pjentsch' SWO-tych",
+     "ipa": "[pjɛɲt͡ɕ ˈzwɔtɨx]",
+     "de": "5 Złoty",
+     "hinweis": "Ab 5 → złotych."
+    },
+    {
+     "pl": "To kosztuje dwanaście złotych.",
+     "lt": "to kosch-TU-je dwa-NASCH'-tsch'e SWO-tych",
+     "ipa": "[tɔ kɔʂˈtujɛ dvaˈnaɕt͡ɕɛ ˈzwɔtɨx]",
+     "de": "Das kostet 12 Złoty."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Przepraszam, ile to kosztuje?",
+     "lt": "psche-PRA-scham, I-le to kosch-TU-je",
+     "de": "Entschuldigung, was kostet das?"
+    },
+    {
+     "wer": "A",
+     "pl": "Piętnaście złotych.",
+     "lt": "pjet-NASCH'-tsch'e SWO-tych",
+     "de": "15 Złoty."
+    },
+    {
+     "wer": "du",
+     "pl": "Dobrze, poproszę.",
+     "lt": "DOB-she, po-PRO-sche",
+     "de": "Gut, das hätte ich gern."
+    }
+   ]
+  },
+  {
+   "intro": "Bei der Uhrzeit benutzt man auf Polnisch Ordnungszahlen: „Es ist die zweite“. „Wpół do trzeciej“ heißt wie im Deutschen „halb drei“.",
+   "karten": [
+    {
+     "pl": "Która jest godzina?",
+     "lt": "KTU-ra jeßt go-DSCH'I-na",
+     "ipa": "[ˈktura jɛst ɡɔˈd͡ʑina]",
+     "de": "Wie spät ist es?"
+    },
+    {
+     "pl": "Jest pierwsza.",
+     "lt": "jeßt PJERF-scha",
+     "ipa": "[jɛst ˈpjɛrfʂa]",
+     "de": "Es ist eins."
+    },
+    {
+     "pl": "Jest druga.",
+     "lt": "jeßt DRU-ga",
+     "ipa": "[jɛst ˈdruɡa]",
+     "de": "Es ist zwei."
+    },
+    {
+     "pl": "Jest trzecia.",
+     "lt": "jeßt TSCHE-tsch'a",
+     "ipa": "[jɛst ˈtʂɛt͡ɕa]",
+     "de": "Es ist drei."
+    },
+    {
+     "pl": "Jest dziesiąta.",
+     "lt": "jeßt dsch'e-SCH'ON-ta",
+     "ipa": "[jɛst d͡ʑɛˈɕɔnta]",
+     "de": "Es ist zehn."
+    },
+    {
+     "pl": "Jest wpół do trzeciej.",
+     "lt": "jeßt fpuw do TSCHE-tsch'ej",
+     "ipa": "[jɛst fpuw dɔ ˈtʂɛt͡ɕɛj]",
+     "de": "Es ist halb drei."
+    },
+    {
+     "pl": "O której?",
+     "lt": "o KTU-rej",
+     "ipa": "[ɔ ˈkturɛj]",
+     "de": "Um wie viel Uhr?"
+    },
+    {
+     "pl": "O dziewiątej.",
+     "lt": "o dsch'e-WJON-tej",
+     "ipa": "[ɔ d͡ʑɛˈvjɔntɛj]",
+     "de": "Um neun."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Przepraszam, która jest godzina?",
+     "lt": "psche-PRA-scham, KTU-ra jeßt go-DSCH'I-na",
+     "de": "Entschuldigung, wie spät ist es?"
+    },
+    {
+     "wer": "A",
+     "pl": "Jest wpół do trzeciej.",
+     "lt": "jeßt fpuw do TSCHE-tsch'ej",
+     "de": "Es ist halb drei."
+    },
+    {
+     "wer": "du",
+     "pl": "Dziękuję!",
+     "lt": "dsch'en-KU-je",
+     "de": "Danke!"
+    }
+   ]
+  },
+  {
+   "intro": "Die Wochentage brauchst du für Öffnungszeiten und Verabredungen. Die polnischen Monatsnamen sind ganz anders als unsere – zwei zum Anfang.",
+   "karten": [
+    {
+     "pl": "poniedziałek",
+     "lt": "po-nje-DSCH'A-wek",
+     "ipa": "[pɔɲɛˈd͡ʑawɛk]",
+     "de": "Montag"
+    },
+    {
+     "pl": "wtorek",
+     "lt": "FTO-rek",
+     "ipa": "[ˈftɔrɛk]",
+     "de": "Dienstag"
+    },
+    {
+     "pl": "środa",
+     "lt": "SCH'RO-da",
+     "ipa": "[ˈɕrɔda]",
+     "de": "Mittwoch"
+    },
+    {
+     "pl": "czwartek",
+     "lt": "TSCHFAR-tek",
+     "ipa": "[ˈt͡ʂfartɛk]",
+     "de": "Donnerstag"
+    },
+    {
+     "pl": "piątek",
+     "lt": "PJON-tek",
+     "ipa": "[ˈpjɔntɛk]",
+     "de": "Freitag"
+    },
+    {
+     "pl": "sobota",
+     "lt": "so-BO-ta",
+     "ipa": "[sɔˈbɔta]",
+     "de": "Samstag"
+    },
+    {
+     "pl": "niedziela",
+     "lt": "nje-DSCH'E-la",
+     "ipa": "[ɲɛˈd͡ʑɛla]",
+     "de": "Sonntag"
+    },
+    {
+     "pl": "dzisiaj",
+     "lt": "DSCH'I-sch'aj",
+     "ipa": "[ˈd͡ʑiɕaj]",
+     "de": "heute"
+    },
+    {
+     "pl": "jutro",
+     "lt": "JU-tro",
+     "ipa": "[ˈjutrɔ]",
+     "de": "morgen"
+    },
+    {
+     "pl": "wczoraj",
+     "lt": "FTSCHO-raj",
+     "ipa": "[ˈft͡ʂɔraj]",
+     "de": "gestern"
+    },
+    {
+     "pl": "styczeń",
+     "lt": "STY-tschenj",
+     "ipa": "[ˈstɨt͡ʂɛɲ]",
+     "de": "Januar"
+    },
+    {
+     "pl": "grudzień",
+     "lt": "GRU-dsch'enj",
+     "ipa": "[ˈɡrud͡ʑɛɲ]",
+     "de": "Dezember"
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Kiedy?",
+     "lt": "KJE-dy",
+     "de": "Wann?"
+    },
+    {
+     "wer": "du",
+     "pl": "W piątek.",
+     "lt": "f PJON-tek",
+     "de": "Am Freitag."
+    },
+    {
+     "wer": "A",
+     "pl": "Dobrze, do piątku!",
+     "lt": "DOB-she, do PJONT-ku",
+     "de": "Gut, bis Freitag!"
+    }
+   ]
+  }
+ ],
+ "probe": {
+  "art": "gespraech",
+  "gross": true,
+  "titel": "Großes Probegespräch: am Marktstand",
+  "einleitung": "Du stehst an einem Marktstand in Danzig. Hier kommt alles zusammen: begrüßen, nach dem Preis fragen, Zahlen verstehen und dich verabschieden.",
+  "schritte": [
+   {
+    "pl": "Dzień dobry! Co dla pani?",
+    "de": "Guten Tag! Was darf es sein?",
+    "aufgabe": "Grüß zurück.",
+    "schluessel": [
+     [
+      "dzien dobry",
+      "czesc",
+      "witam",
+      "hej"
+     ]
+    ],
+    "beispiel": "Dzień dobry!",
+    "beispiel_de": "Guten Tag!",
+    "lt": "dsch'enj DOB-ry! zo dla PA-ni"
+   },
+   {
+    "pl": "Proszę, to są świeże jabłka.",
+    "de": "Bitte, das sind frische Äpfel.",
+    "aufgabe": "Frag, was das kostet.",
+    "schluessel": [
+     [
+      "ile"
+     ],
+     [
+      "kosztuje",
+      "kosztują"
+     ]
+    ],
+    "beispiel": "Ile to kosztuje?",
+    "beispiel_de": "Was kostet das?",
+    "lt": "PRO-sche, to ßong SCH'FJE-she JAP-ka"
+   },
+   {
+    "pl": "Osiem złotych.",
+    "de": "8 Złoty.",
+    "aufgabe": "Sag, dass du es gern nehmen möchtest.",
+    "schluessel": [
+     [
+      "poprosze",
+      "prosze",
+      "biore"
+     ]
+    ],
+    "beispiel": "Dobrze, poproszę.",
+    "beispiel_de": "Gut, das hätte ich gern.",
+    "lt": "O-sch'em SWO-tych"
+   },
+   {
+    "pl": "Przepraszam, która jest godzina?",
+    "de": "Entschuldigung, wie spät ist es?",
+    "aufgabe": "Sag: Es ist zehn Uhr.",
+    "schluessel": [
+     [
+      "dziesiata",
+      "10"
+     ]
+    ],
+    "beispiel": "Jest dziesiąta.",
+    "beispiel_de": "Es ist zehn.",
+    "lt": "psche-PRA-scham, KTU-ra jeßt go-DSCH'I-na"
+   },
+   {
+    "pl": "Dziękuję! Miłego dnia!",
+    "de": "Danke! Schönen Tag!",
+    "aufgabe": "Wünsch auch einen schönen Tag und verabschiede dich.",
+    "schluessel": [
+     [
+      "nawzajem",
+      "milego dnia"
+     ],
+     [
+      "do widzenia",
+      "do zobaczenia",
+      "czesc"
+     ]
+    ],
+    "beispiel": "Nawzajem! Do widzenia!",
+    "beispiel_de": "Gleichfalls! Auf Wiedersehen!",
+    "lt": "dsch'en-KU-je! mi-WE-go dnja"
+   }
+  ]
+ }
+}

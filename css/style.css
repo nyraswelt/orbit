@@ -153,3 +153,55 @@ details.card summary { cursor: pointer; min-height: 28px; list-style-position: i
 .vtag i.s0 { opacity: .35; } .vtag i.s1 { opacity: .55; } .vtag i.s2 { opacity: .8; }
 .vtag span { font-size: 12px; color: var(--mute); white-space: nowrap; }
 .s3t { color: var(--bad); } .s2t { color: var(--f); }
+
+/* Sprachen */
+.zurueck { color: var(--kopf); font-weight: 600; min-height: 40px; margin: -6px 0 8px; text-shadow: 0 1px 8px rgba(10, 10, 60, .35); }
+.sprachkarte .buchstabe { font-size: 40px; font-weight: 800; color: var(--a); line-height: 1; margin-bottom: 6px; }
+.pl, .pl-gross { font-weight: 700; overflow-wrap: anywhere; }
+.pl { font-size: 20px; }
+.pl-gross { font-size: clamp(26px, 7vw, 34px); line-height: 1.15; margin: 4px 0; }
+.wort { font: inherit; color: inherit; padding: 0; border-radius: 6px; }
+.wort:active { background: var(--aS); }
+.lt { color: var(--a); font-weight: 600; font-size: 17px; margin-top: 4px; }
+.ipa { color: var(--mute); font-size: 13px; margin-top: 2px; }
+.de { font-size: 16px; margin-top: 6px; }
+.de-gross { font-size: 22px; font-weight: 700; margin: 4px 0 10px; }
+.hinweis { font-size: 14px; color: var(--mute); margin-top: 6px; padding-left: 10px; border-left: 3px solid var(--aS); }
+.sprachkarte .btns svg { width: 16px; height: 16px; vertical-align: -3px; }
+.btn svg { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; }
+.mini.an { background: #2f5fe0; color: #fff; border-color: #2f5fe0; }
+.aufgabe { font-weight: 600; margin: 0 0 4px; }
+.zaehler { font-size: 13px; color: var(--mute); margin-bottom: 6px; }
+.antwort { display: flex; gap: 8px; margin-top: 12px; }
+.antwort input { flex: 1; min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); padding: 0 12px; font-size: 17px; }
+.rueck { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--bg); font-weight: 600; }
+.rueck.ok { color: var(--ok); } .rueck.nah { color: var(--warn); } .rueck.nein { color: var(--bad); }
+.erkannt { display: block; font-weight: 400; color: var(--mute); font-size: 14px; margin-top: 4px; }
+.nav2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.nav2 .btn[disabled] { opacity: .4; }
+.schrittleiste { display: flex; flex-wrap: wrap; gap: 6px; }
+.pille { min-height: 34px; padding: 0 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--mute); }
+.pille.fertig { color: var(--ok); }
+.pille.an { background: #2f5fe0; border-color: #2f5fe0; color: #fff; }
+.dialog { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.blase { background: var(--bg); border-radius: 16px 16px 16px 4px; padding: 12px 14px; max-width: 92%; }
+.blase.du { align-self: flex-end; background: var(--aS); border-radius: 16px 16px 4px 16px; }
+.blase .wer { font-size: 12px; font-weight: 700; color: var(--mute); margin-bottom: 2px; }
+.blase .btns { margin-top: 6px; }
+.aufdeck { cursor: pointer; }
+.loesung { filter: blur(6px); transition: filter .2s; font-weight: 700; color: var(--ink); }
+.loesung.offen { filter: none; }
+.niveau summary { display: flex; align-items: center; gap: 10px; }
+.niveau-code { display: inline-grid; place-items: center; min-width: 40px; height: 32px; border-radius: 10px; background: var(--aS); color: var(--a); font-weight: 800; font-size: 14px; }
+.modulliste { list-style: none; margin: 8px 0 0; padding: 0; }
+.modulliste > li { border-top: 1px solid var(--line); }
+.modulliste > li:first-child { border-top: 0; }
+.modulzeile { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; min-height: 52px; }
+.modulzeile .nr { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--aS); color: var(--a); font-weight: 700; font-size: 13px; margin-right: 6px; }
+.fortschritt { color: var(--ok); font-weight: 700; white-space: nowrap; }
+.ohne-inhalt { padding: 10px 0; }
+.ohne-inhalt ol { margin: 6px 0 0; padding-left: 20px; color: var(--mute); font-size: 14px; }
+.schritte { margin: 8px 0 0; padding-left: 20px; }
+.schritte li { margin-bottom: 6px; }
+.schalter { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.schalter input { width: 22px; height: 22px; accent-color: var(--a); }

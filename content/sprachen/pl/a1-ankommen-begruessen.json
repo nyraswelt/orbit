@@ -1,0 +1,403 @@
+{
+ "id": "a1-ankommen-begruessen",
+ "lektionen": [
+  {
+   "intro": "Die wichtigste Begrüßung ist „Dzień dobry“. Sie passt den ganzen Tag bis zum Abend, zu allen Menschen. „Cześć“ sagt man nur zu Freunden und Gleichaltrigen.",
+   "karten": [
+    {
+     "pl": "Dzień dobry",
+     "lt": "dsch'enj DOB-ry",
+     "ipa": "[d͡ʑɛɲ ˈdɔbrɨ]",
+     "de": "Guten Tag / Guten Morgen",
+     "hinweis": "Höflich, passt immer bis zum Abend."
+    },
+    {
+     "pl": "Dobry wieczór",
+     "lt": "DOB-ry WJE-tschur",
+     "ipa": "[ˈdɔbrɨ ˈvjɛt͡ʂur]",
+     "de": "Guten Abend"
+    },
+    {
+     "pl": "Cześć",
+     "lt": "tschesch'tsch'",
+     "ipa": "[t͡ʂɛɕt͡ɕ]",
+     "de": "Hallo / Tschüss",
+     "hinweis": "Locker, unter Freunden. Heißt auch „Tschüss“."
+    },
+    {
+     "pl": "Hej",
+     "lt": "chej",
+     "ipa": "[xɛj]",
+     "de": "Hi",
+     "hinweis": "Sehr locker."
+    },
+    {
+     "pl": "Jak się masz?",
+     "lt": "jak sch'e MASCH",
+     "ipa": "[jak ɕɛ maʂ]",
+     "de": "Wie geht es dir?"
+    },
+    {
+     "pl": "Dobrze, dziękuję.",
+     "lt": "DOB-she, dsch'en-KU-je",
+     "ipa": "[ˈdɔbʐɛ d͡ʑɛŋˈkujɛ]",
+     "de": "Gut, danke."
+    },
+    {
+     "pl": "A ty?",
+     "lt": "a TY",
+     "ipa": "[a tɨ]",
+     "de": "Und du?"
+    },
+    {
+     "pl": "Witam!",
+     "lt": "WI-tam",
+     "ipa": "[ˈvitam]",
+     "de": "Willkommen! / Hallo!",
+     "hinweis": "Etwas förmlich, oft vom Gastgeber oder in Geschäften."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Dzień dobry!",
+     "lt": "dsch'enj DOB-ry",
+     "de": "Guten Tag!"
+    },
+    {
+     "wer": "du",
+     "pl": "Dzień dobry!",
+     "lt": "dsch'enj DOB-ry",
+     "de": "Guten Tag!"
+    },
+    {
+     "wer": "A",
+     "pl": "Jak się masz?",
+     "lt": "jak sch'e MASCH",
+     "de": "Wie geht es dir?"
+    },
+    {
+     "wer": "du",
+     "pl": "Dobrze, dziękuję. A ty?",
+     "lt": "DOB-she, dsch'en-KU-je. a TY",
+     "de": "Gut, danke. Und du?"
+    },
+    {
+     "wer": "A",
+     "pl": "Też dobrze.",
+     "lt": "tesh DOB-she",
+     "de": "Auch gut."
+    }
+   ]
+  },
+  {
+   "intro": "Mit diesen Wörtern kommst du schon sehr weit. „Proszę“ ist ein Alleskönner: bitte, bitte schön, hier bitte.",
+   "karten": [
+    {
+     "pl": "Dziękuję",
+     "lt": "dsch'en-KU-je",
+     "ipa": "[d͡ʑɛŋˈkujɛ]",
+     "de": "Danke"
+    },
+    {
+     "pl": "Dziękuję bardzo",
+     "lt": "dsch'en-KU-je BAR-dso",
+     "ipa": "[d͡ʑɛŋˈkujɛ ˈbard͡zɔ]",
+     "de": "Vielen Dank"
+    },
+    {
+     "pl": "Proszę",
+     "lt": "PRO-sche",
+     "ipa": "[ˈprɔʂɛ]",
+     "de": "Bitte / Bitte schön",
+     "hinweis": "Beim Bitten, beim Geben und als Antwort auf „Danke“."
+    },
+    {
+     "pl": "Nie ma za co",
+     "lt": "NJE ma SA zo",
+     "ipa": "[ˈɲɛ ma ˈza t͡sɔ]",
+     "de": "Gern geschehen",
+     "hinweis": "Wörtlich: „Es gibt nichts wofür.“"
+    },
+    {
+     "pl": "Przepraszam",
+     "lt": "psche-PRA-scham",
+     "ipa": "[pʂɛˈpraʂam]",
+     "de": "Entschuldigung",
+     "hinweis": "Auch, um jemanden anzusprechen."
+    },
+    {
+     "pl": "Nie rozumiem",
+     "lt": "nje ro-SU-mjem",
+     "ipa": "[ɲɛ rɔˈzumjɛm]",
+     "de": "Ich verstehe nicht"
+    },
+    {
+     "pl": "Tak",
+     "lt": "tak",
+     "ipa": "[tak]",
+     "de": "Ja"
+    },
+    {
+     "pl": "Nie",
+     "lt": "nje",
+     "ipa": "[ɲɛ]",
+     "de": "Nein"
+    },
+    {
+     "pl": "Poproszę",
+     "lt": "po-PRO-sche",
+     "ipa": "[pɔˈprɔʂɛ]",
+     "de": "Ich hätte gern …",
+     "hinweis": "Zum Bestellen: „Poproszę kawę“ = Einen Kaffee, bitte."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Proszę.",
+     "lt": "PRO-sche",
+     "de": "Bitte schön."
+    },
+    {
+     "wer": "du",
+     "pl": "Dziękuję bardzo!",
+     "lt": "dsch'en-KU-je BAR-dso",
+     "de": "Vielen Dank!"
+    },
+    {
+     "wer": "A",
+     "pl": "Nie ma za co.",
+     "lt": "NJE ma SA zo",
+     "de": "Gern geschehen."
+    }
+   ]
+  },
+  {
+   "intro": "Höflich siezt man auf Polnisch mit „pan“ (zu einem Mann) und „pani“ (zu einer Frau). Das Verb steht dann wie bei „er“ oder „sie“. Zu Fremden, im Laden und im Hotel benutzt du pan oder pani.",
+   "karten": [
+    {
+     "pl": "ty",
+     "lt": "ty",
+     "ipa": "[tɨ]",
+     "de": "du"
+    },
+    {
+     "pl": "pan",
+     "lt": "pan",
+     "ipa": "[pan]",
+     "de": "Sie (zu einem Mann)",
+     "hinweis": "Wörtlich „der Herr“."
+    },
+    {
+     "pl": "pani",
+     "lt": "PA-ni",
+     "ipa": "[ˈpaɲi]",
+     "de": "Sie (zu einer Frau)",
+     "hinweis": "Wörtlich „die Dame“."
+    },
+    {
+     "pl": "państwo",
+     "lt": "PANJ-stwo",
+     "ipa": "[ˈpaɲstfɔ]",
+     "de": "Sie (zu mehreren)"
+    },
+    {
+     "pl": "Jak masz na imię?",
+     "lt": "jak masch na I-mje",
+     "ipa": "[jak maʂ na ˈimjɛ]",
+     "de": "Wie heißt du?"
+    },
+    {
+     "pl": "Jak się pani nazywa?",
+     "lt": "jak sch'e PA-ni na-SY-wa",
+     "ipa": "[jak ɕɛ ˈpaɲi naˈzɨva]",
+     "de": "Wie heißen Sie? (zu einer Frau)"
+    },
+    {
+     "pl": "Czy mówi pan po niemiecku?",
+     "lt": "tschy MU-wi pan po nje-MJEZ-ku",
+     "ipa": "[t͡ʂɨ ˈmuvi pan pɔ ɲɛˈmjɛt͡sku]",
+     "de": "Sprechen Sie Deutsch? (zu einem Mann)",
+     "hinweis": "„Czy“ macht aus einem Satz eine Frage, ähnlich wie ein Fragezeichen."
+    },
+    {
+     "pl": "Czy mówi pani po angielsku?",
+     "lt": "tschy MU-wi PA-ni po an-GJEL-sku",
+     "ipa": "[t͡ʂɨ ˈmuvi ˈpaɲi pɔ aŋˈɡjɛlsku]",
+     "de": "Sprechen Sie Englisch? (zu einer Frau)"
+    },
+    {
+     "pl": "Trochę",
+     "lt": "TRO-che",
+     "ipa": "[ˈtrɔxɛ]",
+     "de": "Ein bisschen"
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Przepraszam, czy mówi pani po angielsku?",
+     "lt": "psche-PRA-scham, tschy MU-wi PA-ni po an-GJEL-sku",
+     "de": "Entschuldigung, sprechen Sie Englisch?"
+    },
+    {
+     "wer": "A",
+     "pl": "Tak, trochę.",
+     "lt": "tak, TRO-che",
+     "de": "Ja, ein bisschen."
+    },
+    {
+     "wer": "du",
+     "pl": "Dziękuję!",
+     "lt": "dsch'en-KU-je",
+     "de": "Danke!"
+    }
+   ]
+  },
+  {
+   "intro": "Zum Abschied passt „Do widzenia“ immer. Unter Freunden sagt man „Cześć“ oder „Na razie“.",
+   "karten": [
+    {
+     "pl": "Do widzenia",
+     "lt": "do wi-DSE-nja",
+     "ipa": "[dɔ viˈd͡zɛɲa]",
+     "de": "Auf Wiedersehen"
+    },
+    {
+     "pl": "Do zobaczenia",
+     "lt": "do so-ba-TSCHE-nja",
+     "ipa": "[dɔ zɔbaˈt͡ʂɛɲa]",
+     "de": "Bis bald",
+     "hinweis": "Wörtlich: „Bis zum Wiedersehen“."
+    },
+    {
+     "pl": "Na razie",
+     "lt": "na RA-sh'e",
+     "ipa": "[na ˈraʑɛ]",
+     "de": "Bis dann",
+     "hinweis": "Locker, unter Freunden."
+    },
+    {
+     "pl": "Dobranoc",
+     "lt": "do-BRA-noz",
+     "ipa": "[dɔˈbranɔt͡s]",
+     "de": "Gute Nacht"
+    },
+    {
+     "pl": "Miłego dnia!",
+     "lt": "mi-WE-go dnja",
+     "ipa": "[miˈwɛɡɔ dɲa]",
+     "de": "Schönen Tag!"
+    },
+    {
+     "pl": "Dziękuję, nawzajem",
+     "lt": "dsch'en-KU-je, na-WSA-jem",
+     "ipa": "[d͡ʑɛŋˈkujɛ naˈvzajɛm]",
+     "de": "Danke, gleichfalls"
+    },
+    {
+     "pl": "Trzymaj się!",
+     "lt": "TSCHY-maj sch'e",
+     "ipa": "[ˈtʂɨmaj ɕɛ]",
+     "de": "Mach's gut!",
+     "hinweis": "Locker, zu Freunden."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Miłego dnia!",
+     "lt": "mi-WE-go dnja",
+     "de": "Schönen Tag!"
+    },
+    {
+     "wer": "du",
+     "pl": "Dziękuję, nawzajem! Do widzenia!",
+     "lt": "dsch'en-KU-je, na-WSA-jem! do wi-DSE-nja",
+     "de": "Danke, gleichfalls! Auf Wiedersehen!"
+    },
+    {
+     "wer": "A",
+     "pl": "Do widzenia!",
+     "lt": "do wi-DSE-nja",
+     "de": "Auf Wiedersehen!"
+    }
+   ]
+  }
+ ],
+ "probe": {
+  "art": "gespraech",
+  "titel": "Probegespräch: in der Bäckerei",
+  "einleitung": "Du betrittst eine kleine Bäckerei in Krakau. Die Verkäuferin spricht dich an. Antworte frei – es muss nicht genau der Beispielsatz sein.",
+  "schritte": [
+   {
+    "pl": "Dzień dobry!",
+    "de": "Guten Tag!",
+    "aufgabe": "Grüß zurück.",
+    "schluessel": [
+     [
+      "dzien dobry",
+      "czesc",
+      "witam",
+      "hej",
+      "dobry wieczor"
+     ]
+    ],
+    "beispiel": "Dzień dobry!",
+    "beispiel_de": "Guten Tag!",
+    "lt": "dsch'enj DOB-ry"
+   },
+   {
+    "pl": "Jak się pani ma?",
+    "de": "Wie geht es Ihnen?",
+    "aufgabe": "Sag, dass es dir gut geht, und bedank dich.",
+    "schluessel": [
+     [
+      "dobrze",
+      "swietnie",
+      "super"
+     ],
+     [
+      "dziekuje"
+     ]
+    ],
+    "beispiel": "Dobrze, dziękuję.",
+    "beispiel_de": "Gut, danke.",
+    "lt": "jak sch'e PA-ni MA"
+   },
+   {
+    "pl": "Proszę bardzo.",
+    "de": "Bitte sehr. (Sie reicht dir die Tüte.)",
+    "aufgabe": "Bedank dich.",
+    "schluessel": [
+     [
+      "dziekuje"
+     ]
+    ],
+    "beispiel": "Dziękuję bardzo!",
+    "beispiel_de": "Vielen Dank!",
+    "lt": "PRO-sche BAR-dso"
+   },
+   {
+    "pl": "Miłego dnia! Do widzenia!",
+    "de": "Schönen Tag! Auf Wiedersehen!",
+    "aufgabe": "Wünsch auch einen schönen Tag und verabschiede dich.",
+    "schluessel": [
+     [
+      "nawzajem",
+      "milego dnia"
+     ],
+     [
+      "do widzenia",
+      "do zobaczenia",
+      "czesc"
+     ]
+    ],
+    "beispiel": "Dziękuję, nawzajem! Do widzenia!",
+    "beispiel_de": "Danke, gleichfalls! Auf Wiedersehen!",
+    "lt": "mi-WE-go dnja! do wi-DSE-nja"
+   }
+  ]
+ }
+}
