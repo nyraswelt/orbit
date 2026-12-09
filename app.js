@@ -56,6 +56,8 @@ async function zeichnen() {
 
   const view = $('view');
   view.innerHTML = '';
+  view.onclick = null;     // Ereignisse des vorher offenen Moduls entfernen
+  view.onchange = null;
   try {
     if (modul) await modul.render(view, kontext());
     else if (tab === 'heute') await heuteZeichnen(view);
