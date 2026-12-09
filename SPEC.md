@@ -1,0 +1,325 @@
+# Orbit – Spezifikation
+
+Stand: 09.12.2026 · Version 0.2
+
+Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
+
+---
+
+## 1. Worum es geht
+
+Orbit ist eine persönliche App für den Alltag und die Fitness einer einzelnen Nutzerin. Sie wird fast nur am iPhone genutzt, gelegentlich am PC für Übersichten und Wochenplanung. Vorerst ist Orbit nur für die Nutzerin selbst gedacht, eventuell testet ein Freund mit. Ein Eintrag im App Store ist nicht geplant.
+
+Anlass war ein bestehendes PC-Programm eines Freundes mit ähnlichen Funktionen. Es funktioniert gut, ist aber zu verschachtelt (zu viele Klicks bis zu einem Modul) und läuft nur am PC. Orbit soll das Gegenteil sein: flach, schnell und fürs Handy gemacht.
+
+## 2. Grundregeln
+
+1. **Handy zuerst.** Jede Ansicht wird für die iPhone-Breite gebaut. Am PC wird sie nur breiter, nicht anders.
+2. **Höchstens zwei Tipps** von der Startseite bis zu jeder Funktion.
+3. **Eine App, zwei Bereiche.** Alltag und Fitness liegen in einer App und teilen sich einen gemeinsamen Speicher. Daten müssen nie von Hand zwischen Bereichen verschoben werden.
+4. **Bausteine (Module).** Jede Funktion ist ein eigenes Modul. Ein neues Modul wird eingesteckt, ohne andere Module zu ändern. Was mehrere Module brauchen (z. B. die Wiederholungs-Technik), liegt einmal im Kern und wird geteilt.
+5. **Daten bleiben erhalten.** Kein Update darf vorhandene Daten löschen oder unbrauchbar machen (siehe Abschnitt 5).
+6. **Kostenlos im Betrieb.** Keine laufenden Kosten, keine bezahlten KI-Schnittstellen. Wo eine KI sinnvoll wäre, gibt die App einen fertigen Text zum Kopieren aus, den die Nutzerin in ihr Claude-Projekt einfügt.
+7. **Privat.** Persönliche Daten (Einträge, Fotos, Körperwerte, Periode, Tagebuch) bleiben auf dem Gerät. Sie landen nie im Code-Repository.
+8. **Ruhiger Ton.** Die App urteilt nicht. Hinweise sind freundlich und erklärend, nie mahnend.
+9. **Rücksicht bei Körperwerten.** Zahlen wie das Gewicht lösen bei der Nutzerin schnell schlechte Gefühle aus. Körperwerte sind deshalb freiwillig und lassen sich ausblenden. Kalorien zählen ist kein Bestandteil der App (siehe 8.8).
+
+## 3. Technik
+
+- **Art:** Web-App (Progressive Web App), die man in Safari öffnet und über „Teilen → Zum Home-Bildschirm“ wie eine normale App ablegt.
+- **Code:** einfaches HTML, CSS und JavaScript (ES-Module), ohne Build-Schritt und ohne großes Framework. So bleibt das Projekt für Einsteiger lesbar.
+- **Speicher:** IndexedDB im Browser (auch für Fotos und Bilder). Eine kleine eigene Speicher-Schicht kapselt den Zugriff, sodass Module nie direkt auf die Datenbank zugreifen.
+- **Offline:** Die App funktioniert ohne Internet (Service Worker).
+- **Hosting:** öffentliches GitHub-Repository mit GitHub Pages (kostenlos). Fremde können den Code lesen, aber nichts verändern; die Daten der Nutzerin liegen nie im Repository. Das GitHub-Konto ist mit Zwei-Faktor-Anmeldung geschützt. Im Projekt gibt es keine Passwörter oder Schlüssel.
+- **Sprachausgabe:** Web Speech API (`speechSynthesis`), Stimme passend zur Sprache (für Polnisch `pl-PL`).
+- **Spracheingabe:** über die Diktierfunktion der iPhone-Tastatur in ein Textfeld (eine Web-App darf auf dem iPhone nicht zuverlässig selbst aufs Mikrofon zugreifen).
+
+### Bekannte Grenzen von Web-Apps auf dem iPhone
+
+- **Apple Health und Apple-Kalender** lassen sich nicht direkt auslesen. Übergang über iOS-Kurzbefehle, die Daten als Text zusammenstellen, den man in Orbit einfügt. Automatisch geht das erst mit einer echten iPhone-App (dafür bräuchte man später das MacBook).
+- **Benachrichtigungen** (z. B. Medikamente, Wechsel-Erinnerung) sind eingeschränkt. Bis zu einer Lösung gilt: Orbit zeigt Erinnerungen in der App an. Für feste Uhrzeiten kann die Nutzerin zusätzlich die iOS-Erinnerungen-App verwenden.
+- **Daten liegen nur auf einem Gerät.** Handy und PC gleichen sich nicht automatisch ab. Deshalb gibt es Export und Import (Abschnitt 9).
+
+## 4. Aufbau der App
+
+Unten eine feste Leiste mit vier Tabs:
+
+| Tab | Inhalt |
+|---|---|
+| **Heute** | Startseite, sammelt das Wichtigste aus beiden Bereichen |
+| **Alltag** | Kacheln der Alltags-Module |
+| **Fitness** | Kacheln der Fitness-Module |
+| **Mehr** | Sicherung, Einstellungen, Infos |
+
+Jedes Modul erscheint als Kachel mit Symbol, Name, Kurzbeschreibung und Status (fertig, zum Ausprobieren, geplant). Ein Tipp auf die Kachel öffnet das Modul, oben gibt es einen Zurück-Pfeil.
+
+### Modul-Vertrag
+
+Jedes Modul liegt in einem eigenen Ordner unter `modules/<id>/` und meldet sich mit einer Beschreibung an:
+
+```js
+export default {
+  id: 'sprachen',            // eindeutig, ändert sich nie
+  area: 'alltag',            // 'alltag' | 'fitness'
+  title: 'Sprachen',
+  icon: 'speech',
+  status: 'fertig',          // 'fertig' | 'probe' | 'geplant'
+  schemaVersion: 1,          // Version der Datenstruktur dieses Moduls
+  migrate(data, fromVersion) { /* alte Daten auf neue Version bringen */ },
+  render(container, ctx) { /* Ansicht zeichnen */ },
+  today(ctx) { /* optional: Karte für „Heute“ */ }
+};
+```
+
+Eine zentrale Liste (`modules/index.js`) führt alle Module auf. Ein neues Modul = ein neuer Ordner plus ein Eintrag in dieser Liste.
+
+### Gemeinsamer Kern (`core/`)
+
+- `speicher.js` – Zugriff auf IndexedDB, Migrationen, Sicherung
+- `wiederholung.js` – Wiederholungs-Technik für Lernkarten (genutzt von „Sprachen“ und „Lernen“)
+- `sprache.js` – Vorlesen (Sprachausgabe) und Vergleich von Diktat und Zieltext
+- `ui.js` – gemeinsame Bausteine wie Kacheln, Karten, Auswahlknöpfe
+
+## 5. Daten
+
+- Ein gemeinsamer Speicher, darin ein eigener Bereich pro Modul (`sprachen`, `zeit`, `periode` …).
+- Module dürfen die Daten anderer Module **lesen** (z. B. „Heute“ liest die Periode), aber nur ihre eigenen **schreiben**.
+- Jede Datenstruktur hat eine `schemaVersion`. Ändert sich die Struktur, schreibt das Modul eine `migrate`-Funktion. Beim Start werden alte Daten automatisch umgebaut, nie gelöscht.
+- Vor jeder Migration legt die App automatisch eine Sicherung an.
+
+## 6. Bereich „Heute“
+
+Zeigt auf einen Blick, mit Daten aus beiden Bereichen:
+
+- **Tages-Check** (Details und Regeln in 8.1), daraus eine Empfehlung fürs Training.
+- **Mondphase** mit Beleuchtung in Prozent (wird in der App berechnet, siehe 8.9).
+- **Heute geplant:** Trainingseinheiten aus dem Wochenplan, angepasst an den Tages-Check.
+- **Medikamente** zum Abhaken.
+- **Läuft bald ab:** Vorrat mit nahem Haltbarkeitsdatum.
+- **Fristen** in den nächsten Tagen.
+- **Termine**, sofern über Kurzbefehl übernommen.
+- **Zeiterfassung**, wenn eingestempelt, mit aktuellem Überstunden-Saldo.
+- **Lernen fällig:** Anzahl der Karten (Sprachen und Lernen), die heute zur Wiederholung anstehen.
+- **Periode läuft**, mit Schnellzugriff auf „Wechsel eintragen“.
+
+Karten ohne Inhalt werden ausgeblendet.
+
+## 7. Bereich „Alltag“
+
+### 7.1 Sprachen (erstes Modul)
+
+Das Modul ist für beliebige Sprachen gebaut. Jede Sprache ist ein eigener Kurs mit eigenem Inhaltsordner (`content/sprachen/<sprachcode>/`, z. B. `pl` für Polnisch). Eine neue Sprache braucht nur neue Inhalte und eine passende Lautschrift-Regel, keinen neuen Code. Der erste Kurs ist Polnisch.
+
+#### Kurs Polnisch
+
+**Ziel:** Für eine Reise nach Polen (2027) sicher sprechen, fragen und verstehen. Sprechen und feste Sätze haben Vorrang, Grammatik ist zweitrangig.
+
+**Lehrplan:** Der Orbit-Learning-Lehrplan mit 6 Niveaus (A1 bis C2), 73 Themenmodulen und 292 Lektionen (je Modul 4 Lektionen, C2 hat 13 Module). Der Lehrplan wird als `content/sprachen/pl/lehrplan.json` im Projekt abgelegt.
+
+**Ausbau in Stufen:**
+1. A1 komplett mit Inhalten (12 Module, 48 Lektionen).
+2. A2 bis C2 erscheinen als Übersicht und werden nach Bedarf mit Inhalten gefüllt.
+
+**Änderungen gegenüber der Vorlage:**
+- Das Modul „Laute, Schrift & Aussprache“ wird in A1 an den Anfang gezogen.
+- Reihenfolge in A1 nach Reisebedarf: Laute → Ankommen & begrüßen → Zahlen & Preise → Café & Restaurant → Unterwegs → Hotel → Hilfe & Notfälle → übrige Module.
+- Grammatik gibt es nicht als eigene Lektion, sondern nur als freiwillige Randnotiz an einzelnen Sätzen (z. B. „Warum kawę statt kawa?“).
+
+**Lautschrift-Regeln Polnisch (deutsch):** `sch/tsch` hart wie in „Schule“; `sch'/tsch'/dsch'` weich; `sh` stimmhaft wie J in „Journal“; `s` summend; `ß` scharf; `y` dumpfes i; `ł` wie englisches w. Betonung in GROSSBUCHSTABEN.
+
+#### Für alle Sprachen
+
+**Jede Karte zeigt:**
+- Text in der Fremdsprache
+- Lautschrift für deutsche Ohren
+- offizielle Lautschrift (IPA), klein
+- deutsche Bedeutung
+- optional Hinweis oder Randnotiz
+
+**Vorsprechen:** so oft und so lange wie gewünscht.
+- Knopf „Anhören“, beliebig oft drückbar
+- drei Geschwindigkeiten: normal, langsam, sehr langsam
+- Endlosschleife: wiederholt das Wort oder den Satz mit kurzer Pause, bis die Nutzerin stoppt
+- auch einzelne Wörter innerhalb eines Satzes antippbar
+
+**Ablauf jeder Lektion:**
+1. Hören
+2. Nachsprechen (Diktat über die passende iPhone-Tastatur, Vergleich mit dem Zieltext)
+3. Verstehen (Abfrage: Deutsch sehen, Fremdsprache sagen oder schreiben)
+4. Mini-Dialog
+5. Kurze Wiederholung
+
+**Prüfung beim Nachsprechen:** exakt richtig → „Super“; nur Sonderzeichen falsch → „Fast“; Ähnlichkeit ab 75 % (Levenshtein) → „Nah dran“; sonst „Nochmal hören“. Die Prüfung testet, ob die Spracherkennung die Nutzerin verstanden hat, sie ersetzt kein menschliches Ohr.
+
+**Wiederholung:** über `core/wiederholung.js`. Karten, die noch nicht sitzen, kommen nach festen Abständen automatisch wieder (z. B. 1, 3, 7, 14 Tage). Eine Karte gilt als sicher, wenn sie zweimal in Folge richtig war.
+
+**Probegespräche:**
+- Nach jedem Modul ein kurzes Gespräch: Die App spielt ein Gegenüber (z. B. Kellnerin), stellt Fragen in der Fremdsprache, die Nutzerin antwortet frei. Szenen werden zufällig aus dem bereits Gelernten gemischt. Geprüft wird, ob Schlüsselwörter vorkommen, nicht ein bestimmter Satz.
+- Nach jedem dritten Modul ein großes Gespräch, das mehrere Situationen verbindet.
+- Für ein wirklich freies Gespräch erzeugt die App eine Rollenspiel-Anweisung zum Kopieren, mit Szene, Niveau und den bisher gelernten Wörtern. Die Nutzerin fügt sie in Claude ein und übt dort per Sprachmodus.
+
+**Einrichtungshilfe:** Anleitung, wie man die Tastatur der jeweiligen Sprache und die Diktierfunktion auf dem iPhone aktiviert.
+
+### 7.2 Zeiterfassung
+
+- Ein- und Ausstempeln mit einem Tipp, laufende Uhr, Tagessumme, Liste der Einträge, nachträgliches Bearbeiten.
+- **Überstundenkonto:** Sollzeit pro Arbeitstag einstellbar (Gleitzeit). Die App zeigt den laufenden Saldo (Plus- oder Minusstunden), dazu Wochen- und Monatssummen. Startsaldo eintragbar.
+- **Urlaubskonto:** Jahresanspruch in Tagen, genommene und geplante Urlaubstage, Resturlaub. Halbe Tage möglich. Urlaubs- und Feiertage zählen nicht als Fehlzeit.
+- Optional: Krankheitstage erfassen, ebenfalls ohne Einfluss auf den Saldo.
+
+### 7.3 Kalender
+
+Termine per Kurzbefehl aus dem Apple-Kalender übernehmen. Zeigt, an welchen Tagen wenig Zeit fürs Training bleibt. Wochenübersicht für die Planung am PC.
+
+### 7.4 Medikamente
+
+Einnahmezeiten hinterlegen, auf „Heute“ abhaken, Hinweis, wenn eine Packung zur Neige geht.
+
+### 7.5 Vorrat
+
+Was ist da, wie viel, bis wann haltbar. Hinweis einige Tage vor Ablauf. Was leer ist, wandert automatisch auf die Einkaufsliste.
+
+### 7.6 Einkaufsliste
+
+Befüllt sich aus dem Vorrat, eigene Einträge möglich, im Laden mit einem Tipp abhaken.
+
+### 7.7 Dokumente
+
+Fotos und PDFs, sortiert nach Bereichen (Auto, Wohnen, Arbeit …). Nur auf dem Gerät gespeichert.
+
+### 7.8 Fristen
+
+TÜV, Versicherungen, Verträge, Kündigungsfristen, mit rechtzeitiger Vorwarnung auf „Heute“.
+
+### 7.9 Lernen
+
+Zum Abfragen von Lernstoff, z. B. für eine Ausbildung.
+
+- **Stapel** pro Fach oder Thema, darin Lernkarten (Frage und Antwort) und Auswahlfragen (Multiple Choice).
+- **Abfrage** am Handy, auch offline, mit derselben Wiederholungs-Technik wie bei den Sprachen (`core/wiederholung.js`).
+- **Fortschritt** pro Stapel: wie viele Karten sitzen, wie viele fällig sind.
+- **Import:** Die Nutzerin lädt ihre Lerninhalte bei Claude hoch; Claude erstellt daraus Karten im Orbit-Format (JSON), die sie in die App importiert. Eigene Karten lassen sich auch direkt in der App anlegen.
+- **Erklären lassen:** Zu jeder Karte ein Knopf „Bei Claude nachfragen“, der Frage und Antwort als Text zum Kopieren bereitstellt.
+
+## 8. Bereich „Fitness“
+
+Drei Säulen: **Kraft**, **Cardio**, **Mobilität**. Dazu Wochenplan, Muskel-Ampel, Periode, Körper & Fortschritt und Tagebuch.
+
+### 8.1 Tages-Check und Anpassung (regelbasiert, ohne KI)
+
+Der Check hat zwei Ebenen, damit er an normalen Tagen schnell geht.
+
+**Schnell (jeden Tag):**
+- Schlafqualität: sehr schlecht · schlecht · okay · gut · sehr gut
+- Energie: 1 bis 5
+- Zeit fürs Training heute: keine · wenig (unter 30 Min.) · normal · viel
+
+**Mehr Details (aufklappbar, nur bei Bedarf):**
+- Schlafdauer: unter 5 h · 5–6 h · 6–7 h · 7–8 h · über 8 h (später per Kurzbefehl von der Apple Watch)
+- Schlaf gestört: schwer eingeschlafen · oft aufgewacht · zu früh wach
+- Stress: niedrig · mittel · hoch
+- Lust aufs Training: keine · etwas · viel
+- Muskelkater: leicht oder stark, Ort: Beine · Po · Rücken · Brust · Schultern · Arme · Bauch
+- Schmerzen: Ort: Kopf · Nacken · Schulter · Rücken · Knie · Hüfte · Handgelenk · Bauch, jeweils leicht oder stark
+- Sonstiges: Krämpfe · Erkältung oder krank · verspannt · Kreislauf schwach · alles gut
+- Periode: wird automatisch aus dem Periodenmodul übernommen
+
+**Regeln:**
+- Schlaf schlecht oder sehr schlecht, Energie 1–2, Krämpfe, starke Periode oder hoher Stress → **leichter Tag:** ein Satz weniger pro Übung, Gewicht wie beim letzten Mal.
+- Schlaf gut oder sehr gut, Energie 4–5 → **starker Tag:** Steigerung erlaubt, wenn die Sätze leicht waren.
+- Muskelkater stark an einer Stelle → diese Muskelgruppe heute auslassen, andere trainieren.
+- Schmerzen an einem Gelenk oder Körperteil → Übungen, die es belasten, durch schonende Alternativen ersetzen. Bei starken Schmerzen: Hinweis, lieber zu pausieren.
+- Erkältung, krank oder Kreislauf schwach → Ruhetag, höchstens ein Spaziergang.
+- Wenig Zeit → Kurzprogramm mit den wichtigsten Übungen. Keine Zeit → Ruhetag, Plan verschiebt sich.
+- Keine Lust, sonst alles okay → kleine Einstiegseinheit vorschlagen, ohne Druck.
+- Sonst → Training wie geplant.
+
+### 8.2 Krafttraining
+
+- **Übungsdatenbank** mit Haupt- und Nebenmuskeln, Ausführungs- und Sicherheitstipps und eigenen Bildern oder Bildreihen pro Übung (keine Videos der Nutzerin).
+- **Erfassung pro Satz:** Gewicht, Wiederholungen, „Wiederholungen im Tank“ (wie viele noch gegangen wären).
+- **Wiederholungsbereiche:** pro Übung wählbar, Standard 12–15 oder 15–20.
+- **Steigerung:** Oberes Ende des Bereichs in allen Sätzen mit Reserve geschafft → beim nächsten Mal nächstes verfügbares Gewicht, Start am unteren Ende des Bereichs. Ist der Gewichtssprung zu groß (die Wiederholungen fallen unter den Bereich), bleibt das alte Gewicht und die Wiederholungen werden schrittweise gesteigert. Zu schwer → gleich bleiben oder leichter.
+- **Geräteprofile (Standard-Studio):**
+  - Kurzhanteln: 1 bis 10 kg in 1-kg-Schritten, danach in 2-kg-Schritten
+  - Steckgewichte (Maschinen, Kabelzug): 2,5 · 5 · 7,5 · 10 kg, danach in 5-kg-Schritten
+  - Weitere Geräte und Schritte frei anlegbar
+  Die App schlägt nur Gewichte vor, die es wirklich gibt.
+- **Studio-Profile:** Werte und Geräteprofile pro Studio getrennt. In einem neuen Studio startet die App vorsichtig und pendelt sich über die ersten Sätze ein. Freie Gewichte gelten überall gleich.
+
+### 8.3 Cardio & Sport
+
+Laufband, Fahrrad, Crosstrainer, Stairmaster, Rudergerät, Schwimmen, Spazierengehen, plus eigene Sportarten (z. B. Badminton). Erfasst werden Dauer, gefühlte Anstrengung und je nach Sport Strecke oder Bahnen. Daten der Apple Watch per Kurzbefehl einfügbar.
+
+### 8.4 Mobilität
+
+Dehnübungen passend zu den zuletzt trainierten Muskeln. Achtet darauf, dass über die Woche keine Muskelgruppe fehlt.
+
+### 8.5 Wochenplan
+
+Verteilt Kraft, Cardio, Mobilität und Ruhetage auf die Woche. Berücksichtigt Termine und Tages-Check. Schwimmen und Krafttraining wechseln sich ab.
+
+### 8.6 Muskel-Ampel
+
+Zählt die Sätze pro Muskelgruppe in der laufenden Woche gegen einen Zielwert. Grün ab 80 %, Gelb ab 50 %, sonst Rot. Zeigt schon beim Zusammenstellen eines Plans, was zu kurz kommt oder zu viel ist.
+
+### 8.7 Periode
+
+- Beim Wechsel tippt die Nutzerin die Tampongröße an, die Uhrzeit trägt die App ein. Größen nach Saugstärke (Tropfen 1 bis 4: Mini, Normal, Super, Super Plus), voreingestellt auf die Marke der Nutzerin.
+- Aus Größe und Tragedauer schätzt die App die Stärke (leicht, mittel, stark) und zeigt den Verlauf je Periode.
+- Periodenbeginn wird gespeichert, da der Zyklus unregelmäßig ist. Keine geratene Zyklusphase.
+- **Sicherheit:** Hinweis nach spätestens 8 Stunden Tragedauer. Bei mehreren großen Tampons hintereinander in je 2 Stunden oder weniger erscheint der Hinweis, das ärztlich abklären zu lassen.
+- Die Werte fließen in den Tages-Check und in die Hinweise bei der Waage ein.
+
+### 8.8 Körper & Fortschritt
+
+- Gewicht, Körperfett, Muskeln und Wasser (Waagenwerte), Umfänge, Größe, Fortschrittsfotos (nur auf dem Gerät).
+- **Zahlen ausblendbar.** Standard ist eine Trendrichtung über mehrere Wochen, keine einzelnen Tageswerte.
+- Beim Wiegen können Umstände angetippt werden (viel Kohlenhydrate oder salzig, noch nicht auf Toilette, Periode, harter Trainingstag). Bei Ausreißern nach oben erscheint ein ruhiger Hinweis („Wahrscheinlich Wasser, dein Trend ist unverändert“).
+- Fortschritt zeigt sich auch an anderen Dingen: Kraftwerte, Energie, Schlaf. Diese stehen gleichwertig daneben.
+- Kein Kalorienzähler.
+
+### 8.9 Mondphase
+
+Wird aus dem Datum berechnet und neben Schlaf, Energie und Training gespeichert, damit die Nutzerin selbst sehen kann, ob es bei ihr ein Muster gibt. Die App behauptet keinen Zusammenhang.
+
+### 8.10 Tagebuch
+
+Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „Kopieren für Claude“, um ihn bei Bedarf in ein eigenes Claude-Projekt einzufügen. Keine KI-Antwort in der App.
+
+## 9. Bereich „Mehr“
+
+- **Sicherung:** alle Daten als Datei exportieren und wieder importieren. Erinnerung, wenn die letzte Sicherung länger als zwei Wochen her ist.
+- **Einstellungen:** Körperzahlen ein/aus, Studio- und Geräteprofile, Tampon-Marke, Lautschrift ein/aus, Sollarbeitszeit und Urlaubsanspruch.
+- **Über Orbit:** Version und Änderungsliste.
+
+## 10. Reihenfolge des Baus
+
+| Phase | Inhalt |
+|---|---|
+| 0 | Repository, diese Spec, Projektstruktur, GitHub Pages |
+| 1 | Grundgerüst: Tabs, Modul-Liste, Kern (Speicher, Wiederholung, Sprache), Sicherung, Offline |
+| 2 | Sprachen-Modul mit Kurs Polnisch A1 vollständig, inkl. Wiederholung und Probegesprächen |
+| 3 | Heute + Tages-Check + Periode + Tagebuch |
+| 4 | Krafttraining mit Übungsdatenbank, Geräteprofilen und Muskel-Ampel |
+| 5 | Cardio, Mobilität, Wochenplan |
+| 6 | Körper & Fortschritt |
+| 7 | Alltagsmodule: Zeiterfassung mit Überstunden- und Urlaubskonto, Medikamente, Vorrat, Einkaufsliste, Fristen, Dokumente, Kalender |
+| 8 | Lernen (spätestens vor Beginn einer Ausbildung, Mitte 2027) |
+| später | Polnisch A2 bis C2, weitere Sprachen, Kurzbefehle für Health und Kalender, eventuell echte iPhone-App |
+
+## 11. Offene Entscheidungen
+
+- **Erinnerungen:** wie zuverlässig Benachrichtigungen werden müssen, oder ob die iOS-Erinnerungen-App reicht.
+- **Reisetermin Polen**, um die A1-Lektionen passend zu takten.
+- **Sollarbeitszeit und Urlaubsanspruch** für die Zeiterfassung (wird in den Einstellungen eingetragen).
+
+## 12. Arbeitsweise mit KI (Claude Code oder Codex)
+
+1. Vor jeder Aufgabe diese Spec lesen.
+2. Neue Wünsche oder Änderungen zuerst hier eintragen, dann umsetzen. Die Versionsnummer oben wird erhöht.
+3. In kleinen Schritten arbeiten: ein Modul oder eine Funktion pro Schritt.
+4. Jeden Schritt in einfachem Deutsch erklären: was wurde gemacht, warum, und wie man es ausprobiert. Die Nutzerin programmiert nicht selbst und will verstehen, was passiert.
+5. Nie vorhandene Daten löschen; jede Strukturänderung braucht eine Migration.
+6. Immer in iPhone-Breite prüfen.
+7. Keine persönlichen Daten, Fotos, Sicherungsdateien, Passwörter oder Schlüssel ins Repository.
