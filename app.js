@@ -41,7 +41,10 @@ function gehe(ziel) {
 
 /* ---------- Zeichnen ---------- */
 
+let zeichenNr = 0;   // verhindert, dass eine langsamere, ältere Ansicht eine neuere überschreibt
+
 async function zeichnen() {
+  const nr = ++zeichenNr;
   const { tab, modul } = aktuelleAnsicht();
 
   $('back').hidden = !modul;
@@ -54,8 +57,10 @@ async function zeichnen() {
     `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}>${icon(k)}<span>${t}</span></button>`
   ).join('');
 
-  const view = $('view');
-  view.innerHTML = '';
+  // Neue Ansicht wird in einem frischen Element aufgebaut und erst am Ende eingesetzt.
+  // So bleiben keine Ereignisse eines vorher offenen Moduls hängen.
+  const view = document.createElement('main');
+  view.id = 'view';
   try {
     if (modul) await modul.render(view, kontext());
     else if (tab === 'heute') await heuteZeichnen(view);
@@ -65,6 +70,8 @@ async function zeichnen() {
     console.error(fehler);
     view.innerHTML = `<div class="alert warn">Hier ist etwas schiefgegangen. Deine Daten sind davon nicht betroffen.<br><small>${esc(fehler.message)}</small></div>`;
   }
+  if (nr !== zeichenNr) return;          // inzwischen wurde schon etwas Neueres angefordert
+  $('view').replaceWith(view);
   window.scrollTo(0, 0);
 }
 

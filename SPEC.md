@@ -1,6 +1,6 @@
 # Orbit – Spezifikation
 
-Stand: 09.12.2026 · Version 0.4
+Stand: 09.12.2026 · Version 0.5
 
 Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
 
@@ -265,11 +265,30 @@ Zählt die Sätze pro Muskelgruppe in der laufenden Woche gegen einen Zielwert. 
 
 ### 8.7 Periode
 
-- Beim Wechsel tippt die Nutzerin die Tampongröße an, die Uhrzeit trägt die App ein. Größen nach Saugstärke (Tropfen 1 bis 4: Mini, Normal, Super, Super Plus), voreingestellt auf die Marke der Nutzerin.
-- Aus Größe und Tragedauer schätzt die App die Stärke (leicht, mittel, stark) und zeigt den Verlauf je Periode.
-- Periodenbeginn wird gespeichert, da der Zyklus unregelmäßig ist. Keine geratene Zyklusphase.
-- **Sicherheit:** Hinweis nach spätestens 8 Stunden Tragedauer. Bei mehreren großen Tampons hintereinander in je 2 Stunden oder weniger erscheint der Hinweis, das ärztlich abklären zu lassen.
-- Die Werte fließen in den Tages-Check und in die Hinweise bei der Waage ein.
+**Erfassen**
+- Beim Einsetzen eines neuen Tampons tippt die Nutzerin die Größe an, die Uhrzeit trägt die App ein. Größen nach Saugstärke (Tropfen 1 bis 4: Mini, Normal, Super, Super Plus). Voreingestellte Marke: Jessa (dm), in den Einstellungen des Moduls änderbar.
+- Die Nutzerin trägt zusätzlich eine Binde als Auslaufschutz. Nach dem Antippen der Größe kann sie optional angeben, wie die Binde beim Wechsel aussah: sauber · etwas · deutlich. Das bezieht sich auf den gerade gewechselten Tampon.
+- Der letzte Eintrag lässt sich rückgängig machen, und seine Uhrzeit lässt sich korrigieren (falls das Antippen vergessen wurde).
+- „Periode beendet“ schließt die laufende Periode ab. Eine neue Periode beginnt automatisch mit dem ersten Wechsel, wenn der letzte Eintrag mehr als drei Tage zurückliegt oder die vorige Periode beendet wurde.
+
+**Anzeigen**
+- Aktueller Tampon: Größe, eingesetzt um, Tragedauer mit Fortschrittsbalken bis 8 Stunden. Ab 6 Stunden „bald wechseln“, ab 8 Stunden „jetzt wechseln“.
+- Liste der Wechsel der laufenden Periode mit Tragedauer und geschätzter Stärke.
+- Verlauf der laufenden Periode: pro Tag die stärkste geschätzte Stärke.
+- Frühere Perioden: Beginn, Dauer in Tagen, Abstand zum vorigen Beginn (Zykluslänge). Keine Vorhersage und keine geratene Zyklusphase, da der Zyklus unregelmäßig ist.
+
+**Stärke schätzen**
+- Saugstärke (Tropfen 1 bis 4) geteilt durch Tragedauer in Stunden (mindestens eine halbe Stunde). Unter 0,5 leicht, unter 1,2 mittel, unter 2 stark, sonst sehr stark.
+- Binde „etwas“ → eine Stufe stärker, „deutlich“ → zwei Stufen stärker (höchstens „sehr stark“).
+- Die Schätzung ist ein Richtwert und wird auch so beschriftet.
+
+**Sicherheit**
+- Hinweis bei 8 Stunden Tragedauer: jetzt wechseln. Web-Apps können auf dem iPhone keine zuverlässige Erinnerung schicken; die App weist darauf hin, dass ein iPhone-Timer helfen kann.
+- Warnhinweis bei sehr starker Blutung: drei Tampons der Größe Super oder Super Plus hintereinander in je höchstens 2 Stunden, oder zweimal hintereinander „Binde deutlich“ bei höchstens 3 Stunden Tragedauer. Text: ärztlich abklären lassen; bei Schwindel, Herzrasen oder starker Schwäche sofort ärztliche Hilfe holen.
+
+**Verknüpfungen**
+- Karte auf „Heute“, solange eine Periode läuft: Periodentag, aktueller Tampon, Tragedauer, Knopf zum Modul.
+- Später: Werte fließen in den Tages-Check und in die Hinweise bei der Waage ein.
 
 ### 8.8 Körper & Fortschritt
 
@@ -300,8 +319,8 @@ Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „
 |---|---|
 | 0 | Repository, diese Spec, Projektstruktur, GitHub Pages |
 | 1 | Grundgerüst: Tabs, Modul-Liste, Kern (Speicher, Wiederholung, Sprache), Sicherung, Offline |
-| 2 | Sprachen-Modul mit Kurs Polnisch A1 vollständig, inkl. Wiederholung und Probegesprächen |
-| 3 | Heute + Tages-Check + Periode + Tagebuch |
+| 2 | Periode (vorgezogen, damit es sofort im Alltag getestet werden kann) |
+| 3 | Sprachen-Modul mit Kurs Polnisch A1 vollständig, inkl. Wiederholung und Probegesprächen; danach Heute mit Tages-Check und Tagebuch |
 | 4 | Krafttraining mit Übungsdatenbank, Geräteprofilen und Muskel-Ampel |
 | 5 | Cardio, Mobilität, Wochenplan |
 | 6 | Körper & Fortschritt |
