@@ -1,0 +1,41 @@
+// Zentrale Liste aller Module.
+// Ein neues Modul = ein neuer Ordner unter modules/ plus eine Zeile hier.
+// Die Reihenfolge hier ist die Reihenfolge der Kacheln.
+
+import sprachen from './sprachen/index.js';
+import zeit from './zeit/index.js';
+import kalender from './kalender/index.js';
+import medikamente from './medikamente/index.js';
+import vorrat from './vorrat/index.js';
+import einkauf from './einkauf/index.js';
+import dokumente from './dokumente/index.js';
+import fristen from './fristen/index.js';
+import lernen from './lernen/index.js';
+import kraft from './kraft/index.js';
+import cardio from './cardio/index.js';
+import mobilitaet from './mobilitaet/index.js';
+import wochenplan from './wochenplan/index.js';
+import ampel from './ampel/index.js';
+import periode from './periode/index.js';
+import koerper from './koerper/index.js';
+import tagebuch from './tagebuch/index.js';
+
+export const MODULE = [
+  sprachen,
+  zeit,
+  kalender,
+  medikamente,
+  vorrat,
+  einkauf,
+  dokumente,
+  fristen,
+  lernen,
+  kraft,
+  cardio,
+  mobilitaet,
+  wochenplan,
+  ampel,
+  periode,
+  koerper,
+  tagebuch
+];
