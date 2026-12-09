@@ -291,7 +291,7 @@ Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „
 
 - **Sicherung:** alle Daten als Datei exportieren und wieder importieren. Erinnerung, wenn die letzte Sicherung länger als zwei Wochen her ist.
 - **Einstellungen:** Körperzahlen ein/aus, Studio- und Geräteprofile, Tampon-Marke, Lautschrift ein/aus, Sollarbeitszeit und Urlaubsanspruch.
-- **Aussehen:** Die App hat ein festes Hintergrundbild, das als Datei im Repository liegt (`img/hintergrund.webp`, optional eine dunkle Variante `img/hintergrund-dunkel.webp`). Karten sind dann leicht durchscheinend, damit Text lesbar bleibt. Hell, dunkel oder automatisch. Farben: Blau für den Bereich Alltag, Lila für den Bereich Fitness. App-Symbol: Planet mit Ring (`icons/`). Alle Bilder im Repository sind öffentlich, daher keine persönlichen Fotos.
+- **Aussehen:** Die App hat ein festes Hintergrundbild, das als Datei im Repository liegt (`img/hintergrund.webp`, optional eine dunkle Variante `img/hintergrund-dunkel.webp`). Karten sind dann leicht durchscheinend, damit Text lesbar bleibt. Hell, dunkel oder automatisch. Farben: Blau für den Bereich Alltag, Lila (#7c3fd6, in hellem und dunklem Modus gleich) für den Bereich Fitness. App-Symbol: Planet mit Ring (`icons/`). Alle Bilder im Repository sind öffentlich, daher keine persönlichen Fotos.
 - **Über Orbit:** Version und Änderungsliste.
 
 ## 10. Reihenfolge des Baus
