@@ -1,0 +1,4 @@
+# Sicherungen und persönliche Daten gehören nie ins Repository
+orbit-sicherung-*.json
+*.backup.json
+.DS_Store

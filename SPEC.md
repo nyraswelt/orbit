@@ -1,6 +1,6 @@
 # Orbit – Spezifikation
 
-Stand: 09.12.2026 · Version 0.2
+Stand: 09.12.2026 · Version 0.3
 
 Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
 
@@ -291,6 +291,7 @@ Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „
 
 - **Sicherung:** alle Daten als Datei exportieren und wieder importieren. Erinnerung, wenn die letzte Sicherung länger als zwei Wochen her ist.
 - **Einstellungen:** Körperzahlen ein/aus, Studio- und Geräteprofile, Tampon-Marke, Lautschrift ein/aus, Sollarbeitszeit und Urlaubsanspruch.
+- **Aussehen:** Die App hat ein festes Hintergrundbild, das als Datei im Repository liegt (`img/hintergrund.webp`, optional eine dunkle Variante `img/hintergrund-dunkel.webp`). Karten sind dann leicht durchscheinend, damit Text lesbar bleibt. Hell, dunkel oder automatisch. Alle Bilder im Repository sind öffentlich, daher keine persönlichen Fotos.
 - **Über Orbit:** Version und Änderungsliste.
 
 ## 10. Reihenfolge des Baus
