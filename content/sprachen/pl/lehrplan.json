@@ -1,0 +1,1808 @@
+{
+ "sprache": "pl",
+ "name": "Polnisch",
+ "stimme": "pl-PL",
+ "quelle": "Orbit-Learning-Lehrplan (mit ChatGPT erarbeitet), A1 in Reise-Reihenfolge",
+ "niveaus": [
+  {
+   "id": "a1",
+   "code": "A1",
+   "titel": "Elementare Sprachverwendung I",
+   "ziel": "Erste Kontakte knüpfen, einfache Bedürfnisse ausdrücken und typische Reisesituationen selbstständig bewältigen.",
+   "module": [
+    {
+     "id": "a1-laute-schrift",
+     "titel": "Laute, Schrift & Aussprache",
+     "beschreibung": "Polnisches Alphabet, typische Lautkombinationen und Lesestrategien",
+     "inhalt": true,
+     "lektionen": [
+      {
+       "id": "a1-laute-schrift-1",
+       "titel": "Das polnische Alphabet kennenlernen"
+      },
+      {
+       "id": "a1-laute-schrift-2",
+       "titel": "ą, ę, ł, ń, ó, ś, ź, ż und ć hören und lesen"
+      },
+      {
+       "id": "a1-laute-schrift-3",
+       "titel": "sz, cz, rz, ch und weitere Kombinationen"
+      },
+      {
+       "id": "a1-laute-schrift-4",
+       "titel": "Wörter laut lesen und Betonung erkennen"
+      }
+     ]
+    },
+    {
+     "id": "a1-ankommen-begruessen",
+     "titel": "Ankommen & begrüßen",
+     "beschreibung": "Begrüßungen, Höflichkeit und erste Gesprächsrituale",
+     "inhalt": true,
+     "lektionen": [
+      {
+       "id": "a1-ankommen-begruessen-1",
+       "titel": "Hallo und guten Tag – Begrüßungen unterscheiden"
+      },
+      {
+       "id": "a1-ankommen-begruessen-2",
+       "titel": "Bitte, danke und Entschuldigung"
+      },
+      {
+       "id": "a1-ankommen-begruessen-3",
+       "titel": "Du oder Sie? – höfliche Anrede"
+      },
+      {
+       "id": "a1-ankommen-begruessen-4",
+       "titel": "Sich verabschieden und ein Gespräch beenden"
+      }
+     ]
+    },
+    {
+     "id": "a1-zahlen-uhrzeit",
+     "titel": "Zahlen, Uhrzeit & Daten",
+     "beschreibung": "Zahlen im Alltag, Preise, Uhrzeiten und einfache Datumsangaben",
+     "inhalt": true,
+     "lektionen": [
+      {
+       "id": "a1-zahlen-uhrzeit-1",
+       "titel": "Zahlen 0–20 sicher verwenden"
+      },
+      {
+       "id": "a1-zahlen-uhrzeit-2",
+       "titel": "Zahlen 20–100 und Preise verstehen"
+      },
+      {
+       "id": "a1-zahlen-uhrzeit-3",
+       "titel": "Uhrzeiten erfragen und nennen"
+      },
+      {
+       "id": "a1-zahlen-uhrzeit-4",
+       "titel": "Wochentage, Monate und Datum"
+      }
+     ]
+    },
+    {
+     "id": "a1-cafe-baeckerei",
+     "titel": "Café, Bäckerei & Restaurant",
+     "beschreibung": "Bestellen, Wünsche äußern, nachfragen und bezahlen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a1-cafe-baeckerei-1",
+       "titel": "Einen Tisch erbitten und Platz nehmen"
+      },
+      {
+       "id": "a1-cafe-baeckerei-2",
+       "titel": "Getränke und Speisen bestellen"
+      },
+      {
+       "id": "a1-cafe-baeckerei-3",
+       "titel": "Vorlieben, Abneigungen und einfache Wünsche"
+      },
+      {
+       "id": "a1-cafe-baeckerei-4",
+       "titel": "Rechnung, Bezahlung und kleine Rückfragen"
+      }
+     ]
+    },
+    {
+     "id": "a1-unterwegs-orientierung",
+     "titel": "Unterwegs & Orientierung",
+     "beschreibung": "Orte finden, Verkehrsmittel nutzen und einfache Wege verstehen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a1-unterwegs-orientierung-1",
+       "titel": "Nach dem Weg fragen"
+      },
+      {
+       "id": "a1-unterwegs-orientierung-2",
+       "titel": "Links, rechts, geradeaus und Orientierung"
+      },
+      {
+       "id": "a1-unterwegs-orientierung-3",
+       "titel": "Bus, Bahn und Fahrkarten"
+      },
+      {
+       "id": "a1-unterwegs-orientierung-4",
+       "titel": "Abfahrtszeiten und einfache Verspätungen"
+      }
+     ]
+    },
+    {
+     "id": "a1-hotel-unterkunft",
+     "titel": "Hotel & Unterkunft",
+     "beschreibung": "Anreise, Buchung, Zimmer und einfache Anliegen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a1-hotel-unterkunft-1",
+       "titel": "Ankommen und eine Reservierung nennen"
+      },
+      {
+       "id": "a1-hotel-unterkunft-2",
+       "titel": "Nach Zimmer, Frühstück und WLAN fragen"
+      },
+      {
+       "id": "a1-hotel-unterkunft-3",
+       "titel": "Zimmerausstattung und einfache Probleme"
+      },
+      {
+       "id": "a1-hotel-unterkunft-4",
+       "titel": "Auschecken und bezahlen"
+      }
+     ]
+    },
+    {
+     "id": "a1-hilfe-gesundheit",
+     "titel": "Hilfe, Gesundheit & Notfälle",
+     "beschreibung": "In grundlegenden Problemsituationen verständlich reagieren",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a1-hilfe-gesundheit-1",
+       "titel": "Um Hilfe bitten und ein Problem erklären"
+      },
+      {
+       "id": "a1-hilfe-gesundheit-2",
+       "titel": "Apotheke und einfache Beschwerden"
+      },
+      {
+       "id": "a1-hilfe-gesundheit-3",
+       "titel": "Wichtige Notfallinformationen"
+      },
+      {
+       "id": "a1-hilfe-gesundheit-4",
+       "titel": "Nicht verstehen – um Wiederholung bitten"
+      }
+     ]
+    },
+    {
+     "id": "a1-ueber-mich",
+     "titel": "Ich bin … – über mich sprechen",
+     "beschreibung": "Name, Herkunft, Sprachen und persönliche Basisinformationen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a1-ueber-mich-1",
+       "titel": "Sich vorstellen und nach Namen fragen"
+      },
+      {
+       "id": "a1-ueber-mich-2",
+       "titel": "Herkunft und Wohnort nennen"
+      },
+      {
+       "id": "a1-ueber-mich-3",
+       "titel": "Sprachen und Sprachkenntnisse beschreiben"
+      },
+      {
+       "id": "a1-ueber-mich-4",
+       "titel": "Einfache persönliche Fragen stellen"
+      }
+     ]
+    },
+    {
+     "id": "a1-einkaufen-dienstleistungen",
+     "titel": "Einkaufen & Dienstleistungen",
+     "beschreibung": "Mengen, Größen, Farben, Preise und einfache Kaufgespräche",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a1-einkaufen-dienstleistungen-1",
+       "titel": "Im Geschäft nach etwas fragen"
+      },
+      {
+       "id": "a1-einkaufen-dienstleistungen-2",
+       "titel": "Größen, Farben und Mengen"
+      },
+      {
+       "id": "a1-einkaufen-dienstleistungen-3",
+       "titel": "Preis verstehen und bezahlen"
+      },
+      {
+       "id": "a1-einkaufen-dienstleistungen-4",
+       "titel": "Im Supermarkt und an der Kasse"
+      }
+     ]
+    },
+    {
+     "id": "a1-reise-ausfluege",
+     "titel": "Reise & Ausflüge",
+     "beschreibung": "Touristische Informationen und spontane Unternehmungen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a1-reise-ausfluege-1",
+       "titel": "Sehenswürdigkeiten und Öffnungszeiten"
+      },
+      {
+       "id": "a1-reise-ausfluege-2",
+       "titel": "Tickets und Eintritt kaufen"
+      },
+      {
+       "id": "a1-reise-ausfluege-3",
+       "titel": "Einen Ausflug planen"
+      },
+      {
+       "id": "a1-reise-ausfluege-4",
+       "titel": "Einfache Empfehlungen erfragen"
+      }
+     ]
+    },
+    {
+     "id": "a1-essen-trinken",
+     "titel": "Essen, Trinken & Vorlieben",
+     "beschreibung": "Lebensmittel, Geschmack und einfache Essenswünsche",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a1-essen-trinken-1",
+       "titel": "Lebensmittel und Getränke benennen"
+      },
+      {
+       "id": "a1-essen-trinken-2",
+       "titel": "Sagen, was man mag und nicht mag"
+      },
+      {
+       "id": "a1-essen-trinken-3",
+       "titel": "Einfach nach Zutaten fragen"
+      },
+      {
+       "id": "a1-essen-trinken-4",
+       "titel": "Imbiss, Markt und lokale Spezialitäten"
+      }
+     ]
+    },
+    {
+     "id": "a1-alltag-tagesablauf",
+     "titel": "Alltag & Tagesablauf",
+     "beschreibung": "Einfache Routinen, Orte und Aktivitäten beschreiben",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a1-alltag-tagesablauf-1",
+       "titel": "Tagesablauf in einfachen Sätzen"
+      },
+      {
+       "id": "a1-alltag-tagesablauf-2",
+       "titel": "Familie, Freunde und Kontakte"
+      },
+      {
+       "id": "a1-alltag-tagesablauf-3",
+       "titel": "Wetter und Kleidung"
+      },
+      {
+       "id": "a1-alltag-tagesablauf-4",
+       "titel": "Einfache Verabredungen"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "code": "A2",
+   "titel": "Elementare Sprachverwendung II",
+   "ziel": "In vertrauten Situationen zusammenhängender sprechen, Vergangenes erzählen und selbstständiger reisen.",
+   "module": [
+    {
+     "id": "a2-reiseplanung-reservierungen",
+     "titel": "Reiseplanung & Reservierungen",
+     "beschreibung": "Reiseabläufe organisieren und Buchungsdetails klären",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a2-reiseplanung-reservierungen-1",
+       "titel": "Reisepläne und Reisedaten besprechen"
+      },
+      {
+       "id": "a2-reiseplanung-reservierungen-2",
+       "titel": "Telefonisch oder persönlich reservieren"
+      },
+      {
+       "id": "a2-reiseplanung-reservierungen-3",
+       "titel": "Buchung ändern oder stornieren"
+      },
+      {
+       "id": "a2-reiseplanung-reservierungen-4",
+       "titel": "Nach Bedingungen und Zusatzleistungen fragen"
+      }
+     ]
+    },
+    {
+     "id": "a2-stadtleben-mobilitaet",
+     "titel": "Stadtleben & Mobilität",
+     "beschreibung": "Sich in einer Stadt zurechtfinden und Wege genauer erklären",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a2-stadtleben-mobilitaet-1",
+       "titel": "Wegbeschreibungen verstehen und geben"
+      },
+      {
+       "id": "a2-stadtleben-mobilitaet-2",
+       "titel": "ÖPNV, Umsteigen und Anschlüsse"
+      },
+      {
+       "id": "a2-stadtleben-mobilitaet-3",
+       "titel": "Taxi, Mietwagen und Parken"
+      },
+      {
+       "id": "a2-stadtleben-mobilitaet-4",
+       "titel": "Bei Verspätung oder Ausfall reagieren"
+      }
+     ]
+    },
+    {
+     "id": "a2-einkaufen-mehr",
+     "titel": "Einkaufen mit mehr Selbstständigkeit",
+     "beschreibung": "Produkte vergleichen, beraten lassen und Reklamationen beginnen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a2-einkaufen-mehr-1",
+       "titel": "Produkteigenschaften vergleichen"
+      },
+      {
+       "id": "a2-einkaufen-mehr-2",
+       "titel": "Beratung und passende Größe erfragen"
+      },
+      {
+       "id": "a2-einkaufen-mehr-3",
+       "titel": "Umtausch und einfache Reklamation"
+      },
+      {
+       "id": "a2-einkaufen-mehr-4",
+       "titel": "Markt, Apotheke und Post"
+      }
+     ]
+    },
+    {
+     "id": "a2-restaurantgespraeche-vertiefen",
+     "titel": "Restaurantgespräche vertiefen",
+     "beschreibung": "Gerichte beschreiben, Alternativen erfragen und Missverständnisse lösen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a2-restaurantgespraeche-vertiefen-1",
+       "titel": "Speisekarte und Zubereitung verstehen"
+      },
+      {
+       "id": "a2-restaurantgespraeche-vertiefen-2",
+       "titel": "Unverträglichkeiten und Essenswünsche erklären"
+      },
+      {
+       "id": "a2-restaurantgespraeche-vertiefen-3",
+       "titel": "Bestellung korrigieren und nachfragen"
+      },
+      {
+       "id": "a2-restaurantgespraeche-vertiefen-4",
+       "titel": "Feedback geben und Trinkgeldsituationen"
+      }
+     ]
+    },
+    {
+     "id": "a2-unterkunft-probleme",
+     "titel": "Unterkunft & Probleme lösen",
+     "beschreibung": "Beschwerden freundlich, aber klar formulieren",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a2-unterkunft-probleme-1",
+       "titel": "Mängel im Zimmer beschreiben"
+      },
+      {
+       "id": "a2-unterkunft-probleme-2",
+       "titel": "Um eine Lösung oder ein anderes Zimmer bitten"
+      },
+      {
+       "id": "a2-unterkunft-probleme-3",
+       "titel": "Mit Personal über Regeln und Zeiten sprechen"
+      },
+      {
+       "id": "a2-unterkunft-probleme-4",
+       "titel": "Eine Bewertung oder Rückmeldung formulieren"
+      }
+     ]
+    },
+    {
+     "id": "a2-vergangenheit-erlebnisse",
+     "titel": "Vergangenheit & Erlebnisse",
+     "beschreibung": "Einfache Erlebnisse und Reiseerfahrungen erzählen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a2-vergangenheit-erlebnisse-1",
+       "titel": "Was habe ich gestern gemacht?"
+      },
+      {
+       "id": "a2-vergangenheit-erlebnisse-2",
+       "titel": "Vergangenheitsformen im Alltag"
+      },
+      {
+       "id": "a2-vergangenheit-erlebnisse-3",
+       "titel": "Reiseerlebnisse chronologisch erzählen"
+      },
+      {
+       "id": "a2-vergangenheit-erlebnisse-4",
+       "titel": "Nach Erlebnissen anderer fragen"
+      }
+     ]
+    },
+    {
+     "id": "a2-zukunft-plaene",
+     "titel": "Zukunft, Pläne & Verabredungen",
+     "beschreibung": "Vorhaben, Absichten und Termine ausdrücken",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a2-zukunft-plaene-1",
+       "titel": "Pläne und Absichten formulieren"
+      },
+      {
+       "id": "a2-zukunft-plaene-2",
+       "titel": "Uhrzeit und Treffpunkt vereinbaren"
+      },
+      {
+       "id": "a2-zukunft-plaene-3",
+       "titel": "Einladen, zusagen und absagen"
+      },
+      {
+       "id": "a2-zukunft-plaene-4",
+       "titel": "Vorschläge machen und Alternativen finden"
+      }
+     ]
+    },
+    {
+     "id": "a2-gesundheit-unerwartete",
+     "titel": "Gesundheit & unerwartete Situationen",
+     "beschreibung": "Beschwerden, Bedürfnisse und Abläufe genauer erklären",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a2-gesundheit-unerwartete-1",
+       "titel": "Körper und häufige Beschwerden"
+      },
+      {
+       "id": "a2-gesundheit-unerwartete-2",
+       "titel": "Beim Arzt oder in der Apotheke erklären"
+      },
+      {
+       "id": "a2-gesundheit-unerwartete-3",
+       "titel": "Nach Dosierung und Anwendung fragen"
+      },
+      {
+       "id": "a2-gesundheit-unerwartete-4",
+       "titel": "Verlorene Dinge und andere Reiseprobleme"
+      }
+     ]
+    },
+    {
+     "id": "a2-wohnen-taegliches",
+     "titel": "Wohnen & tägliches Leben",
+     "beschreibung": "Wohnung, Umgebung, Haushalt und Gewohnheiten beschreiben",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a2-wohnen-taegliches-1",
+       "titel": "Wohnung und Einrichtung beschreiben"
+      },
+      {
+       "id": "a2-wohnen-taegliches-2",
+       "titel": "Nachbarschaft und Umgebung"
+      },
+      {
+       "id": "a2-wohnen-taegliches-3",
+       "titel": "Haushalt und Aufgaben"
+      },
+      {
+       "id": "a2-wohnen-taegliches-4",
+       "titel": "Gewohnheiten und Häufigkeit"
+      }
+     ]
+    },
+    {
+     "id": "a2-small-talk",
+     "titel": "Small Talk & Kontakte",
+     "beschreibung": "Kurze Gespräche beginnen, aufrechterhalten und beenden",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a2-small-talk-1",
+       "titel": "Wetter, Reise und Freizeit als Gesprächseinstieg"
+      },
+      {
+       "id": "a2-small-talk-2",
+       "titel": "Interessen und Hobbys austauschen"
+      },
+      {
+       "id": "a2-small-talk-3",
+       "titel": "Komplimente und höfliche Reaktionen"
+      },
+      {
+       "id": "a2-small-talk-4",
+       "titel": "Gespräch am Laufen halten"
+      }
+     ]
+    },
+    {
+     "id": "a2-telefonieren-nachrichten",
+     "titel": "Telefonieren & Nachrichten",
+     "beschreibung": "Einfache Telefonate und schriftliche Alltagsnachrichten",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a2-telefonieren-nachrichten-1",
+       "titel": "Telefonisch nach Informationen fragen"
+      },
+      {
+       "id": "a2-telefonieren-nachrichten-2",
+       "titel": "Name, Nummer und Details buchstabieren"
+      },
+      {
+       "id": "a2-telefonieren-nachrichten-3",
+       "titel": "Kurze Nachrichten und Chatantworten"
+      },
+      {
+       "id": "a2-telefonieren-nachrichten-4",
+       "titel": "Sprachnachrichten verstehen und verfassen"
+      }
+     ]
+    },
+    {
+     "id": "a2-alltagsszenarien-kombinieren",
+     "titel": "Alltagsszenarien kombinieren",
+     "beschreibung": "Mehrschrittige Situationen ohne auswendig gelernte Einzelsätze bewältigen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "a2-alltagsszenarien-kombinieren-1",
+       "titel": "Ein kompletter Reisetag"
+      },
+      {
+       "id": "a2-alltagsszenarien-kombinieren-2",
+       "titel": "Ein Problem im Hotel lösen"
+      },
+      {
+       "id": "a2-alltagsszenarien-kombinieren-3",
+       "titel": "Spontan neue Bekanntschaften machen"
+      },
+      {
+       "id": "a2-alltagsszenarien-kombinieren-4",
+       "titel": "A2-Szenario: unterwegs in Polen"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "code": "B1",
+   "titel": "Selbstständige Sprachverwendung I",
+   "ziel": "Gespräche zu vertrauten Themen führen, Erfahrungen schildern und eigene Ansichten verständlich vertreten.",
+   "module": [
+    {
+     "id": "b1-gespraeche-natuerlich",
+     "titel": "Gespräche natürlich führen",
+     "beschreibung": "Gesprächswechsel, Rückfragen und spontane Reaktionen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b1-gespraeche-natuerlich-1",
+       "titel": "Ein Gespräch eröffnen und vertiefen"
+      },
+      {
+       "id": "b1-gespraeche-natuerlich-2",
+       "titel": "Rückfragen und Interesse zeigen"
+      },
+      {
+       "id": "b1-gespraeche-natuerlich-3",
+       "titel": "Zustimmen, widersprechen und relativieren"
+      },
+      {
+       "id": "b1-gespraeche-natuerlich-4",
+       "titel": "Gesprächsstrategien bei Wortlücken"
+      }
+     ]
+    },
+    {
+     "id": "b1-erlebnisse-geschichten",
+     "titel": "Erlebnisse & Geschichten erzählen",
+     "beschreibung": "Zusammenhängend berichten und Erzählungen strukturieren",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b1-erlebnisse-geschichten-1",
+       "titel": "Ein Erlebnis lebendig erzählen"
+      },
+      {
+       "id": "b1-erlebnisse-geschichten-2",
+       "titel": "Reihenfolge und zeitliche Verknüpfungen"
+      },
+      {
+       "id": "b1-erlebnisse-geschichten-3",
+       "titel": "Unerwartete Ereignisse und Reaktionen"
+      },
+      {
+       "id": "b1-erlebnisse-geschichten-4",
+       "titel": "Geschichten nacherzählen"
+      }
+     ]
+    },
+    {
+     "id": "b1-meinungen-argumente",
+     "titel": "Meinungen & Argumente",
+     "beschreibung": "Standpunkte ausdrücken und begründen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b1-meinungen-argumente-1",
+       "titel": "Eigene Meinung differenziert äußern"
+      },
+      {
+       "id": "b1-meinungen-argumente-2",
+       "titel": "Gründe und Beispiele nennen"
+      },
+      {
+       "id": "b1-meinungen-argumente-3",
+       "titel": "Zustimmen und höflich widersprechen"
+      },
+      {
+       "id": "b1-meinungen-argumente-4",
+       "titel": "Vor- und Nachteile abwägen"
+      }
+     ]
+    },
+    {
+     "id": "b1-menschen-beziehungen",
+     "titel": "Menschen & Beziehungen",
+     "beschreibung": "Persönlichkeit, Beziehungen und soziale Situationen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b1-menschen-beziehungen-1",
+       "titel": "Menschen und Charakter beschreiben"
+      },
+      {
+       "id": "b1-menschen-beziehungen-2",
+       "titel": "Freundschaft und Beziehungen besprechen"
+      },
+      {
+       "id": "b1-menschen-beziehungen-3",
+       "titel": "Missverständnisse und Konflikte"
+      },
+      {
+       "id": "b1-menschen-beziehungen-4",
+       "titel": "Gefühle und Reaktionen ausdrücken"
+      }
+     ]
+    },
+    {
+     "id": "b1-arbeit-zusammenarbeit",
+     "titel": "Arbeit & Zusammenarbeit",
+     "beschreibung": "Beruf, Arbeitsalltag und gemeinsame Aufgaben",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b1-arbeit-zusammenarbeit-1",
+       "titel": "Beruf und Aufgaben beschreiben"
+      },
+      {
+       "id": "b1-arbeit-zusammenarbeit-2",
+       "titel": "Arbeitsabläufe und Zuständigkeiten"
+      },
+      {
+       "id": "b1-arbeit-zusammenarbeit-3",
+       "titel": "Termine und Absprachen im Team"
+      },
+      {
+       "id": "b1-arbeit-zusammenarbeit-4",
+       "titel": "Probleme und Lösungen am Arbeitsplatz"
+      }
+     ]
+    },
+    {
+     "id": "b1-wohnen-alltag",
+     "titel": "Wohnen, Alltag & Gesellschaft",
+     "beschreibung": "Alltagsfragen ausführlicher diskutieren",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b1-wohnen-alltag-1",
+       "titel": "Wohnen und Lebensqualität"
+      },
+      {
+       "id": "b1-wohnen-alltag-2",
+       "titel": "Stadt und Land vergleichen"
+      },
+      {
+       "id": "b1-wohnen-alltag-3",
+       "titel": "Konsum und Alltag"
+      },
+      {
+       "id": "b1-wohnen-alltag-4",
+       "titel": "Regeln, Gewohnheiten und Veränderungen"
+      }
+     ]
+    },
+    {
+     "id": "b1-medien-kultur",
+     "titel": "Medien, Kultur & Freizeit",
+     "beschreibung": "Über Inhalte sprechen und Eindrücke vermitteln",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b1-medien-kultur-1",
+       "titel": "Filme, Serien und Bücher besprechen"
+      },
+      {
+       "id": "b1-medien-kultur-2",
+       "titel": "Musik und Veranstaltungen"
+      },
+      {
+       "id": "b1-medien-kultur-3",
+       "titel": "Nachrichten und Mediennutzung"
+      },
+      {
+       "id": "b1-medien-kultur-4",
+       "titel": "Reisen und kulturelle Unterschiede"
+      }
+     ]
+    },
+    {
+     "id": "b1-gesundheit-beratung",
+     "titel": "Gesundheit & Beratung",
+     "beschreibung": "Anliegen genauer schildern und Empfehlungen verstehen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b1-gesundheit-beratung-1",
+       "titel": "Beschwerden ausführlich erklären"
+      },
+      {
+       "id": "b1-gesundheit-beratung-2",
+       "titel": "Nachfragen und Informationen präzisieren"
+      },
+      {
+       "id": "b1-gesundheit-beratung-3",
+       "titel": "Empfehlungen verstehen und abwägen"
+      },
+      {
+       "id": "b1-gesundheit-beratung-4",
+       "titel": "Gesundheit und Lebensstil diskutieren"
+      }
+     ]
+    },
+    {
+     "id": "b1-grammatik-gespraech",
+     "titel": "Grammatik im Gespräch",
+     "beschreibung": "Tempora, Fälle und Satzbau für flüssige Kommunikation festigen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b1-grammatik-gespraech-1",
+       "titel": "Aspekte und Vergangenheitsformen im Erzählen"
+      },
+      {
+       "id": "b1-grammatik-gespraech-2",
+       "titel": "Fälle und Präpositionen im Kontext"
+      },
+      {
+       "id": "b1-grammatik-gespraech-3",
+       "titel": "Nebensätze und Satzverknüpfungen"
+      },
+      {
+       "id": "b1-grammatik-gespraech-4",
+       "titel": "Verben mit Präfixen und Bedeutungsnuancen"
+      }
+     ]
+    },
+    {
+     "id": "b1-telefonate-spontane",
+     "titel": "Telefonate & spontane Kommunikation",
+     "beschreibung": "Auch ohne Vorbereitung handlungsfähig bleiben",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b1-telefonate-spontane-1",
+       "titel": "Telefonat mit unbekannten Personen"
+      },
+      {
+       "id": "b1-telefonate-spontane-2",
+       "titel": "Informationen einholen und klären"
+      },
+      {
+       "id": "b1-telefonate-spontane-3",
+       "titel": "Beschwerden und Rückfragen"
+      },
+      {
+       "id": "b1-telefonate-spontane-4",
+       "titel": "Spontane Absprachen"
+      }
+     ]
+    },
+    {
+     "id": "b1-nachrichten-kurze",
+     "titel": "Nachrichten & kurze Texte",
+     "beschreibung": "Alltagsnahe Texte verständlich verfassen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b1-nachrichten-kurze-1",
+       "titel": "Persönliche Nachrichten und Einladungen"
+      },
+      {
+       "id": "b1-nachrichten-kurze-2",
+       "titel": "Erlebnisse und Meinungen schreiben"
+      },
+      {
+       "id": "b1-nachrichten-kurze-3",
+       "titel": "Formelle Anfrage in einfacher Form"
+      },
+      {
+       "id": "b1-nachrichten-kurze-4",
+       "titel": "Informationen zusammenfassen"
+      }
+     ]
+    },
+    {
+     "id": "b1-b1-praxisprojekt",
+     "titel": "B1-Praxisprojekt",
+     "beschreibung": "Mehrere kommunikative Fertigkeiten in realistischen Aufgaben verbinden",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b1-b1-praxisprojekt-1",
+       "titel": "Ein Wochenende in Polen organisieren"
+      },
+      {
+       "id": "b1-b1-praxisprojekt-2",
+       "titel": "Ein Problem erklären und lösen"
+      },
+      {
+       "id": "b1-b1-praxisprojekt-3",
+       "titel": "Ein längeres Gespräch führen"
+      },
+      {
+       "id": "b1-b1-praxisprojekt-4",
+       "titel": "B1-Kommunikationscheck"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "code": "B2",
+   "titel": "Selbstständige Sprachverwendung II",
+   "ziel": "Flüssiger und spontaner kommunizieren, komplexere Sachverhalte erklären und Nuancen ausdrücken.",
+   "module": [
+    {
+     "id": "b2-differenziert-argumentieren",
+     "titel": "Differenziert argumentieren",
+     "beschreibung": "Argumentationslinien aufbauen und auf Einwände reagieren",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b2-differenziert-argumentieren-1",
+       "titel": "These, Begründung und Beispiel"
+      },
+      {
+       "id": "b2-differenziert-argumentieren-2",
+       "titel": "Einwände aufgreifen und entkräften"
+      },
+      {
+       "id": "b2-differenziert-argumentieren-3",
+       "titel": "Kompromisse und Abwägungen"
+      },
+      {
+       "id": "b2-differenziert-argumentieren-4",
+       "titel": "Nuancierte Zustimmung und Ablehnung"
+      }
+     ]
+    },
+    {
+     "id": "b2-aktuelles-gesellschaftliche",
+     "titel": "Aktuelles & gesellschaftliche Themen",
+     "beschreibung": "Abstraktere Themen verstehen und diskutieren",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b2-aktuelles-gesellschaftliche-1",
+       "titel": "Gesellschaftliche Entwicklungen"
+      },
+      {
+       "id": "b2-aktuelles-gesellschaftliche-2",
+       "titel": "Bildung und Arbeitswelt"
+      },
+      {
+       "id": "b2-aktuelles-gesellschaftliche-3",
+       "titel": "Umwelt und Stadtentwicklung"
+      },
+      {
+       "id": "b2-aktuelles-gesellschaftliche-4",
+       "titel": "Medien, Technik und Privatsphäre"
+      }
+     ]
+    },
+    {
+     "id": "b2-fluessigkeit-spontaneitaet",
+     "titel": "Flüssigkeit & Spontaneität",
+     "beschreibung": "Sprechfluss, Umschreibungen und idiomatische Wendungen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b2-fluessigkeit-spontaneitaet-1",
+       "titel": "Umschreiben statt abbrechen"
+      },
+      {
+       "id": "b2-fluessigkeit-spontaneitaet-2",
+       "titel": "Füllwörter und natürliche Gesprächsmarker"
+      },
+      {
+       "id": "b2-fluessigkeit-spontaneitaet-3",
+       "titel": "Tempo, Betonung und Satzmelodie"
+      },
+      {
+       "id": "b2-fluessigkeit-spontaneitaet-4",
+       "titel": "Längere spontane Antworten"
+      }
+     ]
+    },
+    {
+     "id": "b2-konflikte-schwierige",
+     "titel": "Konflikte & schwierige Gespräche",
+     "beschreibung": "Kritik, Beschwerden und heikle Themen konstruktiv behandeln",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b2-konflikte-schwierige-1",
+       "titel": "Kritik respektvoll formulieren"
+      },
+      {
+       "id": "b2-konflikte-schwierige-2",
+       "titel": "Grenzen setzen und verhandeln"
+      },
+      {
+       "id": "b2-konflikte-schwierige-3",
+       "titel": "Missverständnisse klären"
+      },
+      {
+       "id": "b2-konflikte-schwierige-4",
+       "titel": "Entschuldigen und Lösungen aushandeln"
+      }
+     ]
+    },
+    {
+     "id": "b2-berufliche-kommunikation",
+     "titel": "Berufliche Kommunikation",
+     "beschreibung": "Meetings, Präsentationen und professionelle Gespräche",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b2-berufliche-kommunikation-1",
+       "titel": "An Meetings teilnehmen"
+      },
+      {
+       "id": "b2-berufliche-kommunikation-2",
+       "titel": "Vorschläge und Entscheidungen"
+      },
+      {
+       "id": "b2-berufliche-kommunikation-3",
+       "titel": "Eine kurze Präsentation halten"
+      },
+      {
+       "id": "b2-berufliche-kommunikation-4",
+       "titel": "Feedback geben und entgegennehmen"
+      }
+     ]
+    },
+    {
+     "id": "b2-abstrakte-gedanken",
+     "titel": "Abstrakte Gedanken erklären",
+     "beschreibung": "Zusammenhänge, Ursachen und Folgen präzise darstellen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b2-abstrakte-gedanken-1",
+       "titel": "Ursache und Wirkung"
+      },
+      {
+       "id": "b2-abstrakte-gedanken-2",
+       "titel": "Hypothesen und Möglichkeiten"
+      },
+      {
+       "id": "b2-abstrakte-gedanken-3",
+       "titel": "Prozesse und Veränderungen erklären"
+      },
+      {
+       "id": "b2-abstrakte-gedanken-4",
+       "titel": "Komplexe Abläufe verständlich machen"
+      }
+     ]
+    },
+    {
+     "id": "b2-kultur-interpretation",
+     "titel": "Kultur & Interpretation",
+     "beschreibung": "Kulturelle Inhalte einordnen und darüber sprechen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b2-kultur-interpretation-1",
+       "titel": "Film- und Literaturgespräche"
+      },
+      {
+       "id": "b2-kultur-interpretation-2",
+       "titel": "Humor, Ironie und Anspielungen"
+      },
+      {
+       "id": "b2-kultur-interpretation-3",
+       "titel": "Kulturelle Perspektiven vergleichen"
+      },
+      {
+       "id": "b2-kultur-interpretation-4",
+       "titel": "Eigene Interpretation begründen"
+      }
+     ]
+    },
+    {
+     "id": "b2-stil-register",
+     "titel": "Stil, Register & Höflichkeit",
+     "beschreibung": "Sprachregister situationsgerecht wählen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b2-stil-register-1",
+       "titel": "Umgangssprache und Standardsprache"
+      },
+      {
+       "id": "b2-stil-register-2",
+       "titel": "Höfliche Distanz und Direktheit"
+      },
+      {
+       "id": "b2-stil-register-3",
+       "titel": "Formelle und informelle Anfragen"
+      },
+      {
+       "id": "b2-stil-register-4",
+       "titel": "Ton und Wirkung einer Aussage"
+      }
+     ]
+    },
+    {
+     "id": "b2-grammatik-praezision",
+     "titel": "Grammatik & Präzision",
+     "beschreibung": "Komplexe Satzstrukturen und Bedeutungsnuancen sicherer nutzen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b2-grammatik-praezision-1",
+       "titel": "Aspekt und Zeitbezug verfeinern"
+      },
+      {
+       "id": "b2-grammatik-praezision-2",
+       "titel": "Partizipien und komplexere Konstruktionen"
+      },
+      {
+       "id": "b2-grammatik-praezision-3",
+       "titel": "Wortstellung und Informationsfokus"
+      },
+      {
+       "id": "b2-grammatik-praezision-4",
+       "titel": "Typische Fehler erkennen und korrigieren"
+      }
+     ]
+    },
+    {
+     "id": "b2-hoerverstehen-natuerlichem",
+     "titel": "Hörverstehen in natürlichem Tempo",
+     "beschreibung": "Unterschiedliche Sprecher, Tempi und Gesprächsstile verstehen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b2-hoerverstehen-natuerlichem-1",
+       "titel": "Spontane Alltagsgespräche"
+      },
+      {
+       "id": "b2-hoerverstehen-natuerlichem-2",
+       "titel": "Telefon- und Durchsagen"
+      },
+      {
+       "id": "b2-hoerverstehen-natuerlichem-3",
+       "titel": "Interviews und Diskussionen"
+      },
+      {
+       "id": "b2-hoerverstehen-natuerlichem-4",
+       "titel": "Umgangssprachliche Reduktionen"
+      }
+     ]
+    },
+    {
+     "id": "b2-texte-klarer",
+     "titel": "Texte mit klarer Absicht",
+     "beschreibung": "Zusammenhängende Texte adressatengerecht verfassen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b2-texte-klarer-1",
+       "titel": "Beschwerde und Stellungnahme"
+      },
+      {
+       "id": "b2-texte-klarer-2",
+       "titel": "Erfahrungsbericht"
+      },
+      {
+       "id": "b2-texte-klarer-3",
+       "titel": "Zusammenfassung und Empfehlung"
+      },
+      {
+       "id": "b2-texte-klarer-4",
+       "titel": "Argumentativer Kurztext"
+      }
+     ]
+    },
+    {
+     "id": "b2-b2-kommunikationsprojekt",
+     "titel": "B2-Kommunikationsprojekt",
+     "beschreibung": "Längere Gesprächs- und Alltagssituationen souverän meistern",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "b2-b2-kommunikationsprojekt-1",
+       "titel": "Eine Reise mit unerwarteten Änderungen"
+      },
+      {
+       "id": "b2-b2-kommunikationsprojekt-2",
+       "titel": "Eine Diskussion moderieren"
+      },
+      {
+       "id": "b2-b2-kommunikationsprojekt-3",
+       "titel": "Ein Problem verhandeln"
+      },
+      {
+       "id": "b2-b2-kommunikationsprojekt-4",
+       "titel": "B2-Praxisprüfung"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "code": "C1",
+   "titel": "Kompetente Sprachverwendung I",
+   "ziel": "Anspruchsvolle, längere Gespräche flexibel führen und Sprache situations- und wirkungsbewusst einsetzen.",
+   "module": [
+    {
+     "id": "c1-nuancen-praezision",
+     "titel": "Nuancen & Präzision",
+     "beschreibung": "Bedeutungsabstufungen, Haltung und implizite Aussagen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c1-nuancen-praezision-1",
+       "titel": "Bedeutungsnuancen und Konnotation"
+      },
+      {
+       "id": "c1-nuancen-praezision-2",
+       "titel": "Einschränken und präzisieren"
+      },
+      {
+       "id": "c1-nuancen-praezision-3",
+       "titel": "Implizite Aussagen erkennen"
+      },
+      {
+       "id": "c1-nuancen-praezision-4",
+       "titel": "Feine Unterschiede im Ausdruck"
+      }
+     ]
+    },
+    {
+     "id": "c1-komplexe-oeffentliche",
+     "titel": "Komplexe öffentliche Debatten",
+     "beschreibung": "Positionen aus längeren Beiträgen verstehen und einordnen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c1-komplexe-oeffentliche-1",
+       "titel": "Politische und gesellschaftliche Debatten"
+      },
+      {
+       "id": "c1-komplexe-oeffentliche-2",
+       "titel": "Wirtschaft und öffentliche Institutionen"
+      },
+      {
+       "id": "c1-komplexe-oeffentliche-3",
+       "titel": "Wissenschaft und Technologie"
+      },
+      {
+       "id": "c1-komplexe-oeffentliche-4",
+       "titel": "Argumentationsmuster analysieren"
+      }
+     ]
+    },
+    {
+     "id": "c1-ueberzeugend-praesentieren",
+     "titel": "Überzeugend präsentieren",
+     "beschreibung": "Längere Beiträge strukturieren und flexibel vortragen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c1-ueberzeugend-praesentieren-1",
+       "titel": "Präsentation mit rotem Faden"
+      },
+      {
+       "id": "c1-ueberzeugend-praesentieren-2",
+       "titel": "Publikumsfragen spontan beantworten"
+      },
+      {
+       "id": "c1-ueberzeugend-praesentieren-3",
+       "titel": "Komplexe Inhalte vereinfachen"
+      },
+      {
+       "id": "c1-ueberzeugend-praesentieren-4",
+       "titel": "Rhetorische Wirkung und Betonung"
+      }
+     ]
+    },
+    {
+     "id": "c1-soziale-dynamik",
+     "titel": "Soziale Dynamik & Subtext",
+     "beschreibung": "Humor, Ironie, Andeutungen und Gesprächsdynamik verstehen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c1-soziale-dynamik-1",
+       "titel": "Ironie und indirekte Kritik"
+      },
+      {
+       "id": "c1-soziale-dynamik-2",
+       "titel": "Höflichkeit, Nähe und Distanz"
+      },
+      {
+       "id": "c1-soziale-dynamik-3",
+       "titel": "Anspielungen und unausgesprochene Erwartungen"
+      },
+      {
+       "id": "c1-soziale-dynamik-4",
+       "titel": "Gesprächsrollen und Gruppendynamik"
+      }
+     ]
+    },
+    {
+     "id": "c1-literatur-medien",
+     "titel": "Literatur, Medien & Stil",
+     "beschreibung": "Anspruchsvolle Inhalte interpretieren und besprechen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c1-literatur-medien-1",
+       "titel": "Literarische Erzählweisen"
+      },
+      {
+       "id": "c1-literatur-medien-2",
+       "titel": "Rezension und Kritik"
+      },
+      {
+       "id": "c1-literatur-medien-3",
+       "titel": "Dokumentationen und Interviews"
+      },
+      {
+       "id": "c1-literatur-medien-4",
+       "titel": "Stilmittel und Wirkung"
+      }
+     ]
+    },
+    {
+     "id": "c1-professionelle-verhandlung",
+     "titel": "Professionelle Verhandlung",
+     "beschreibung": "Verhandlungen, Konflikte und Entscheidungen sprachlich steuern",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c1-professionelle-verhandlung-1",
+       "titel": "Verhandlungsstrategien"
+      },
+      {
+       "id": "c1-professionelle-verhandlung-2",
+       "titel": "Komplexe Einwände behandeln"
+      },
+      {
+       "id": "c1-professionelle-verhandlung-3",
+       "titel": "Entscheidungen begründen"
+      },
+      {
+       "id": "c1-professionelle-verhandlung-4",
+       "titel": "Diplomatisch und klar formulieren"
+      }
+     ]
+    },
+    {
+     "id": "c1-abstraktion-komplexe",
+     "titel": "Abstraktion & komplexe Zusammenhänge",
+     "beschreibung": "Theorien, Prozesse und mehrdeutige Sachverhalte erklären",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c1-abstraktion-komplexe-1",
+       "titel": "Modelle und Konzepte erläutern"
+      },
+      {
+       "id": "c1-abstraktion-komplexe-2",
+       "titel": "Mehrere Perspektiven verbinden"
+      },
+      {
+       "id": "c1-abstraktion-komplexe-3",
+       "titel": "Unsicherheit und Wahrscheinlichkeit"
+      },
+      {
+       "id": "c1-abstraktion-komplexe-4",
+       "titel": "Kausalität und Gegenargumente"
+      }
+     ]
+    },
+    {
+     "id": "c1-stilistisch-sicher",
+     "titel": "Stilistisch sicher schreiben",
+     "beschreibung": "Komplexe Texte mit passendem Register verfassen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c1-stilistisch-sicher-1",
+       "titel": "Formelle Korrespondenz"
+      },
+      {
+       "id": "c1-stilistisch-sicher-2",
+       "titel": "Analytischer Kommentar"
+      },
+      {
+       "id": "c1-stilistisch-sicher-3",
+       "titel": "Präzise Zusammenfassung"
+      },
+      {
+       "id": "c1-stilistisch-sicher-4",
+       "titel": "Stilüberarbeitung und Kohärenz"
+      }
+     ]
+    },
+    {
+     "id": "c1-authentisches-hoerverstehen",
+     "titel": "Authentisches Hörverstehen",
+     "beschreibung": "Längere authentische Inhalte und Akzente bewältigen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c1-authentisches-hoerverstehen-1",
+       "titel": "Radio und Podcasts"
+      },
+      {
+       "id": "c1-authentisches-hoerverstehen-2",
+       "titel": "Schnelle Gruppengespräche"
+      },
+      {
+       "id": "c1-authentisches-hoerverstehen-3",
+       "titel": "Regionale und soziale Sprachvarianten"
+      },
+      {
+       "id": "c1-authentisches-hoerverstehen-4",
+       "titel": "Implizite Haltung heraushören"
+      }
+     ]
+    },
+    {
+     "id": "c1-sprachliche-feinmechanik",
+     "titel": "Sprachliche Feinmechanik",
+     "beschreibung": "Kollokationen, feste Wendungen und anspruchsvolle Grammatik",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c1-sprachliche-feinmechanik-1",
+       "titel": "Kollokationen und feste Verbindungen"
+      },
+      {
+       "id": "c1-sprachliche-feinmechanik-2",
+       "titel": "Partikeln und Diskursmarker"
+      },
+      {
+       "id": "c1-sprachliche-feinmechanik-3",
+       "titel": "Wortbildung und Register"
+      },
+      {
+       "id": "c1-sprachliche-feinmechanik-4",
+       "titel": "Fehleranalyse auf hohem Niveau"
+      }
+     ]
+    },
+    {
+     "id": "c1-kultur-perspektiven",
+     "titel": "Kultur & Perspektiven",
+     "beschreibung": "Kulturelle Kontexte differenziert vergleichen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c1-kultur-perspektiven-1",
+       "titel": "Regionale Identitäten und Traditionen"
+      },
+      {
+       "id": "c1-kultur-perspektiven-2",
+       "titel": "Kulturelle Missverständnisse"
+      },
+      {
+       "id": "c1-kultur-perspektiven-3",
+       "titel": "Geschichte im Alltagsgespräch"
+      },
+      {
+       "id": "c1-kultur-perspektiven-4",
+       "titel": "Perspektiven respektvoll verhandeln"
+      }
+     ]
+    },
+    {
+     "id": "c1-c1-integrationsprojekt",
+     "titel": "C1-Integrationsprojekt",
+     "beschreibung": "Komplexe kommunikative Aufgaben selbstständig bewältigen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c1-c1-integrationsprojekt-1",
+       "titel": "Eine Debatte vorbereiten und führen"
+      },
+      {
+       "id": "c1-c1-integrationsprojekt-2",
+       "titel": "Ein Thema fundiert präsentieren"
+      },
+      {
+       "id": "c1-c1-integrationsprojekt-3",
+       "titel": "Authentisches Material auswerten"
+      },
+      {
+       "id": "c1-c1-integrationsprojekt-4",
+       "titel": "C1-Kommunikationsportfolio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "code": "C2",
+   "titel": "Nahezu muttersprachliche Sprachverwendung",
+   "ziel": "Auch in anspruchsvollen und unerwarteten Situationen sehr präzise, flexibel und nuanciert kommunizieren.",
+   "module": [
+    {
+     "id": "c2-feinste-bedeutungsnuancen",
+     "titel": "Feinste Bedeutungsnuancen",
+     "beschreibung": "Subtile Unterschiede, Mehrdeutigkeit und Wortwahl kontrollieren",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-feinste-bedeutungsnuancen-1",
+       "titel": "Synonyme und Bedeutungsfelder"
+      },
+      {
+       "id": "c2-feinste-bedeutungsnuancen-2",
+       "titel": "Mehrdeutigkeit und Doppelsinn"
+      },
+      {
+       "id": "c2-feinste-bedeutungsnuancen-3",
+       "titel": "Präzise Registerwechsel"
+      },
+      {
+       "id": "c2-feinste-bedeutungsnuancen-4",
+       "titel": "Subtile Bewertung und Haltung"
+      }
+     ]
+    },
+    {
+     "id": "c2-spontane-meisterschaft",
+     "titel": "Spontane Meisterschaft",
+     "beschreibung": "Auch unter Zeitdruck elegant und treffend reagieren",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-spontane-meisterschaft-1",
+       "titel": "Komplexe spontane Diskussionen"
+      },
+      {
+       "id": "c2-spontane-meisterschaft-2",
+       "titel": "Gedankengänge live strukturieren"
+      },
+      {
+       "id": "c2-spontane-meisterschaft-3",
+       "titel": "Wortfindung elegant überbrücken"
+      },
+      {
+       "id": "c2-spontane-meisterschaft-4",
+       "titel": "Präzision ohne Vorbereitung"
+      }
+     ]
+    },
+    {
+     "id": "c2-idiomatik-redewendungen",
+     "titel": "Idiomatik & Redewendungen",
+     "beschreibung": "Feste Wendungen, Sprichwörter und kulturelle Anspielungen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-idiomatik-redewendungen-1",
+       "titel": "Häufige Idiome im Kontext"
+      },
+      {
+       "id": "c2-idiomatik-redewendungen-2",
+       "titel": "Sprichwörter und ihre Verwendung"
+      },
+      {
+       "id": "c2-idiomatik-redewendungen-3",
+       "titel": "Umgangssprachliche Wendungen"
+      },
+      {
+       "id": "c2-idiomatik-redewendungen-4",
+       "titel": "Anspielungen und Wortspiele"
+      }
+     ]
+    },
+    {
+     "id": "c2-humor-ironie",
+     "titel": "Humor, Ironie & Rhetorik",
+     "beschreibung": "Feine kommunikative Signale verstehen und gezielt einsetzen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-humor-ironie-1",
+       "titel": "Ironie und Sarkasmus einordnen"
+      },
+      {
+       "id": "c2-humor-ironie-2",
+       "titel": "Humor in unterschiedlichen Situationen"
+      },
+      {
+       "id": "c2-humor-ironie-3",
+       "titel": "Rhetorische Figuren"
+      },
+      {
+       "id": "c2-humor-ironie-4",
+       "titel": "Schlagfertigkeit und pointierte Reaktionen"
+      }
+     ]
+    },
+    {
+     "id": "c2-komplexe-kontroversen",
+     "titel": "Komplexe Kontroversen",
+     "beschreibung": "Widersprüchliche Positionen differenziert analysieren",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-komplexe-kontroversen-1",
+       "titel": "Mehrdimensionale Streitfragen"
+      },
+      {
+       "id": "c2-komplexe-kontroversen-2",
+       "titel": "Argumente und blinde Flecken"
+      },
+      {
+       "id": "c2-komplexe-kontroversen-3",
+       "titel": "Ambivalenz ausdrücken"
+      },
+      {
+       "id": "c2-komplexe-kontroversen-4",
+       "titel": "Synthese gegensätzlicher Positionen"
+      }
+     ]
+    },
+    {
+     "id": "c2-oeffentliche-kommunikation",
+     "titel": "Öffentliche Kommunikation",
+     "beschreibung": "Anspruchsvoll moderieren, debattieren und überzeugen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-oeffentliche-kommunikation-1",
+       "titel": "Diskussion souverän moderieren"
+      },
+      {
+       "id": "c2-oeffentliche-kommunikation-2",
+       "titel": "Längere Rede und spontane Anpassung"
+      },
+      {
+       "id": "c2-oeffentliche-kommunikation-3",
+       "titel": "Fragen präzise beantworten"
+      },
+      {
+       "id": "c2-oeffentliche-kommunikation-4",
+       "titel": "Überzeugung ohne Übertreibung"
+      }
+     ]
+    },
+    {
+     "id": "c2-anspruchsvolle-texte",
+     "titel": "Anspruchsvolle Texte & Diskurs",
+     "beschreibung": "Stilistisch anspruchsvolle Inhalte interpretieren",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-anspruchsvolle-texte-1",
+       "titel": "Literarische und essayistische Texte"
+      },
+      {
+       "id": "c2-anspruchsvolle-texte-2",
+       "titel": "Fachliche und publizistische Diskurse"
+      },
+      {
+       "id": "c2-anspruchsvolle-texte-3",
+       "titel": "Stil, Stimme und Perspektive"
+      },
+      {
+       "id": "c2-anspruchsvolle-texte-4",
+       "titel": "Kritische Interpretation"
+      }
+     ]
+    },
+    {
+     "id": "c2-sprachgefuehl-variation",
+     "titel": "Sprachgefühl & Variation",
+     "beschreibung": "Register, Varietäten und natürliche Formulierungen flexibel nutzen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-sprachgefuehl-variation-1",
+       "titel": "Regionale und soziale Variation"
+      },
+      {
+       "id": "c2-sprachgefuehl-variation-2",
+       "titel": "Kollokationen intuitiv einsetzen"
+      },
+      {
+       "id": "c2-sprachgefuehl-variation-3",
+       "titel": "Natürliche Satzmelodie und Rhythmus"
+      },
+      {
+       "id": "c2-sprachgefuehl-variation-4",
+       "titel": "Eigene Formulierungen verfeinern"
+      }
+     ]
+    },
+    {
+     "id": "c2-meisterschaft-schreiben",
+     "titel": "Meisterschaft im Schreiben",
+     "beschreibung": "Komplexe Texte präzise, elegant und adressatengerecht verfassen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-meisterschaft-schreiben-1",
+       "titel": "Essay und differenzierte Stellungnahme"
+      },
+      {
+       "id": "c2-meisterschaft-schreiben-2",
+       "titel": "Redaktion und stilistische Verdichtung"
+      },
+      {
+       "id": "c2-meisterschaft-schreiben-3",
+       "titel": "Komplexe Zusammenfassung"
+      },
+      {
+       "id": "c2-meisterschaft-schreiben-4",
+       "titel": "Stimme und Ton gezielt gestalten"
+      }
+     ]
+    },
+    {
+     "id": "c2-vollstaendiges-hoerverstehen",
+     "titel": "Vollständiges Hörverstehen",
+     "beschreibung": "Auch dichte, schnelle und implizite Kommunikation erfassen",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-vollstaendiges-hoerverstehen-1",
+       "titel": "Überlappende Gruppengespräche"
+      },
+      {
+       "id": "c2-vollstaendiges-hoerverstehen-2",
+       "titel": "Dialektnahe und schnelle Sprache"
+      },
+      {
+       "id": "c2-vollstaendiges-hoerverstehen-3",
+       "titel": "Subtext und unausgesprochene Haltung"
+      },
+      {
+       "id": "c2-vollstaendiges-hoerverstehen-4",
+       "titel": "Nuancen in authentischen Medien"
+      }
+     ]
+    },
+    {
+     "id": "c2-interkulturelle-souveraenitaet",
+     "titel": "Interkulturelle Souveränität",
+     "beschreibung": "Sprachlich sicher zwischen Kontexten und Erwartungen vermitteln",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-interkulturelle-souveraenitaet-1",
+       "titel": "Kulturelle Codes und Erwartungen"
+      },
+      {
+       "id": "c2-interkulturelle-souveraenitaet-2",
+       "titel": "Missverständnisse elegant auffangen"
+      },
+      {
+       "id": "c2-interkulturelle-souveraenitaet-3",
+       "titel": "Vermitteln zwischen Gesprächspartnern"
+      },
+      {
+       "id": "c2-interkulturelle-souveraenitaet-4",
+       "titel": "Register und Beziehung fein abstimmen"
+      }
+     ]
+    },
+    {
+     "id": "c2-eigene-sprachdiagnostik",
+     "titel": "Eigene Sprachdiagnostik",
+     "beschreibung": "Eigene Ausdrucksmuster erkennen und gezielt perfektionieren",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-eigene-sprachdiagnostik-1",
+       "titel": "Individuelle Fehler- und Musteranalyse"
+      },
+      {
+       "id": "c2-eigene-sprachdiagnostik-2",
+       "titel": "Wortschatzlücken systematisch schließen"
+      },
+      {
+       "id": "c2-eigene-sprachdiagnostik-3",
+       "titel": "Aussprache und Prosodie verfeinern"
+      },
+      {
+       "id": "c2-eigene-sprachdiagnostik-4",
+       "titel": "Persönlicher Entwicklungsplan"
+      }
+     ]
+    },
+    {
+     "id": "c2-c2-abschlussprojekt",
+     "titel": "C2-Abschlussprojekt",
+     "beschreibung": "Komplexe reale Kommunikation auf hohem Niveau integrieren",
+     "inhalt": false,
+     "lektionen": [
+      {
+       "id": "c2-c2-abschlussprojekt-1",
+       "titel": "Eine anspruchsvolle Debatte führen"
+      },
+      {
+       "id": "c2-c2-abschlussprojekt-2",
+       "titel": "Ein Thema publikumsgerecht vermitteln"
+      },
+      {
+       "id": "c2-c2-abschlussprojekt-3",
+       "titel": "Authentische Inhalte kritisch analysieren"
+      },
+      {
+       "id": "c2-c2-abschlussprojekt-4",
+       "titel": "Persönliches C2-Sprachportfolio"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
