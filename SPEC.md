@@ -1,6 +1,6 @@
 # Orbit – Spezifikation
 
-Stand: 10.12.2026 · Version 0.12
+Stand: 10.12.2026 · Version 0.13
 
 Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
 
@@ -308,7 +308,31 @@ Migration 1 → 2: Schlaf 1–5 wird zu 2–6 (sehr schlecht → 😣 … sehr g
 
 ### 8.3 Cardio & Sport
 
-Laufband, Fahrrad, Crosstrainer, Stairmaster, Rudergerät, Schwimmen, Spazierengehen, plus eigene Sportarten (z. B. Badminton). Erfasst werden Dauer, gefühlte Anstrengung und je nach Sport Strecke oder Bahnen. Daten der Apple Watch per Kurzbefehl einfügbar.
+Stand 0.13. Alles wird von Hand eingetragen (Werte z. B. von der Apple Watch oder vom Display des Geräts abgelesen). Ein Kurzbefehl für die Watch kann später dazukommen.
+
+**Für jede Einheit:** Sportart, Datum und Uhrzeit (vorbelegt mit jetzt), Dauer in Minuten, Anstrengung 1–10 (Leiste wie beim Tages-Check), Ø-Puls, optional Notiz.
+Optional, eingeklappt: **Minuten pro Herzfrequenzzone 1–5**, so wie die Apple Watch sie nach dem Training anzeigt.
+
+| Sportart | zusätzliche Felder |
+|---|---|
+| Spazieren | Schalter Draußen / Laufband. Draußen: Strecke (km), Höhenmeter. Laufband: Strecke (km), Steigung (%). |
+| Fahrrad | Schalter Draußen / Drinnen. Strecke (km); draußen Höhenmeter. |
+| Crosstrainer | optional Strecke (km) |
+| Rudergerät | optional Strecke (m) und/oder Pace pro 500 m, so wie das Gerät sie anzeigt |
+| Stairmaster | optional Stufen und/oder Stockwerke |
+| Schwimmen | Bahnen und Bahnlänge (m, wird gemerkt, voreingestellt 25 m) |
+| Badminton | nur die allgemeinen Felder |
+| eigene Sportarten | nur die allgemeinen Felder; die Nutzerin legt sie selbst an |
+
+**Berechnet, nicht getippt:** Pace in min/km (Spazieren), km/h (Fahrrad), Gesamtstrecke und Pace pro 100 m (Schwimmen). Beim Rudern ergänzt Orbit aus Dauer und einem der beiden Werte den anderen (Strecke ↔ Pace pro 500 m).
+
+**Wochenzusammenfassung** (Montag bis Sonntag): Einheiten, Minuten, Strecke, Ø-Anstrengung und Minuten je Herzfrequenzzone. Wurden die Zonen von der Watch übertragen, zählen diese. Sonst ordnet Orbit jede Einheit über ihren Ø-Puls grob einer Zone zu (Zonen in Prozent des Maximalpulses: 50–60, 60–70, 70–80, 80–90, 90–100); dafür wird in den Einstellungen der Maximalpuls eingetragen. Ohne Maximalpuls keine Schätzung. Geschätzte Zonen werden als Schätzung beschriftet. Dazu die Minuten der letzten Wochen zum Vergleich, ohne Ziel und ohne Druck.
+
+**Fitness-Trend:** Beim Spazieren (draußen und Laufband) zeigt Orbit Pace und Ø-Puls der letzten Einheiten nebeneinander. Sinkt der Puls bei ähnlichem Tempo, wird die Ausdauer besser.
+
+Der Trend bei Cardio und Sport gilt immer über die ganze Zeit, unabhängig von Starttagen bei Körper & Fortschritt.
+Einheiten lassen sich bearbeiten und löschen (mit Rückfrage). Kein Kalorienfeld.
+Daten (`cardio`, schemaVersion 1): `{ einheiten: [{id, sport, t, dauer, anstrengung, puls, zonen: [z1..z5], ort, strecke, hoehenmeter, steigung, stufen, stockwerke, bahnen, bahnlaenge, pace500, notiz}], eigene: [{k, t}], einstellungen: {bahnlaenge, maxPuls} }`
 
 ### 8.4 Mobilität
 
@@ -324,45 +348,62 @@ Zählt die Sätze pro Muskelgruppe in der laufenden Woche gegen einen Zielwert. 
 
 ### 8.7 Periode
 
-**Erfassen**
-- Beim Einsetzen eines neuen Tampons tippt die Nutzerin die Größe an, die Uhrzeit trägt die App ein. Größen nach Saugstärke (Tropfen 1 bis 4: Mini, Normal, Super, Super Plus). Voreingestellte Marke: Jessa (dm), in den Einstellungen des Moduls änderbar.
-- Die Nutzerin trägt zusätzlich eine Binde als Auslaufschutz. Nach dem Antippen der Größe kann sie optional angeben, wie die Binde beim Wechsel aussah: sauber · etwas · deutlich. Das bezieht sich auf den gerade gewechselten Tampon.
-- **Nur Schmierblutung:** Manchmal trägt die Nutzerin nur eine Slipeinlage oder eine Binde, ohne Tampon. Dafür gibt es zwei Knöpfe, „Slipeinlage“ und „Binde“. Ein Tipp speichert Tag und Uhrzeit, ohne Tragedauer und ohne Stärke. Schmierblutung beginnt keine Periode und beendet keine. Sie erscheint in einer eigenen Liste der letzten 60 Tage, damit die Nutzerin sieht, wann es vor oder zwischen den Perioden Schmierblutung gab.
-- Der letzte Eintrag lässt sich rückgängig machen, und seine Uhrzeit lässt sich korrigieren (falls das Antippen vergessen wurde).
-- „Periode beendet“ schließt die laufende Periode ab. Eine neue Periode beginnt automatisch mit dem ersten Wechsel, wenn der letzte Eintrag mehr als drei Tage zurückliegt oder die vorige Periode beendet wurde.
+**Erfassen (Stand 0.13)**
+- **Tampon:** Beim Einsetzen tippt die Nutzerin die Größe an, die Uhrzeit trägt die App ein. Größen nach Saugstärke (Tropfen 1 bis 4: Mini, Normal, Super, Super Plus). Voreingestellte Marke: Jessa (dm), änderbar.
+- **Binde und Slipeinlage** sind gleichwertig und normale Einträge („Binde“, „Slipeinlage“; ein Tipp, Uhrzeit automatisch). Beide können eine Periode beginnen und lassen sich wechseln. Sie zählen **nie** zur Stärke, sie sind nur Auslaufschutz. Sie beenden keinen Tampon.
+- **Tampon raus, kein neuer:** eigener Knopf, solange ein Tampon drin ist (z. B. abends, wenn nur noch eine Binde getragen wird). Damit endet die Tragedauer.
+- **Nach dem Herausnehmen eines Tampons** (neuer Tampon, „Tampon raus“ oder „Periode beendet“) zwei freiwillige Fragen zu dem Tampon, der gerade herauskam:
+  - Wie voll war er? **kaum · halb · voll · durchgesickert**
+  - Wie sah die Binde oder Slipeinlage aus? **sauber · etwas · deutlich** (die Frage nennt, was zuletzt eingetragen wurde)
+- Die Antworten werden am herausgenommenen Tampon gespeichert.
+- **Einträge korrigieren:** In der Liste „Diese Periode“ öffnet ein Tipp auf einen Eintrag eine Zeile zum Ändern: Uhrzeit (auch Datum), Größe bzw. Binde/Slipeinlage, beim Tampon auch Füllgrad und Auslaufschutz. Löschen mit Rückfrage. Der letzte Eintrag lässt sich weiterhin direkt rückgängig machen.
+- „Periode beendet“ schließt die laufende Periode ab. Eine neue Periode beginnt automatisch mit dem ersten Tampon, der ersten Binde oder Slipeinlage, wenn der letzte Eintrag mehr als drei Tage zurückliegt oder die vorige Periode beendet wurde.
+- Die frühere eigene Liste „Schmierblutung“ entfällt; Einträge daraus werden zu normalen Binden- oder Slipeinlagen-Einträgen.
 
 **Anzeigen**
-- Aktueller Tampon: Größe, eingesetzt um, Tragedauer mit Fortschrittsbalken bis 8 Stunden. Ab 6 Stunden „bald wechseln“, ab 8 Stunden „jetzt wechseln“.
-- Liste der Wechsel der laufenden Periode mit Tragedauer und geschätzter Stärke.
+- Aktueller Tampon: Größe, eingesetzt um, Tragedauer mit Fortschrittsbalken bis 8 Stunden. Ab 6 Stunden „bald wechseln“, ab 8 Stunden „jetzt wechseln“. Ist kein Tampon drin: was zuletzt eingetragen wurde (z. B. „Binde seit 21:10“).
+- Liste aller Einträge der laufenden Periode mit Tragedauer, Füllgrad und geschätzter Stärke.
 - Verlauf der laufenden Periode: pro Tag die stärkste geschätzte Stärke.
 - Frühere Perioden: Beginn, Dauer in Tagen, Abstand zum vorigen Beginn (Zykluslänge). Keine Vorhersage und keine geratene Zyklusphase, da der Zyklus unregelmäßig ist.
 
 **Stärke schätzen**
 - Saugstärke (Tropfen 1 bis 4) geteilt durch Tragedauer in Stunden (mindestens eine halbe Stunde). Unter 0,5 leicht, unter 1,2 mittel, unter 2 stark, sonst sehr stark.
-- Binde „etwas“ → eine Stufe stärker, „deutlich“ → zwei Stufen stärker (höchstens „sehr stark“).
+- Füllgrad: „kaum“ zählt ein Viertel, „halb“ die Hälfte der Saugstärke, „voll“ die ganze; „durchgesickert“ die ganze plus eine Stufe. Ohne Angabe zählt die ganze Saugstärke.
+- Binde/Slipeinlage „etwas“ → eine Stufe stärker, „deutlich“ → zwei Stufen stärker (höchstens „sehr stark“).
 - Die Schätzung ist ein Richtwert und wird auch so beschriftet.
 
 **Sicherheit**
 - Hinweis bei 8 Stunden Tragedauer: jetzt wechseln. Web-Apps können auf dem iPhone keine zuverlässige Erinnerung schicken; die App weist darauf hin, dass ein iPhone-Timer helfen kann.
-- Warnhinweis bei sehr starker Blutung: drei Tampons der Größe Super oder Super Plus hintereinander in je höchstens 2 Stunden, oder zweimal hintereinander „Binde deutlich“ bei höchstens 3 Stunden Tragedauer. Text: ärztlich abklären lassen; bei Schwindel, Herzrasen oder starker Schwäche sofort ärztliche Hilfe holen.
+- Warnhinweis bei sehr starker Blutung: drei Tampons der Größe Super oder Super Plus hintereinander in je höchstens 2 Stunden (vorsorgliche Wechsel mit „kaum“ oder „halb“ zählen nicht), oder zweimal hintereinander „deutlich“ beim Auslaufschutz bei höchstens 3 Stunden Tragedauer. Text: ärztlich abklären lassen; bei Schwindel, Herzrasen oder starker Schwäche sofort ärztliche Hilfe holen.
 
 **Verknüpfungen**
 - Karte auf „Heute“, solange eine Periode läuft: Periodentag, aktueller Tampon, Tragedauer, Knopf zum Modul.
 - Später: Werte fließen in den Tages-Check und in die Hinweise bei der Waage ein.
 
-**Geplant für das nächste Paket (besprochen am 10.12.2026):**
-- **Binde und Slipeinlage sind gleichwertig** und normale Einträge: ein Tipp trägt sie mit Uhrzeit ein, beide können eine Periode starten und gewechselt werden, beide zählen **nie** zur Stärke (nur Auslaufschutz). Die Frage „sauber · etwas · deutlich“ nach einem Tampon-Wechsel bleibt und bezieht sich auf das, was gerade getragen wird.
-- Die eigene Liste „Schmierblutung“ entfällt; bisherige Einträge daraus bleiben gespeichert und erscheinen als Binde oder Slipeinlage.
-- **Einträge korrigieren:** Jeder Eintrag (Tampon, Binde, Slipeinlage) lässt sich ändern (Uhrzeit, Größe oder Art) oder löschen, mit Rückfrage.
-- Die Statistik bleibt, wie sie ist.
+**Daten** (`periode`, schemaVersion 2): `{ marke, eintraege: [ {id, typ: 'wechsel', t, groesse, fuell, auslauf} | {id, typ: 'schutz', t, mittel: 'binde'|'slipeinlage'} | {id, typ: 'raus', t} | {id, typ: 'ende', t} ] }`. `fuell` und `auslauf` beschreiben den Tampon beim Herausnehmen.
+Migration 1 → 2: Die Binden-Angabe, die bisher am folgenden Wechsel stand, wandert als `auslauf` an den Tampon, den sie beschreibt; Schmierblutungs-Einträge werden zu `schutz`-Einträgen.
 
 ### 8.8 Körper & Fortschritt
 
-- Gewicht, Körperfett, Muskeln und Wasser (Waagenwerte), Umfänge, Größe, Fortschrittsfotos (nur auf dem Gerät).
-- **Zahlen ausblendbar.** Standard ist eine Trendrichtung über mehrere Wochen, keine einzelnen Tageswerte.
-- Beim Wiegen können Umstände angetippt werden (viel Kohlenhydrate oder salzig, noch nicht auf Toilette, Periode, harter Trainingstag). Bei Ausreißern nach oben erscheint ein ruhiger Hinweis („Wahrscheinlich Wasser, dein Trend ist unverändert“).
-- Fortschritt zeigt sich auch an anderen Dingen: Kraftwerte, Energie, Schlaf. Diese stehen gleichwertig daneben.
+Stand 0.13.
+
+**Erfassen** (alles freiwillig, jede Messung mit Datum und Uhrzeit, vorbelegt mit jetzt):
+- **Waage:** Gewicht (kg), Wasser (%), Fett (%), Muskeln (%), BMI. Ist der BMI leer und die Größe in den Einstellungen eingetragen, rechnet Orbit ihn aus (als „berechnet“ gekennzeichnet).
+- **Umfänge** (cm), jeweils mit kurzem Hinweis, wo gemessen wird (meist an der dicksten Stelle, Taille an der schmalsten): Hals · Oberarm links · Oberarm rechts · Brust (im normalen BH) · Unterbrust · Taille · Bauch (Höhe Bauchnabel) · Hüfte · Po · Oberschenkel links · Oberschenkel rechts · Wade links · Wade rechts.
+- **Umstände** (Mehrfachauswahl): Salzig gegessen · Viele Kohlenhydrate gestern · Spät oder viel gegessen · Wenig getrunken · Kein Toilettengang · Nur Pipi · Hartes Training gestern · Schlecht geschlafen · Andere Uhrzeit als sonst · Periode (wird automatisch vorausgewählt, wenn gerade eine Periode läuft).
+- **Foto** optional (bleibt nur auf dem Gerät, wird verkleinert gespeichert; macht die Sicherungsdatei größer).
+
+**Zeiträume, Starttag und Ziel**
+- Die Nutzerin legt einen **Starttag** fest und damit einen Zeitraum, optional mit Zielen für **Gewicht, Fett und Muskeln**. Die erste Messung im Zeitraum ist der Startwert.
+- Jede Messung zeigt pro Wert genau zwei Vergleiche: **zum Start** und **zum letzten Mal** (die vorige Messung mit diesem Wert), nur innerhalb des aktuellen Zeitraums. Dazu der Abstand zum Ziel.
+- Ein **neuer Starttag** beginnt einen neuen Zeitraum. Der alte bleibt erhalten oder wird auf Wunsch gelöscht (mit Rückfrage, dann samt seiner Messungen).
+- **Pfeile** zeigen die Richtung, neutral in Lila, nicht rot oder grün. Bewegt sich ein Wert mit Ziel auf das Ziel zu, steht ein kleines „✓ Richtung Ziel“ daneben.
+- **Zahlen ausblendbar:** In den Einstellungen lassen sich die Zahlen verbergen; dann zeigt Orbit nur Pfeile. Standard: Zahlen sichtbar.
+- **Ruhige Hinweise:** Ist das Gewicht seit dem letzten Mal gestiegen und sind Umstände angetippt, erscheint ein Hinweis wie „Wahrscheinlich Wasser (salzig gegessen). Das gleicht sich meist in ein paar Tagen aus.“ Ohne Umstände bei mehr als 1 kg in wenigen Tagen: „Schwankungen von 1 bis 2 kg innerhalb weniger Tage sind meist Wasser.“
+- Messungen lassen sich bearbeiten und löschen (mit Rückfrage).
 - Kein Kalorienzähler.
+
+Daten (`koerper`, schemaVersion 1): `{ einstellungen: {groesse, zahlenAus}, zeitraeume: [{id, start, ziele: {gewicht, fett, muskeln}}], aktiv, messungen: [{id, t, zeitraum, waage: {gewicht, wasser, fett, muskeln, bmi}, umfaenge: {…}, umstaende: [], foto}] }`
 
 ### 8.9 Mondphase
 
@@ -382,11 +423,11 @@ Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „
 - Auf „Heute“ eine kleine Karte mit Knopf „Schreiben“, die direkt ins Schreibfeld führt.
 - Daten (`tagebuch`, schemaVersion 2): `{ eintraege: [{id, t, text, geaendert, symbol}], entwurf, mitCheck }`. Migration 1 → 2: jeder Eintrag ohne Symbol bekommt eines.
 
-**Tagebuch – geplant für das nächste Paket (besprochen am 10.12.2026):**
-- Ein Tipp auf eine Eintragskarte oder auf „Weiterlesen“ öffnet den Eintrag in einer eigenen Ansicht über der Liste.
-- Dort oben rechts ein Stift zum Bearbeiten und „⋯“ zum Löschen; darunter der Text, der Schalter „Tages-Check mitkopieren“ und der Knopf „Kopieren“.
-- Ganz unten der Tages-Check dieses Tages, nur zum Anschauen.
-- Das „⋯“ in der Liste entfällt dann.
+**Eintrag öffnen (Stand 0.13):**
+- Ein Tipp auf eine Eintragskarte oder auf „Weiterlesen“ öffnet den Eintrag in einer eigenen Ansicht über der Liste (Schließen oben links).
+- Oben rechts ein Stift zum Bearbeiten und „⋯“ mit „Löschen“ (mit Rückfrage). Darunter Symbol, Datum, Mondphase und der vollständige Text, dann der Schalter „Tages-Check mitkopieren“ und der Knopf „Kopieren“.
+- Ganz unten der Tages-Check dieses Tages, nur zum Anschauen (keine Änderung möglich). Gibt es keinen, steht das dort.
+- Das „⋯“ an den Karten in der Liste entfällt; die Liste zeigt weiter die Drei-Zeilen-Vorschau.
 
 ## 9. Bereich „Mehr“
 
@@ -404,8 +445,8 @@ Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „
 | 2 | Periode (vorgezogen, damit es sofort im Alltag getestet werden kann) |
 | 3 | Sprachen-Modul mit Kurs Polnisch A1 vollständig, inkl. Wiederholung und Probegesprächen; danach Heute mit Tages-Check und Tagebuch |
 | 4 | Krafttraining mit Übungsdatenbank, Geräteprofilen und Muskel-Ampel |
-| 5 | Cardio, Mobilität, Wochenplan |
-| 6 | Körper & Fortschritt |
+| 5 | Cardio & Sport (fertig ab 0.13), Mobilität, Wochenplan |
+| 6 | Körper & Fortschritt (fertig ab 0.13) |
 | 7 | Alltagsmodule: Zeiterfassung mit Überstunden- und Urlaubskonto, Medikamente, Vorrat, Einkaufsliste, Fristen, Dokumente, Kalender, Finanzen |
 | 8 | Lernen, nur falls die Ausbildung kommt (zurückgestellt, siehe 7.9) |
 | später | Polnisch A2 bis C2, weitere Sprachen, Kurzbefehle für Health und Kalender, eventuell echte iPhone-App |

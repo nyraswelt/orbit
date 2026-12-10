@@ -45,6 +45,7 @@ let zeichenNr = 0;   // verhindert, dass eine langsamere, ältere Ansicht eine n
 
 async function zeichnen({ scrollBehalten = false } = {}) {
   const nr = ++zeichenNr;
+  document.body.classList.remove('ohne-scroll');   // falls ein Modul eine eigene Ansicht offen hatte
   const y = window.scrollY;
   const { tab, modul } = aktuelleAnsicht();
 

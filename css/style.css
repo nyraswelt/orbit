@@ -269,7 +269,6 @@ details.card summary { cursor: pointer; min-height: 28px; list-style-position: i
 .schalter input:checked + .schalter-bahn::after { transform: translateX(18px); }
 .schalter input:focus-visible + .schalter-bahn { outline: 2px solid #7c3fd6; outline-offset: 2px; }
 .tb-karte { position: relative; background: var(--glas); border: 1px solid var(--line); border-radius: 20px; padding: 12px 14px 14px; margin-bottom: 12px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.tb-karte.menue-offen { z-index: 10; }
 .tb-kopfzeile { display: flex; align-items: center; gap: 10px; }
 .tb-symbol { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; background: light-dark(#efe6fd, rgba(124, 63, 214, .28)); border: 1px solid light-dark(#dccbf8, rgba(185, 154, 240, .35)); }
 .tb-datum { flex: 1; min-width: 0; font-size: 14px; color: var(--mute); font-weight: 600; }
@@ -294,3 +293,74 @@ details.card summary { cursor: pointer; min-height: 28px; list-style-position: i
 .med-alle { min-height: 34px; }
 .med-zeit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 0 10px; }
 .med-zeit input[type=time] { width: 132px; min-height: 40px; flex: none; }
+
+/* Periode (0.13) */
+.pe-fragen { margin-top: 12px; padding: 4px 12px 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+.pe-fertig { display: block; margin: 10px 0 0 auto; min-height: 36px; border: 0; background: none; color: #7c3fd6; font-weight: 700; font-size: 15px; }
+.pe-liste li { display: block; padding: 0; }
+.pe-zeile { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 8px 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; }
+.pe-details { display: block; color: var(--mute); font-size: 13px; }
+.pe-stift { color: var(--mute); margin-left: 4px; }
+.pe-liste li.offen .pe-zeile { color: #7c3fd6; }
+.pe-edit { padding: 0 0 12px; }
+.gefahr-btn { color: var(--bad); border-color: var(--bad); }
+
+/* Tagebuch: geöffneter Eintrag (0.13) */
+.tb-karte[data-oeffnen] { cursor: pointer; }
+.tb-karte[data-oeffnen]:active { transform: scale(.99); }
+span.tb-weiter { display: block; text-align: right; margin-top: 6px; color: #7c3fd6; font-size: 15px; font-weight: 700; }
+body.ohne-scroll { overflow: hidden; }
+.tb-ansicht { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: light-dark(rgba(236, 232, 252, .72), rgba(12, 9, 30, .78)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.tb-ansicht-kopf { position: relative; display: flex; align-items: center; gap: 8px; padding: calc(env(safe-area-inset-top) + 10px) 14px 10px; }
+.tb-ansicht-titel { flex: 1; font-size: 22px; font-weight: 800; color: var(--ink); }
+.tb-rund { width: 44px; height: 44px; flex: none; border-radius: 14px; border: 1px solid var(--line); background: var(--glas); color: var(--ink); font-size: 20px; line-height: 1; }
+.tb-ansicht-kopf .tb-menue { top: calc(env(safe-area-inset-top) + 60px); right: 14px; }
+.tb-ansicht-inhalt { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 16px calc(env(safe-area-inset-bottom) + 24px); }
+.tb-gross .tb-text { font-size: 17px; margin: 12px 0 16px; }
+.tb-gross .schalter { margin-bottom: 12px; }
+.tb-check { background: var(--glas); border: 1px solid var(--line); border-radius: 20px; padding: 14px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.tb-check h3 { margin: 0 0 6px; font-size: 16px; }
+.tb-check .list li span:first-child { color: var(--mute); }
+.tb-check .list .r { text-align: right; max-width: 62%; }
+
+/* Cardio & Sport */
+.ca-zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.ca-zahlen b { display: block; font-size: 22px; }
+.ca-zahlen span { font-size: 12px; color: var(--mute); }
+.ca-zonen { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--line); }
+.ca-zonen i, .ca-zonen-legende i { display: block; }
+.z1 { background: #8fa8ee; } .z2 { background: #6f9cf0; } .z3 { background: #7c3fd6; } .z4 { background: #c04fd0; } .z5 { background: #e0457b; }
+.ca-zonen-legende { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 12px; color: var(--mute); }
+.ca-zonen-legende span { display: inline-flex; align-items: center; gap: 4px; }
+.ca-zonen-legende i { width: 10px; height: 10px; border-radius: 3px; }
+.ca-wochen { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; height: 90px; align-items: end; }
+.ca-woche { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; font-size: 12px; color: var(--mute); }
+.ca-woche i { width: 100%; border-radius: 6px 6px 3px 3px; background: light-dark(#d9cbf6, rgba(185, 154, 240, .35)); }
+.ca-woche.jetzt i { background: #7c3fd6; }
+.ca-sporte { display: flex; flex-wrap: wrap; gap: 8px; }
+.ca-plus { border-style: dashed; }
+.ca-eigene { display: flex; gap: 8px; margin-top: 10px; }
+.ca-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.ca-feld { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.ca-feld small { color: var(--mute); font-weight: 500; }
+.ca-breit { grid-column: 1 / -1; margin-top: 10px; }
+.ca-raster .ca-breit { margin-top: 0; }
+.ca-vorschau { margin: 10px 0 0; font-weight: 700; color: #7c3fd6; min-height: 1.2em; }
+.ca-zonen-eingabe { margin-top: 12px; }
+.ca-zonen-eingabe summary { min-height: 36px; font-weight: 600; cursor: pointer; }
+.ca-zonen-felder { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.ca-zonen-felder .eingabe { padding: 0 6px; text-align: center; }
+.alert.ok { background: light-dark(#e3f5ea, #163d2a); color: var(--ok); }
+
+/* Körper & Fortschritt */
+.ko-zeile { align-items: flex-start; }
+.ko-vergleich { display: block; color: var(--mute); font-size: 13px; font-weight: 500; }
+.ko-ziel { color: #7c3fd6; font-weight: 700; }
+.ko-zielwert { display: block; color: var(--mute); font-size: 12px; font-weight: 500; }
+.ko-hinweis { display: block; font-size: 12px; color: var(--mute); font-weight: 500; }
+.ko-umfaenge { margin-top: 12px; }
+.ko-umfaenge summary { min-height: 36px; font-weight: 600; cursor: pointer; }
+.ko-foto { display: block; max-width: 100%; max-height: 320px; border-radius: 14px; margin: 6px 0 8px; }
+.ko-foto-knopf { display: inline-grid; place-items: center; cursor: pointer; }
+.pe-zeile > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pe-zeile > .r { flex: none; max-width: 46%; text-align: right; }

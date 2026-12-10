@@ -1,8 +1,9 @@
 // Version der App und kurze Änderungsliste für „Mehr → Über Orbit“.
 
-export const VERSION = '0.6.1';
+export const VERSION = '0.7.0';
 
 export const AENDERUNGEN = [
+  { version: '0.7.0', datum: '2026-12-10', text: 'Neu: Cardio & Sport und Körper & Fortschritt. Tagebuch-Einträge öffnen sich in einer eigenen Ansicht mit dem Tages-Check des Tages. Periode: Binde und Slipeinlage als normale Einträge, „Tampon raus“, Füllgrad, Einträge ändern und löschen.' },
   { version: '0.6.1', datum: '2026-12-10', text: 'Neue geplante Kachel „Finanzen“ im Bereich Alltag.' },
   { version: '0.6.0', datum: '2026-12-10', text: 'Tagebuch als Karten mit Weltraum-Symbol, Mondphase, „Weiterlesen“ und ⋯-Menü; neues Kopierformat. Tages-Check: 7 Schlaf-Emojis, Energie 1–10, mehr Schlafstörungen und Sonstiges, Körperbereiche mit Unterbereichen und drei Stufen. Medikamente: „Alle genommen“ und Uhrzeit nachträglich ändern.' },
   { version: '0.5.0', datum: '2026-12-10', text: 'Neu: Tages-Check auf „Heute“ mit Empfehlung, Tagebuch mit „Kopieren für Claude“. Medikamente: Dosis-Knöpfe, Wochenende ohne feste Zeit, „einmal am Tag“. Polnisch: Hilfe & Notfälle, Über mich, Einkaufen. Code-Statistik unter „Mehr“.' },
