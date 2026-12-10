@@ -1,6 +1,6 @@
 # Orbit – Spezifikation
 
-Stand: 10.12.2026 · Version 0.7
+Stand: 10.12.2026 · Version 0.8
 
 Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
 
@@ -84,6 +84,7 @@ Eine zentrale Liste (`modules/index.js`) führt alle Module auf. Ein neues Modul
 
 - Ein gemeinsamer Speicher, darin ein eigener Bereich pro Modul (`sprachen`, `zeit`, `periode` …).
 - Module dürfen die Daten anderer Module **lesen** (z. B. „Heute“ liest die Periode), aber nur ihre eigenen **schreiben**.
+- **Bausteine sind austauschbar:** Ein Modul wird durch eine Zeile in `modules/index.js` hinzugefügt oder entfernt. Fehlt ein Modul, hat es keine Daten oder hat es einen Fehler, laufen alle anderen weiter (die App fängt Fehler pro Modul ab). Wer Daten eines anderen Moduls liest, muss damit rechnen, dass sie fehlen. Die Daten eines entfernten Moduls bleiben im Speicher und in der Sicherung erhalten.
 - Jede Datenstruktur hat eine `schemaVersion`. Ändert sich die Struktur, schreibt das Modul eine `migrate`-Funktion. Beim Start werden alte Daten automatisch umgebaut, nie gelöscht.
 - Vor jeder Migration legt die App automatisch eine Sicherung an.
 
@@ -182,12 +183,18 @@ Drei Arten, damit Wichtiges nicht zwischen Nebensächlichem untergeht:
 - **Ergänzungsmittel** (Supplements) mit festen Zeiten, aber ruhiger dargestellt und freiwillig.
 - **Bei Bedarf** (z. B. Ibuprofen): mit einem Tipp eintragen, welche Dosis gerade genommen wurde. Die Uhrzeit trägt die App ein.
 
-Zu jedem Mittel kann die Nutzerin selbst hinterlegen (vom Beipackzettel, aus der Apotheke oder ärztlich):
-- **Höchstmenge pro Tag** und **Mindestabstand** zwischen zwei Einnahmen. Die App zeigt dann „heute X von Y mg“ und ab wann die nächste Einnahme frühestens möglich ist, und warnt, bevor eine Eintragung die Höchstmenge überschreitet. Die App gibt keine Dosierungen vor; die Felder sind leer, bis die Nutzerin sie ausfüllt.
-- **Eigene Hinweise** zu Unverträglichkeiten oder Einschränkungen (z. B. „nicht auf leeren Magen“). Sie erscheinen beim Eintragen.
-- **„Nicht zusammen mit …“:** Verweise auf andere Mittel aus der eigenen Liste. Werden beide am selben Tag eingetragen, erscheint ein Hinweis.
+Bei „bei Bedarf“ wird die Dosis mitgespeichert. Eine Höchstmenge pro Tag wird nicht verfolgt (Wunsch der Nutzerin).
 
-Eine automatische Prüfung auf Wechselwirkungen gibt es nicht. Dafür bräuchte es eine verlässliche medizinische Datenbank, die es kostenlos und offline nicht gibt. Die App weist darauf hin, dass bei Fragen die Apotheke hilft.
+Zu jedem Mittel kann hinterlegt werden:
+- **Eigene Hinweise** zu Unverträglichkeiten oder Einschränkungen (z. B. „nicht auf leeren Magen“). Sie erscheinen beim Eintragen.
+- **„Nicht zusammen mit …“:** Verweis auf ein anderes Mittel aus der eigenen Liste. Werden beide am selben Tag eingetragen, erscheint der Hinweis.
+- **„Abstand zu …“:** Verweis auf ein anderes Mittel mit Mindestabstand in Stunden (z. B. bei Mitteln, die sich gegenseitig die Aufnahme erschweren). Die App zeigt beim Eintragen, ab wann das andere Mittel wieder passt.
+
+**Wechselwirkungen:** Die App prüft nicht selbst, denn eine verlässliche medizinische Datenbank gibt es nicht kostenlos und offline. Stattdessen:
+1. Die Nutzerin gibt Claude die Liste ihrer Medikamente und Supplements.
+2. Claude prüft die Kombinationen und erstellt daraus eine Hinweis-Datei im Orbit-Format (JSON).
+3. Die Nutzerin spielt die Datei in der App ein; danach lassen sich die Hinweise in der App ansehen und ändern.
+Die Liste und die Hinweise liegen **nur auf dem Gerät**, nie im Repository (öffentlich). Die App kennzeichnet sie als „von Claude zusammengestellt, im Zweifel in der Apotheke nachfragen“ und erinnert daran, die Prüfung bei einem neuen Mittel zu wiederholen.
 
 Außerdem: Hinweis, wenn eine Packung zur Neige geht (Menge der Packung minus Einnahmen).
 
@@ -198,7 +205,7 @@ Was ist da, wie viel, bis wann haltbar. Hinweis einige Tage vor Ablauf. Was leer
 **Barcode scannen**, damit das Eintragen schnell geht:
 - Die App öffnet die iPhone-Kamera (beim ersten Mal fragt das iPhone um Erlaubnis). Die Erkennung übernimmt eine kleine Bibliothek, die im Repository liegt, denn Safari kann Barcodes nicht von selbst lesen.
 - **Produktname:** Die App fragt bei Open Food Facts nach, einer freien, kostenlosen Lebensmittel-Datenbank. Dabei wird nur die Barcode-Nummer gesendet. Ist das Produkt dort unbekannt, tippt die Nutzerin den Namen einmal ein, und Orbit merkt ihn sich für das nächste Mal.
-- **Haltbarkeit:** Das Datum steht nicht im Barcode. Nach dem Scannen gibt es Schnellwahlen (1 Woche, 1 Monat, 3 Monate, 1 Jahr) oder ein Datumsfeld.
+- **Haltbarkeit:** Das Datum steht nicht im Barcode und wird nach dem Scannen eingetragen, so wie es auf der Packung steht: **TT/MM/JJ**, wobei der Tag freiwillig ist. Erlaubt sind also z. B. `03/27`, `03/2027`, `14/03/27` oder `14/03/2027`. Fehlt der Tag, gilt das Produkt bis zum Ende des Monats. Ein zweistelliges Jahr wird als 20JJ gelesen. Angezeigt wird das Datum in derselben Genauigkeit, in der es eingetragen wurde (z. B. „03/2027“).
 - Wird ein vorhandenes Produkt erneut gescannt, erhöht sich die Menge. Ein Modus „Verbraucht“ zieht beim Scannen eins ab.
 - Ohne Netz oder ohne Kamera geht alles auch von Hand.
 
