@@ -1,18 +1,18 @@
 {
  "stand": "2026-12-10",
- "dateien": 57,
- "zeilen": 9455,
+ "dateien": 58,
+ "zeilen": 9781,
  "megabyte": 1,
  "nachArt": [
   {
    "art": "Programmcode (JavaScript)",
-   "dateien": 35,
-   "zeilen": 3149
+   "dateien": 36,
+   "zeilen": 3432
   },
   {
    "art": "Gestaltung (CSS)",
    "dateien": 1,
-   "zeilen": 257
+   "zeilen": 297
   },
   {
    "art": "Seitengerüst (HTML, Manifest)",
@@ -27,7 +27,7 @@
   {
    "art": "Spec und Anleitungen",
    "dateien": 3,
-   "zeilen": 431
+   "zeilen": 434
   },
   {
    "art": "Bilder und Symbole",

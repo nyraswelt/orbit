@@ -12,6 +12,7 @@ const SCHEMA = 1;
 let meldungen = [];        // Hinweise nach dem letzten Abhaken (im Modul und auf „Heute“)
 let meldungOrt = 'tag';    // in welcher Karte die Hinweise erscheinen: 'tag' | 'bedarf' | 'hinweise'
 let loeschFrage = null;    // id des Mittels, bei dem „Wirklich löschen?“ gezeigt wird
+let zeitEdit = null;       // id der Einnahme, deren Uhrzeit gerade geändert wird
 
 const uhr = t => new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 const artText = k => (ARTEN.find(a => a.k === k) || ARTEN[1]).t;
@@ -29,12 +30,21 @@ function meldungenHtml(ort) {
   return meldungen.map(m => `<div class="alert ${m.art}">${esc(m.text)}</div>`).join('');
 }
 
+const gruppeVon = p => p.flexibel ? 'flex' : p.slot;
+const hhmm = t => { const d = new Date(t); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+
 function planListe(d, jetzt) {
   const plan = tagesplan(d, jetzt);
   let letzterSlot = null;
   return plan.map(p => {
-    const gruppe = p.flexibel ? 'flex' : p.slot;
-    const kopf = gruppe !== letzterSlot ? `<div class="lbl">${p.flexibel ? 'Heute, ohne feste Uhrzeit' : `${p.slot} Uhr`}</div>` : '';
+    const gruppe = gruppeVon(p);
+    let kopf = '';
+    if (gruppe !== letzterSlot) {
+      const mitglieder = plan.filter(x => gruppeVon(x) === gruppe);
+      const offen = mitglieder.filter(x => !x.einnahme).length;
+      kopf = `<div class="med-gruppe"><span class="lbl">${p.flexibel ? 'Heute, ohne feste Uhrzeit' : `${p.slot} Uhr`}</span>
+        ${mitglieder.length > 1 && offen ? `<button class="mini med-alle" data-alle="${gruppe}">Alle genommen</button>` : ''}</div>`;
+    }
     letzterSlot = gruppe;
     const m = p.mittel;
     const knapp = typeof m.bestand === 'number' && m.bestand <= BESTAND_KNAPP
@@ -43,11 +53,52 @@ function planListe(d, jetzt) {
       <div class="med-name"><b>${esc(m.name)}</b>${m.dosis ? ` <span class="note-i">${esc(m.dosis)}</span>` : ''}
         ${m.art === 'supplement' ? '<span class="med-tag">Ergänzung</span>' : ''}
         ${p.rot ? '<span class="med-offen">noch offen</span>' : ''}${knapp}</div>
-      <button class="mini ${p.einnahme ? 'an' : ''}" data-abhaken="${m.id}|${p.slot}" aria-pressed="${!!p.einnahme}">
+      <button class="mini ${p.einnahme ? 'an' : ''}" data-abhaken="${m.id}|${p.slot}" aria-pressed="${!!p.einnahme}"
+        ${p.einnahme ? 'aria-label="Uhrzeit ändern oder zurücknehmen"' : ''}>
         ${p.einnahme ? `✓ ${uhr(p.einnahme.t)}` : 'Genommen'}</button>
-    </div>`;
+    </div>${p.einnahme && zeitEdit === p.einnahme.id ? `<div class="med-zeit">
+      <input class="eingabe" type="time" value="${hhmm(p.einnahme.t)}" data-zeit-feld aria-label="Uhrzeit der Einnahme">
+      <button class="mini an" data-zeit-ok="${p.einnahme.id}">Übernehmen</button>
+      <button class="mini" data-plan-zurueck="${p.einnahme.id}">Nicht genommen</button>
+    </div>` : ''}`;
   }).join('');
 }
+
+/**
+ * Tipp in der Tagesliste (Modul und „Heute“). Gibt true zurück, wenn etwas geändert wurde.
+ * Abhaken, „Alle genommen“, Uhrzeit ändern, Einnahme zurücknehmen.
+ */
+function planAktion(d, el) {
+  if (el.dataset.abhaken) { abhaken(d, el.dataset.abhaken); return true; }
+  if (el.dataset.alle) {
+    const t = Date.now();
+    meldungen = [];
+    for (const p of tagesplan(d, t).filter(x => gruppeVon(x) === el.dataset.alle && !x.einnahme)) {
+      meldungen.push(...pruefen(d, p.mittel.id, t).map(text => ({ art: 'warn', text })));
+      einnehmen(d, p.mittel.id, { t, slot: p.slot });
+    }
+    zeitEdit = null;
+    return true;
+  }
+  if (el.dataset.zeitOk) {
+    const e = d.einnahmen.find(x => x.id === el.dataset.zeitOk);
+    const feld = el.parentElement.querySelector('[data-zeit-feld]');
+    if (e && feld && /^\d{2}:\d{2}$/.test(feld.value)) {
+      const [h, min] = feld.value.split(':').map(Number);
+      const neu = new Date(e.t); neu.setHours(h, min, 0, 0);
+      e.t = neu.getTime();
+    }
+    zeitEdit = null; meldungen = [];
+    return true;
+  }
+  if (el.dataset.planZurueck) {
+    zuruecknehmen(d, el.dataset.planZurueck);
+    zeitEdit = null; meldungen = [];
+    return true;
+  }
+  return false;
+}
+const PLAN_ZIELE = '[data-abhaken],[data-alle],[data-zeit-ok],[data-plan-zurueck]';
 
 function tagesKarte(d, jetzt) {
   if (!d.mittel.some(m => m.art !== 'bedarf')) {
@@ -176,10 +227,12 @@ function abhaken(d, wert) {
   if (!m) return;
   const tagPlan = tagesplan(d).find(p => p.mittel.id === mittelId && p.slot === slot);
   if (tagPlan && tagPlan.einnahme) {
-    zuruecknehmen(d, tagPlan.einnahme.id);
+    // Schon genommen: Zeile zum Ändern der Uhrzeit auf- oder zuklappen.
+    zeitEdit = zeitEdit === tagPlan.einnahme.id ? null : tagPlan.einnahme.id;
     meldungen = [];
     return;
   }
+  zeitEdit = null;
   const t = Date.now();
   meldungen = pruefen(d, mittelId, t).map(text => ({ art: 'warn', text }));
   einnehmen(d, mittelId, { t, slot });
@@ -204,16 +257,17 @@ export default {
     meldungen = [];
     meldungOrt = 'tag';
     loeschFrage = null;
+    zeitEdit = null;
     const neu = async d => { await speichern(ctx.speicher, d); await zeichnen(container, ctx); };
 
     container.onclick = async e => {
-      const el = e.target.closest('[data-abhaken],[data-bedarf],[data-zurueck],[data-regel-weg],[data-mittel-weg],[data-aktion]');
+      const el = e.target.closest(`${PLAN_ZIELE},[data-bedarf],[data-zurueck],[data-regel-weg],[data-mittel-weg],[data-aktion]`);
       if (!el) return;
       if (el.dataset.aktion === 'einspielen') { container.querySelector('#hinweisDatei').click(); return; }
       const d = await laden(ctx.speicher);
       meldungOrt = el.dataset.bedarf || el.dataset.zurueck ? 'bedarf' : 'tag';
-      if (el.dataset.abhaken) {
-        abhaken(d, el.dataset.abhaken);
+      if (el.matches(PLAN_ZIELE)) {
+        planAktion(d, el);
       } else if (el.dataset.bedarf) {
         const id = el.dataset.bedarf;
         const feld = container.querySelector(`[data-dosis-fuer="${id}"]`);
@@ -296,7 +350,7 @@ export default {
         </div>
         <a class="btn" href="#modul-${ID}" style="display:grid;place-items:center;text-decoration:none">Öffnen</a>
       </div>
-      ${offen ? planListe(d, Date.now()) : ''}
+      ${planListe(d, Date.now())}
       ${meldungenHtml()}
     </section>`;
     meldungen = [];          // Hinweise nach dem Abhaken nur einmal zeigen
@@ -304,10 +358,10 @@ export default {
   },
 
   async todayClick(e, ctx) {
-    const el = e.target.closest('[data-abhaken]');
+    const el = e.target.closest(PLAN_ZIELE);
     if (!el) return false;
     const d = await laden(ctx.speicher);
-    abhaken(d, el.dataset.abhaken);
+    planAktion(d, el);
     await speichern(ctx.speicher, d);
     return true;
   }
