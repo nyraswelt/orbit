@@ -1,13 +1,13 @@
 {
  "stand": "2026-12-10",
- "dateien": 58,
- "zeilen": 9781,
+ "dateien": 59,
+ "zeilen": 9818,
  "megabyte": 1,
  "nachArt": [
   {
    "art": "Programmcode (JavaScript)",
-   "dateien": 36,
-   "zeilen": 3432
+   "dateien": 37,
+   "zeilen": 3453
   },
   {
    "art": "Gestaltung (CSS)",
@@ -27,7 +27,7 @@
   {
    "art": "Spec und Anleitungen",
    "dateien": 3,
-   "zeilen": 434
+   "zeilen": 450
   },
   {
    "art": "Bilder und Symbole",

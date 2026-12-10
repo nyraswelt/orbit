@@ -5,7 +5,7 @@
 // – Ohne Internet kommt die zuletzt geladene Version aus dem Zwischenspeicher.
 // Deine Daten liegen nicht hier, sondern in der Datenbank (core/speicher.js).
 
-const CACHE = 'orbit-v9';
+const CACHE = 'orbit-v10';
 
 const GRUNDDATEIEN = [
   './',
