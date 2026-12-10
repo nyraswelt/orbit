@@ -37,23 +37,31 @@ export function zeitenLesen(text) {
 
 export const mittelVon = (d, id) => d.mittel.find(m => m.id === id);
 
+/** Samstag oder Sonntag? */
+export const istWochenende = t => [0, 6].includes(new Date(t).getDay());
+
+/** Text wie „400 mg, 600 mg“ → ['400 mg', '600 mg'] */
+export const dosenLesen = text => String(text || '').split(/[,;]+/).map(x => x.trim()).filter(Boolean).slice(0, 6);
+
 /** Alle festen Einnahmen eines Tages, nach Uhrzeit sortiert. */
 export function tagesplan(d, jetzt = Date.now()) {
   const tag = tagSchluessel(new Date(jetzt));
+  const wochenende = istWochenende(jetzt);
   const plan = [];
   for (const m of d.mittel) {
     if (m.art === 'bedarf') continue;
     for (const slot of m.zeiten || []) {
       const einnahme = d.einnahmen.find(e => e.mittel === m.id && e.tag === tag && e.slot === slot);
       const geplant = slotZeit(tag, slot);
+      const flexibel = wochenende && !!m.wochenendeFlexibel;
       plan.push({
-        mittel: m, slot, geplant, einnahme: einnahme || null,
-        rot: !einnahme && m.art === 'wichtig' && jetzt - geplant > OFFEN_ROT_NACH
+        mittel: m, slot, geplant, flexibel, einnahme: einnahme || null,
+        rot: !einnahme && !flexibel && m.art === 'wichtig' && jetzt - geplant > OFFEN_ROT_NACH
       });
     }
   }
   const rang = { wichtig: 0, supplement: 1 };
-  return plan.sort((a, b) => a.geplant - b.geplant || rang[a.mittel.art] - rang[b.mittel.art] || a.mittel.name.localeCompare(b.mittel.name));
+  return plan.sort((a, b) => (b.flexibel - a.flexibel) || a.geplant - b.geplant || rang[a.mittel.art] - rang[b.mittel.art] || a.mittel.name.localeCompare(b.mittel.name));
 }
 
 const uhr = t => new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
@@ -65,6 +73,11 @@ const uhr = t => new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minu
 export function pruefen(d, mittelId, t = Date.now()) {
   const tag = tagSchluessel(new Date(t));
   const saetze = [];
+  const selbst = mittelVon(d, mittelId);
+  if (selbst && selbst.einmalTaeglich) {
+    const schon = d.einnahmen.find(e => e.mittel === mittelId && e.tag === tag);
+    if (schon) saetze.push(`${selbst.name} hast du heute schon um ${uhr(schon.t)} genommen. Höchstens einmal am Tag.`);
+  }
   for (const r of d.regeln) {
     if (r.a !== mittelId && r.b !== mittelId) continue;
     const anderesId = r.a === mittelId ? r.b : r.a;
@@ -78,7 +91,8 @@ export function pruefen(d, mittelId, t = Date.now()) {
         saetze.push(`${anderes.name} hast du um ${uhr(kurzVorher.t)} genommen. Empfohlen sind ${r.stunden} Stunden Abstand.${zusatz}`);
         continue;
       }
-      const bald = (anderes.zeiten || [])
+      const flexibel = istWochenende(t) && anderes.wochenendeFlexibel;
+      const bald = flexibel ? null : (anderes.zeiten || [])
         .filter(slot => !d.einnahmen.some(e => e.mittel === anderesId && e.tag === tag && e.slot === slot))
         .map(slot => slotZeit(tag, slot))
         .find(z => z > t && z - t < fenster);
@@ -131,15 +145,21 @@ export function hinweiseEinspielen(d, datei) {
     if (!fm.name) continue;
     const vorhanden = d.mittel.find(m => schluessel(m.name) === schluessel(fm.name));
     if (vorhanden) {
-      if (fm.art) vorhanden.art = fm.art;
-      if (fm.dosis) vorhanden.dosis = fm.dosis;
+      if (ARTEN.some(a => a.k === fm.art)) vorhanden.art = fm.art;
+      if (fm.dosis != null) vorhanden.dosis = fm.dosis;
+      if (Array.isArray(fm.dosen)) vorhanden.dosen = fm.dosen.map(String).slice(0, 6);
+      if (Array.isArray(fm.zeiten)) vorhanden.zeiten = zeitenLesen(fm.zeiten.join(','));
+      if (fm.wochenendeFlexibel != null) vorhanden.wochenendeFlexibel = !!fm.wochenendeFlexibel;
+      if (fm.einmalTaeglich != null) vorhanden.einmalTaeglich = !!fm.einmalTaeglich;
       if (fm.hinweis != null) vorhanden.hinweis = fm.hinweis;
       idMap.set(fm.id, vorhanden.id);
       aktualisiert++;
     } else {
       const m = {
         id: neueId(), name: String(fm.name), art: ARTEN.some(a => a.k === fm.art) ? fm.art : 'supplement',
-        dosis: fm.dosis || '', zeiten: zeitenLesen((fm.zeiten || []).join(',')), hinweis: fm.hinweis || '',
+        dosis: fm.dosis || '', dosen: Array.isArray(fm.dosen) ? fm.dosen.map(String).slice(0, 6) : [],
+        zeiten: zeitenLesen((fm.zeiten || []).join(',')), hinweis: fm.hinweis || '',
+        wochenendeFlexibel: !!fm.wochenendeFlexibel, einmalTaeglich: !!fm.einmalTaeglich,
         bestand: typeof fm.bestand === 'number' ? fm.bestand : null
       };
       d.mittel.push(m);

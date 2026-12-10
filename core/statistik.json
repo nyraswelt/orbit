@@ -1,0 +1,37 @@
+{
+ "stand": "2026-12-10",
+ "dateien": 57,
+ "zeilen": 9455,
+ "megabyte": 1,
+ "nachArt": [
+  {
+   "art": "Programmcode (JavaScript)",
+   "dateien": 35,
+   "zeilen": 3149
+  },
+  {
+   "art": "Gestaltung (CSS)",
+   "dateien": 1,
+   "zeilen": 257
+  },
+  {
+   "art": "Seitengerüst (HTML, Manifest)",
+   "dateien": 2,
+   "zeilen": 47
+  },
+  {
+   "art": "Inhalte (Polnisch und Lehrplan)",
+   "dateien": 10,
+   "zeilen": 5571
+  },
+  {
+   "art": "Spec und Anleitungen",
+   "dateien": 3,
+   "zeilen": 431
+  },
+  {
+   "art": "Bilder und Symbole",
+   "dateien": 6
+  }
+ ]
+}

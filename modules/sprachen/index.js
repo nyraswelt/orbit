@@ -382,6 +382,7 @@ export default {
   icon: 'speech',
   beschreibung: 'Polnisch und weitere Sprachen',
   status: 'probe',
+  heuteRang: 40,
   schemaVersion: 1,
 
   migrate(daten) { return daten; },

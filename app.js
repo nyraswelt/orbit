@@ -43,8 +43,9 @@ function gehe(ziel) {
 
 let zeichenNr = 0;   // verhindert, dass eine langsamere, ältere Ansicht eine neuere überschreibt
 
-async function zeichnen() {
+async function zeichnen({ scrollBehalten = false } = {}) {
   const nr = ++zeichenNr;
+  const y = window.scrollY;
   const { tab, modul } = aktuelleAnsicht();
 
   $('back').hidden = !modul;
@@ -72,7 +73,7 @@ async function zeichnen() {
   }
   if (nr !== zeichenNr) return;          // inzwischen wurde schon etwas Neueres angefordert
   $('view').replaceWith(view);
-  window.scrollTo(0, 0);
+  window.scrollTo(0, scrollBehalten ? y : 0);
 }
 
 /** Was jedes Modul beim Zeichnen bekommt. */
@@ -87,7 +88,7 @@ async function heuteKlick(e) {
   const m = MODULE.find(x => x.id === box.dataset.heute);
   if (!m || typeof m.todayClick !== 'function') return;
   try {
-    if (await m.todayClick(e, kontext())) await zeichnen();
+    if (await m.todayClick(e, kontext())) await zeichnen({ scrollBehalten: true });
   } catch (fehler) { console.error(m.id, fehler); }
 }
 
@@ -115,7 +116,8 @@ async function heuteZeichnen(view) {
 
   // Karten, die Module für „Heute“ beisteuern (noch keine, kommt mit den Modulen)
   const karten = [];
-  for (const m of MODULE) {
+  const reihenfolge = [...MODULE].sort((a, b) => (a.heuteRang ?? 50) - (b.heuteRang ?? 50));
+  for (const m of reihenfolge) {
     if (typeof m.today !== 'function') continue;
     try {
       const k = await m.today(kontext());
@@ -149,6 +151,20 @@ async function sicherungsHinweis() {
   return `<div class="alert info" style="margin:0 0 12px">Deine letzte Sicherung ist ${letzte ? 'über zwei Wochen her' : 'noch nicht gemacht'}. <a href="#mehr">Jetzt sichern</a></div>`;
 }
 
+async function statistikHtml() {
+  try {
+    const s = await fetch('core/statistik.json', { cache: 'no-cache' }).then(r => r.json());
+    const zahl = n => n.toLocaleString('de-DE');
+    return `<section class="card">
+      <h2>So viel steckt in Orbit <small>Stand ${esc(new Date(s.stand).toLocaleDateString('de-DE'))}</small></h2>
+      <ul class="list">${s.nachArt.map(a => `<li><span>${esc(a.art)}</span>
+        <span class="r">${zahl(a.dateien)} ${a.dateien === 1 ? 'Datei' : 'Dateien'}${a.zeilen != null ? ` · ${zahl(a.zeilen)} Zeilen` : ''}</span></li>`).join('')}
+        <li><b>Zusammen</b><span class="r"><b>${zahl(s.dateien)} Dateien · ${zahl(s.zeilen)} Zeilen · ${String(s.megabyte).replace('.', ',')} MB</b></span></li>
+      </ul>
+    </section>`;
+  } catch { return ''; }
+}
+
 async function mehrZeichnen(view) {
   const letzte = await speicher.metaLesen('letzteSicherung');
   const letzteText = letzte ? new Date(letzte).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) : 'noch nie';
@@ -167,7 +183,8 @@ async function mehrZeichnen(view) {
     <section class="card">
       <h2>Über Orbit <small>Version ${esc(VERSION)}</small></h2>
       <ul class="list">${AENDERUNGEN.map(a => `<li><span><b>${esc(a.version)}</b> · ${esc(a.text)}</span></li>`).join('')}</ul>
-    </section>`;
+    </section>
+    ${await statistikHtml()}`;
 }
 
 function meldung(text, art) {
@@ -236,7 +253,7 @@ $('back').addEventListener('click', () => {
   gehe(modul ? modul.area : 'heute');
 });
 
-window.addEventListener('hashchange', zeichnen);
+window.addEventListener('hashchange', () => zeichnen());
 
 /* ---------- Start ---------- */
 

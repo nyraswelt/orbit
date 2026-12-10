@@ -1,8 +1,9 @@
 // Version der App und kurze Änderungsliste für „Mehr → Über Orbit“.
 
-export const VERSION = '0.4.0';
+export const VERSION = '0.5.0';
 
 export const AENDERUNGEN = [
+  { version: '0.5.0', datum: '2026-12-10', text: 'Neu: Tages-Check auf „Heute“ mit Empfehlung, Tagebuch mit „Kopieren für Claude“. Medikamente: Dosis-Knöpfe, Wochenende ohne feste Zeit, „einmal am Tag“. Polnisch: Hilfe & Notfälle, Über mich, Einkaufen. Code-Statistik unter „Mehr“.' },
   { version: '0.4.0', datum: '2026-12-10', text: 'Neues Modul Medikamente: feste Einnahmen auf „Heute“ abhaken, Bei-Bedarf-Mittel mit Dosis, Hinweise zu Abständen, Hinweis-Datei einspielen, Bestand.' },
   { version: '0.3.2', datum: '2026-12-10', text: 'Karten und Kacheln durchsichtiger. Periode: Schmierblutung mit Slipeinlage oder Binde eintragen, ohne Tragedauer. Lernen vorerst ausgeblendet.' },
   { version: '0.3.1', datum: '2026-12-10', text: 'Polnisch A1: drei neue Module – Café & Restaurant, Unterwegs, Hotel – mit großem Probegespräch „Ankommen in Krakau“.' },

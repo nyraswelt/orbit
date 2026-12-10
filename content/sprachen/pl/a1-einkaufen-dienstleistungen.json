@@ -1,0 +1,439 @@
+{
+ "id": "a1-einkaufen-dienstleistungen",
+ "lektionen": [
+  {
+   "intro": "„Czy jest …?“ oder „Czy są …?“ (Gibt es …?) – damit fragst du in jedem Laden. „Szukam …“ heißt „Ich suche …“.",
+   "karten": [
+    {
+     "pl": "Szukam …",
+     "lt": "SCHU-kam",
+     "ipa": "[ˈʂukam]",
+     "de": "Ich suche …"
+    },
+    {
+     "pl": "Czy jest chleb?",
+     "lt": "tschy jeßt chlep",
+     "ipa": "[t͡ʂɨ jɛst xlɛp]",
+     "de": "Gibt es Brot?"
+    },
+    {
+     "pl": "Czy są banany?",
+     "lt": "tschy ßong ba-NA-ny",
+     "ipa": "[t͡ʂɨ sɔ̃ baˈnanɨ]",
+     "de": "Gibt es Bananen?"
+    },
+    {
+     "pl": "Gdzie jest mleko?",
+     "lt": "gdsch'e jeßt MLE-ko",
+     "ipa": "[ɡd͡ʑɛ jɛst ˈmlɛkɔ]",
+     "de": "Wo ist die Milch?"
+    },
+    {
+     "pl": "Mogę w czymś pomóc?",
+     "lt": "MO-ge f tschymsch' PO-muz",
+     "ipa": "[ˈmɔɡɛ f t͡ʂɨmɕ ˈpɔmut͡s]",
+     "de": "Kann ich Ihnen helfen?"
+    },
+    {
+     "pl": "Tylko się rozglądam.",
+     "lt": "TYL-ko sch'e ros-GLON-dam",
+     "ipa": "[ˈtɨlkɔ ɕɛ rɔzˈɡlɔndam]",
+     "de": "Ich schaue mich nur um."
+    },
+    {
+     "pl": "Nie ma.",
+     "lt": "nje ma",
+     "ipa": "[ɲɛ ma]",
+     "de": "Gibt es nicht."
+    },
+    {
+     "pl": "Już nie ma.",
+     "lt": "jusch nje ma",
+     "ipa": "[juʂ ɲɛ ma]",
+     "de": "Ist schon ausverkauft."
+    },
+    {
+     "pl": "magnes na lodówkę",
+     "lt": "MAG-neß na lo-DUF-ke",
+     "ipa": "[ˈmaɡnɛs na lɔˈdufkɛ]",
+     "de": "Kühlschrankmagnet",
+     "hinweis": "Das beliebteste Mitbringsel."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Dzień dobry, mogę w czymś pomóc?",
+     "lt": "dsch'enj DOB-ry, MO-ge f tschymsch' PO-muz",
+     "de": "Guten Tag, kann ich Ihnen helfen?"
+    },
+    {
+     "wer": "du",
+     "pl": "Dzień dobry. Szukam magnesu na lodówkę.",
+     "lt": "dsch'enj DOB-ry. SCHU-kam mag-NE-ßu na lo-DUF-ke",
+     "de": "Guten Tag. Ich suche einen Kühlschrankmagneten."
+    },
+    {
+     "wer": "A",
+     "pl": "Są tutaj, przy kasie.",
+     "lt": "ßong TU-taj, pschy KA-sch'e",
+     "de": "Die sind hier, bei der Kasse."
+    },
+    {
+     "wer": "du",
+     "pl": "Dziękuję!",
+     "lt": "dsch'en-KU-je",
+     "de": "Danke!"
+    }
+   ]
+  },
+  {
+   "intro": "Mengen sind leicht: „kilogram“, „pół kilo“ (ein halbes Kilo), „butelka“ (Flasche). Farben lernst du hier in der Grundform – die Endung passt sich später an.",
+   "karten": [
+    {
+     "pl": "kilogram jabłek",
+     "lt": "ki-LO-gram JAB-wek",
+     "ipa": "[kiˈlɔɡram ˈjabwɛk]",
+     "de": "ein Kilo Äpfel"
+    },
+    {
+     "pl": "pół kilo",
+     "lt": "puw KI-lo",
+     "ipa": "[puw ˈkilɔ]",
+     "de": "ein halbes Kilo"
+    },
+    {
+     "pl": "butelka wody",
+     "lt": "bu-TEL-ka WO-dy",
+     "ipa": "[buˈtɛlka ˈvɔdɨ]",
+     "de": "eine Flasche Wasser"
+    },
+    {
+     "pl": "Jaki rozmiar?",
+     "lt": "JA-ki ROS-mjar",
+     "ipa": "[ˈjaki ˈrɔzmjar]",
+     "de": "Welche Größe?"
+    },
+    {
+     "pl": "czarny · biały · czerwony",
+     "lt": "TSCHAR-ny · BJA-wy · tscher-WO-ny",
+     "ipa": "[ˈt͡ʂarnɨ ˈbjawɨ t͡ʂɛrˈvɔnɨ]",
+     "de": "schwarz · weiß · rot"
+    },
+    {
+     "pl": "niebieski · zielony",
+     "lt": "nje-BJES-ki · sh'e-LO-ny",
+     "ipa": "[ɲɛˈbjɛski ʑɛˈlɔnɨ]",
+     "de": "blau · grün"
+    },
+    {
+     "pl": "w innym kolorze",
+     "lt": "w IN-nym ko-LO-she",
+     "ipa": "[v ˈinnɨm kɔˈlɔʐɛ]",
+     "de": "in einer anderen Farbe"
+    },
+    {
+     "pl": "Czy mogę przymierzyć?",
+     "lt": "tschy MO-ge pschy-MJE-shytsch'",
+     "ipa": "[t͡ʂɨ ˈmɔɡɛ pʂɨˈmjɛʐɨt͡ɕ]",
+     "de": "Kann ich das anprobieren?"
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Czy jest ta koszulka w innym kolorze?",
+     "lt": "tschy jeßt ta ko-SCHUL-ka w IN-nym ko-LO-she",
+     "de": "Gibt es dieses T-Shirt in einer anderen Farbe?"
+    },
+    {
+     "wer": "A",
+     "pl": "Tak, w czarnym i w niebieskim.",
+     "lt": "tak, f TSCHAR-nym i w nje-BJES-kim",
+     "de": "Ja, in Schwarz und in Blau."
+    },
+    {
+     "wer": "du",
+     "pl": "Poproszę niebieską.",
+     "lt": "po-PRO-sche nje-BJES-kong",
+     "de": "Das blaue, bitte."
+    },
+    {
+     "wer": "A",
+     "pl": "Proszę bardzo.",
+     "lt": "PRO-sche BAR-dso",
+     "de": "Bitte sehr."
+    }
+   ]
+  },
+  {
+   "intro": "„Ile to kosztuje?“ fragt nach dem Preis. Die Antwort kommt in Złoty (zł). Die Zahlen kennst du schon aus „Zahlen & Uhrzeit“.",
+   "karten": [
+    {
+     "pl": "Ile to kosztuje?",
+     "lt": "I-le to kosch-TU-je",
+     "ipa": "[ˈilɛ tɔ kɔʂˈtujɛ]",
+     "de": "Was kostet das?"
+    },
+    {
+     "pl": "Ile kosztują?",
+     "lt": "I-le kosch-TU-jong",
+     "ipa": "[ˈilɛ kɔʂˈtujɔ̃]",
+     "de": "Was kosten die?"
+    },
+    {
+     "pl": "Dziesięć złotych.",
+     "lt": "DSCH'E-sch'entsch' SWO-tych",
+     "ipa": "[ˈd͡ʑɛɕɛɲt͡ɕ ˈzwɔtɨx]",
+     "de": "Zehn Złoty."
+    },
+    {
+     "pl": "To za drogo.",
+     "lt": "to sa DRO-go",
+     "ipa": "[tɔ za ˈdrɔɡɔ]",
+     "de": "Das ist zu teuer."
+    },
+    {
+     "pl": "Czy może być taniej?",
+     "lt": "tschy MO-she bytsch' TA-njej",
+     "ipa": "[t͡ʂɨ ˈmɔʐɛ bɨt͡ɕ ˈtaɲɛj]",
+     "de": "Geht es etwas günstiger?",
+     "hinweis": "Nur auf Märkten üblich, nicht im Geschäft."
+    },
+    {
+     "pl": "Biorę to.",
+     "lt": "BJO-re to",
+     "ipa": "[ˈbjɔrɛ tɔ]",
+     "de": "Ich nehme es."
+    },
+    {
+     "pl": "Nie mam drobnych.",
+     "lt": "nje mam DROB-nych",
+     "ipa": "[ɲɛ mam ˈdrɔbnɨx]",
+     "de": "Ich habe kein Kleingeld."
+    },
+    {
+     "pl": "Paragon, proszę.",
+     "lt": "pa-RA-gon, PRO-sche",
+     "ipa": "[paˈraɡɔn ˈprɔʂɛ]",
+     "de": "Den Kassenbon, bitte."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Ile kosztuje ten magnes?",
+     "lt": "I-le kosch-TU-je ten MAG-neß",
+     "de": "Was kostet dieser Magnet?"
+    },
+    {
+     "wer": "A",
+     "pl": "Piętnaście złotych.",
+     "lt": "pjent-NASCH'-tsch'e SWO-tych",
+     "de": "Fünfzehn Złoty."
+    },
+    {
+     "wer": "du",
+     "pl": "Biorę go. Czy mogę zapłacić kartą?",
+     "lt": "BJO-re go. tschy MO-ge sa-PWA-tsch'itsch' KAR-tong",
+     "de": "Ich nehme ihn. Kann ich mit Karte zahlen?"
+    },
+    {
+     "wer": "A",
+     "pl": "Niestety, tylko gotówką.",
+     "lt": "nje-STE-ty, TYL-ko go-TUF-kong",
+     "de": "Leider nur bar."
+    },
+    {
+     "wer": "du",
+     "pl": "Dobrze, proszę.",
+     "lt": "DOB-she, PRO-sche",
+     "de": "Gut, bitte."
+    }
+   ]
+  },
+  {
+   "intro": "An der Kasse wirst du oft nach einer Tüte gefragt – die kostet extra. In großen Supermärkten fragt man auch nach der App des Ladens; „Nie“ reicht als Antwort.",
+   "karten": [
+    {
+     "pl": "koszyk",
+     "lt": "KO-schyk",
+     "ipa": "[ˈkɔʂɨk]",
+     "de": "Einkaufskorb"
+    },
+    {
+     "pl": "Gdzie jest kasa?",
+     "lt": "gdsch'e jeßt KA-ßa",
+     "ipa": "[ɡd͡ʑɛ jɛst ˈkasa]",
+     "de": "Wo ist die Kasse?"
+    },
+    {
+     "pl": "kasa samoobsługowa",
+     "lt": "KA-ßa sa-mo-op-swu-GO-wa",
+     "ipa": "[ˈkasa samɔɔpswuˈɡɔva]",
+     "de": "Selbstbedienungskasse"
+    },
+    {
+     "pl": "Czy potrzebuje pani torby?",
+     "lt": "tschy pot-sche-BU-je PA-ni TOR-by",
+     "ipa": "[t͡ʂɨ pɔtʂɛˈbujɛ ˈpaɲi ˈtɔrbɨ]",
+     "de": "Brauchen Sie eine Tüte?",
+     "hinweis": "Zu einem Mann: „… pan …“"
+    },
+    {
+     "pl": "Nie, dziękuję, mam swoją.",
+     "lt": "nje, dsch'en-KU-je, mam SFO-jong",
+     "ipa": "[ɲɛ d͡ʑɛŋˈkujɛ mam ˈsfɔjɔ̃]",
+     "de": "Nein danke, ich habe eine eigene."
+    },
+    {
+     "pl": "Czy ma pani naszą aplikację?",
+     "lt": "tschy ma PA-ni NA-schong a-pli-KAZ-je",
+     "ipa": "[t͡ʂɨ ma ˈpaɲi ˈnaʂɔ̃ apliˈkat͡sjɛ̃]",
+     "de": "Haben Sie unsere App?"
+    },
+    {
+     "pl": "Następna osoba, proszę.",
+     "lt": "nas-TEMP-na o-SO-ba, PRO-sche",
+     "ipa": "[naˈstɛmpna ɔˈsɔba ˈprɔʂɛ]",
+     "de": "Der Nächste, bitte."
+    },
+    {
+     "pl": "To wszystko.",
+     "lt": "to FSCHYST-ko",
+     "ipa": "[tɔ ˈfʂɨstkɔ]",
+     "de": "Das ist alles."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Dzień dobry. Torbę?",
+     "lt": "dsch'enj DOB-ry. TOR-be",
+     "de": "Guten Tag. Eine Tüte?"
+    },
+    {
+     "wer": "du",
+     "pl": "Nie, dziękuję, mam swoją.",
+     "lt": "nje, dsch'en-KU-je, mam SFO-jong",
+     "de": "Nein danke, ich habe eine eigene."
+    },
+    {
+     "wer": "A",
+     "pl": "Czterdzieści dwa złote. Kartą?",
+     "lt": "tschter-DSCH'ESCH'-tsch'i dwa SWO-te. KAR-tong",
+     "de": "Zweiundvierzig Złoty. Mit Karte?"
+    },
+    {
+     "wer": "du",
+     "pl": "Tak, kartą.",
+     "lt": "tak, KAR-tong",
+     "de": "Ja, mit Karte."
+    },
+    {
+     "wer": "A",
+     "pl": "Dziękuję, miłego dnia!",
+     "lt": "dsch'en-KU-je, mi-WE-go dnja",
+     "de": "Danke, schönen Tag!"
+    },
+    {
+     "wer": "du",
+     "pl": "Nawzajem!",
+     "lt": "na-WSA-jem",
+     "de": "Gleichfalls!"
+    }
+   ]
+  }
+ ],
+ "probe": {
+  "art": "gespraech",
+  "titel": "Probegespräch: auf dem Markt",
+  "einleitung": "Du bist auf dem Kleparz-Markt in Krakau und willst Obst und Brot kaufen.",
+  "schritte": [
+   {
+    "pl": "Dzień dobry! Czego pani szuka?",
+    "lt": "dsch'enj DOB-ry! TSCHE-go PA-ni SCHU-ka",
+    "de": "Guten Tag! Was suchen Sie?",
+    "aufgabe": "Sag, dass du Äpfel suchst.",
+    "schluessel": [
+     [
+      "jablek",
+      "jablka",
+      "jablko"
+     ]
+    ],
+    "beispiel": "Szukam jabłek.",
+    "beispiel_de": "Ich suche Äpfel."
+   },
+   {
+    "pl": "Mam polskie jabłka, bardzo dobre. Ile?",
+    "lt": "mam POL-skje JAP-ka, BAR-dso DOB-re. I-le",
+    "de": "Ich habe polnische Äpfel, sehr gut. Wie viel?",
+    "aufgabe": "Bitte um ein Kilo.",
+    "schluessel": [
+     [
+      "kilo",
+      "kilogram"
+     ]
+    ],
+    "beispiel": "Kilogram, proszę.",
+    "beispiel_de": "Ein Kilo, bitte."
+   },
+   {
+    "pl": "Proszę bardzo. Coś jeszcze?",
+    "lt": "PRO-sche BAR-dso. zosch' JESCH-tsche",
+    "de": "Bitte sehr. Noch etwas?",
+    "aufgabe": "Frag, ob es Brot gibt.",
+    "schluessel": [
+     [
+      "chleb"
+     ]
+    ],
+    "beispiel": "Czy jest chleb?",
+    "beispiel_de": "Gibt es Brot?"
+   },
+   {
+    "pl": "Nie, chleba nie mam. Przepraszam.",
+    "lt": "nje, CHLE-ba nje mam. psche-PRA-scham",
+    "de": "Nein, Brot habe ich nicht. Tut mir leid.",
+    "aufgabe": "Sag, dass das alles ist, und frag nach dem Preis.",
+    "schluessel": [
+     [
+      "ile"
+     ]
+    ],
+    "beispiel": "To wszystko. Ile kosztuje?",
+    "beispiel_de": "Das ist alles. Was kostet das?"
+   },
+   {
+    "pl": "Osiem złotych.",
+    "lt": "O-sch'em SWO-tych",
+    "de": "Acht Złoty.",
+    "aufgabe": "Frag, ob du mit Karte zahlen kannst.",
+    "schluessel": [
+     [
+      "karta",
+      "karte"
+     ]
+    ],
+    "beispiel": "Czy mogę zapłacić kartą?",
+    "beispiel_de": "Kann ich mit Karte zahlen?"
+   },
+   {
+    "pl": "Niestety, tylko gotówką.",
+    "lt": "nje-STE-ty, TYL-ko go-TUF-kong",
+    "de": "Leider nur bar.",
+    "aufgabe": "Sag, dass das in Ordnung ist, und bedank dich.",
+    "schluessel": [
+     [
+      "dobrze",
+      "dziekuje",
+      "prosze"
+     ]
+    ],
+    "beispiel": "Dobrze, proszę. Dziękuję!",
+    "beispiel_de": "Gut, bitte. Danke!"
+   }
+  ]
+ }
+}

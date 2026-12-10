@@ -150,6 +150,7 @@ export default {
   beschreibung: 'Wechsel antippen, Stärke wird geschätzt',
   status: 'probe',
   schemaVersion: 1,
+  heuteRang: 15,
 
   migrate(daten) { return daten; },
 

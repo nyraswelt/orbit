@@ -12,6 +12,7 @@ import dokumente from './dokumente/index.js';
 import fristen from './fristen/index.js';
 // „Lernen“ ist zurückgestellt (SPEC 7.9). Zum Einblenden: Import und Zeile unten wieder aktivieren.
 // import lernen from './lernen/index.js';
+import tagescheck from './tagescheck/index.js';
 import kraft from './kraft/index.js';
 import cardio from './cardio/index.js';
 import mobilitaet from './mobilitaet/index.js';
@@ -31,6 +32,7 @@ export const MODULE = [
   dokumente,
   fristen,
   // lernen,
+  tagescheck,
   kraft,
   cardio,
   mobilitaet,
