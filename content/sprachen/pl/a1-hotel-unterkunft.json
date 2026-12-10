@@ -1,0 +1,415 @@
+{
+ "id": "a1-hotel-unterkunft",
+ "lektionen": [
+  {
+   "intro": "An der Rezeption sagst du einfach „Mam rezerwację“ und deinen Nachnamen. Wenn du über dich in der Vergangenheit sprichst, enden Verben bei Frauen auf „-łam“: „zarezerwowałam“ (ich habe reserviert).",
+   "karten": [
+    {
+     "pl": "Dzień dobry, mam rezerwację.",
+     "lt": "dsch'enj DOB-ry, mam re-ser-WAZ-je",
+     "ipa": "[d͡ʑɛɲ ˈdɔbrɨ mam rɛzɛrˈvat͡sjɛ̃]",
+     "de": "Guten Tag, ich habe eine Reservierung."
+    },
+    {
+     "pl": "Na jakie nazwisko?",
+     "lt": "na JA-kje nas-WIß-ko",
+     "ipa": "[na ˈjakʲɛ nazˈviskɔ]",
+     "de": "Auf welchen Namen?"
+    },
+    {
+     "pl": "Na nazwisko …",
+     "lt": "na nas-WIß-ko",
+     "ipa": "[na nazˈviskɔ]",
+     "de": "Auf den Namen …",
+     "hinweis": "Danach einfach deinen Nachnamen sagen."
+    },
+    {
+     "pl": "Zarezerwowałam pokój.",
+     "lt": "sa-re-ser-wo-WA-wam PO-kuj",
+     "ipa": "[zarɛzɛrvɔˈvawam ˈpɔkuj]",
+     "de": "Ich habe ein Zimmer reserviert.",
+     "hinweis": "Als Frau „-łam“, als Mann „-łem“: zarezerwowałem."
+    },
+    {
+     "pl": "pokój jednoosobowy",
+     "lt": "PO-kuj jed-no-o-ßo-BO-wy",
+     "ipa": "[ˈpɔkuj jɛdnɔɔsɔˈbɔvɨ]",
+     "de": "Einzelzimmer"
+    },
+    {
+     "pl": "pokój dwuosobowy",
+     "lt": "PO-kuj dwu-o-ßo-BO-wy",
+     "ipa": "[ˈpɔkuj dvuɔsɔˈbɔvɨ]",
+     "de": "Doppelzimmer"
+    },
+    {
+     "pl": "na dwie noce",
+     "lt": "na dwje NO-ze",
+     "ipa": "[na dvjɛ ˈnɔt͡sɛ]",
+     "de": "für zwei Nächte"
+    },
+    {
+     "pl": "Zgadza się.",
+     "lt": "SGA-dsa sch'e",
+     "ipa": "[ˈzɡad͡za ɕɛ]",
+     "de": "Das stimmt."
+    },
+    {
+     "pl": "Proszę, tu jest mój paszport.",
+     "lt": "PRO-sche, tu jeßt muj PASCH-port",
+     "ipa": "[ˈprɔʂɛ tu jɛst muj ˈpaʂpɔrt]",
+     "de": "Bitte, hier ist mein Pass."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Dzień dobry, mam rezerwację.",
+     "lt": "dsch'enj DOB-ry, mam re-ser-WAZ-je",
+     "de": "Guten Tag, ich habe eine Reservierung."
+    },
+    {
+     "wer": "A",
+     "pl": "Na jakie nazwisko?",
+     "lt": "na JA-kje nas-WIß-ko",
+     "de": "Auf welchen Namen?"
+    },
+    {
+     "wer": "du",
+     "pl": "Na nazwisko Weber.",
+     "lt": "na nas-WIß-ko WE-ber",
+     "de": "Auf den Namen Weber."
+    },
+    {
+     "wer": "A",
+     "pl": "Pokój dwuosobowy na dwie noce, zgadza się?",
+     "lt": "PO-kuj dwu-o-ßo-BO-wy na dwje NO-ze, SGA-dsa sch'e",
+     "de": "Ein Doppelzimmer für zwei Nächte, stimmt das?"
+    },
+    {
+     "wer": "du",
+     "pl": "Tak, zgadza się.",
+     "lt": "tak, SGA-dsa sch'e",
+     "de": "Ja, das stimmt."
+    }
+   ]
+  },
+  {
+   "intro": "Die wichtigsten Fragen nach dem Einchecken: Wann gibt es Frühstück, wie lautet das WLAN-Passwort und wo ist das Zimmer?",
+   "karten": [
+    {
+     "pl": "O której jest śniadanie?",
+     "lt": "o KTU-rej jeßt sch'nja-DA-nje",
+     "ipa": "[ɔ ˈkturɛj jɛst ɕɲaˈdaɲɛ]",
+     "de": "Wann gibt es Frühstück?"
+    },
+    {
+     "pl": "Od siódmej do dziesiątej.",
+     "lt": "ot SCH'UD-mej do dsch'e-SCH'ON-tej",
+     "ipa": "[ɔt ˈɕudmɛj dɔ d͡ʑɛˈɕɔntɛj]",
+     "de": "Von sieben bis zehn."
+    },
+    {
+     "pl": "Jakie jest hasło do wifi?",
+     "lt": "JA-kje jeßt CHAß-wo do WI-fi",
+     "ipa": "[ˈjakʲɛ jɛst ˈxaswɔ dɔ ˈwifi]",
+     "de": "Wie lautet das WLAN-Passwort?"
+    },
+    {
+     "pl": "Gdzie jest winda?",
+     "lt": "gdsch'e jeßt WIN-da",
+     "ipa": "[ɡd͡ʑɛ jɛst ˈvinda]",
+     "de": "Wo ist der Aufzug?"
+    },
+    {
+     "pl": "klucz",
+     "lt": "klutsch",
+     "ipa": "[klut͡ʂ]",
+     "de": "Schlüssel"
+    },
+    {
+     "pl": "Na którym piętrze?",
+     "lt": "na KTO-rym PJEN-tsche",
+     "ipa": "[na ˈktɔrɨm ˈpjɛntʂɛ]",
+     "de": "In welchem Stock?"
+    },
+    {
+     "pl": "Na drugim piętrze.",
+     "lt": "na DRU-gjim PJEN-tsche",
+     "ipa": "[na ˈdruɡʲim ˈpjɛntʂɛ]",
+     "de": "Im zweiten Stock."
+    },
+    {
+     "pl": "O której jest wymeldowanie?",
+     "lt": "o KTU-rej jeßt wy-mel-do-WA-nje",
+     "ipa": "[ɔ ˈkturɛj jɛst vɨmɛldɔˈvaɲɛ]",
+     "de": "Wann ist der Check-out?"
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "O której jest śniadanie?",
+     "lt": "o KTU-rej jeßt sch'nja-DA-nje",
+     "de": "Wann gibt es Frühstück?"
+    },
+    {
+     "wer": "A",
+     "pl": "Od siódmej do dziesiątej.",
+     "lt": "ot SCH'UD-mej do dsch'e-SCH'ON-tej",
+     "de": "Von sieben bis zehn."
+    },
+    {
+     "wer": "du",
+     "pl": "A jakie jest hasło do wifi?",
+     "lt": "a JA-kje jeßt CHAß-wo do WI-fi",
+     "de": "Und wie lautet das WLAN-Passwort?"
+    },
+    {
+     "wer": "A",
+     "pl": "Hasło jest na karcie.",
+     "lt": "CHAß-wo jeßt na KAR-tsch'e",
+     "de": "Das Passwort steht auf der Karte."
+    }
+   ]
+  },
+  {
+   "intro": "Wenn im Zimmer etwas fehlt oder nicht funktioniert, helfen dir „Nie ma …“ (Es gibt kein …) und „… nie działa“ (… funktioniert nicht).",
+   "karten": [
+    {
+     "pl": "ręcznik",
+     "lt": "RENTSCH-nik",
+     "ipa": "[ˈrɛnt͡ʂɲik]",
+     "de": "Handtuch"
+    },
+    {
+     "pl": "Nie ma ręczników.",
+     "lt": "nje ma rentsch-NI-kuf",
+     "ipa": "[ɲɛ ma rɛnt͡ʂˈɲikuf]",
+     "de": "Es gibt keine Handtücher."
+    },
+    {
+     "pl": "Nie ma ciepłej wody.",
+     "lt": "nje ma TSCH'EP-wej WO-dy",
+     "ipa": "[ɲɛ ma ˈt͡ɕɛpwɛj ˈvɔdɨ]",
+     "de": "Es gibt kein warmes Wasser."
+    },
+    {
+     "pl": "Klimatyzacja nie działa.",
+     "lt": "kli-ma-ty-SAZ-ja nje DSCH'A-wa",
+     "ipa": "[klimatɨˈzat͡sja ɲɛ ˈd͡ʑawa]",
+     "de": "Die Klimaanlage funktioniert nicht."
+    },
+    {
+     "pl": "Światło nie działa.",
+     "lt": "SCH'FJAT-wo nje DSCH'A-wa",
+     "ipa": "[ˈɕfjatwɔ ɲɛ ˈd͡ʑawa]",
+     "de": "Das Licht funktioniert nicht."
+    },
+    {
+     "pl": "Czy mogę dostać jeszcze jeden koc?",
+     "lt": "tschy MO-ge DOß-tatsch' JESCH-tsche JE-den koz",
+     "ipa": "[t͡ʂɨ ˈmɔɡɛ ˈdɔstat͡ɕ ˈjɛʂt͡ʂɛ ˈjɛdɛn kɔt͡s]",
+     "de": "Kann ich noch eine Decke bekommen?"
+    },
+    {
+     "pl": "Pokój jest za głośny.",
+     "lt": "PO-kuj jeßt sa GWOSCH'-ny",
+     "ipa": "[ˈpɔkuj jɛst za ˈɡwɔɕnɨ]",
+     "de": "Das Zimmer ist zu laut."
+    },
+    {
+     "pl": "Czy można zmienić pokój?",
+     "lt": "tschy MOSH-na SMJE-nitsch' PO-kuj",
+     "ipa": "[t͡ʂɨ ˈmɔʐna ˈzmjɛɲit͡ɕ ˈpɔkuj]",
+     "de": "Kann man das Zimmer wechseln?"
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Przepraszam, w pokoju nie ma ręczników.",
+     "lt": "psche-PRA-scham, f po-KO-ju nje ma rentsch-NI-kuf",
+     "de": "Entschuldigung, im Zimmer gibt es keine Handtücher."
+    },
+    {
+     "wer": "A",
+     "pl": "Przepraszam bardzo! Zaraz przyniosę.",
+     "lt": "psche-PRA-scham BAR-dso! SA-raß pschy-NJO-ße",
+     "de": "Das tut mir sehr leid! Ich bringe gleich welche."
+    },
+    {
+     "wer": "du",
+     "pl": "Dziękuję bardzo.",
+     "lt": "dsch'en-KU-je BAR-dso",
+     "de": "Vielen Dank."
+    }
+   ]
+  },
+  {
+   "intro": "Beim Auschecken gibst du den Schlüssel ab. „Chciałabym …“ (ich möchte gern) ist sehr höflich – als Frau mit „-abym“, als Mann „chciałbym“.",
+   "karten": [
+    {
+     "pl": "Chciałabym się wymeldować.",
+     "lt": "chtsch'a-WA-bym sch'e wy-mel-DO-watsch'",
+     "ipa": "[xt͡ɕaˈwabɨm ɕɛ vɨmɛlˈdɔvat͡ɕ]",
+     "de": "Ich möchte auschecken.",
+     "hinweis": "Als Mann: „Chciałbym …“"
+    },
+    {
+     "pl": "Oddaję klucz.",
+     "lt": "od-DA-je klutsch",
+     "ipa": "[ɔdˈdajɛ klut͡ʂ]",
+     "de": "Ich gebe den Schlüssel ab."
+    },
+    {
+     "pl": "Czy śniadanie jest wliczone?",
+     "lt": "tschy sch'nja-DA-nje jeßt wli-TSCHO-ne",
+     "ipa": "[t͡ʂɨ ɕɲaˈdaɲɛ jɛst vliˈt͡ʂɔnɛ]",
+     "de": "Ist das Frühstück inklusive?"
+    },
+    {
+     "pl": "Czy mogę zostawić bagaż?",
+     "lt": "tschy MO-ge so-STA-witsch' BA-gasch",
+     "ipa": "[t͡ʂɨ ˈmɔɡɛ zɔˈstavit͡ɕ ˈbaɡaʂ]",
+     "de": "Kann ich mein Gepäck hierlassen?"
+    },
+    {
+     "pl": "Do której?",
+     "lt": "do KTU-rej",
+     "ipa": "[dɔ ˈkturɛj]",
+     "de": "Bis wann?"
+    },
+    {
+     "pl": "Wszystko było w porządku.",
+     "lt": "FSCHYST-ko BY-wo f po-SHONT-ku",
+     "ipa": "[ˈfʂɨstkɔ ˈbɨwɔ f pɔˈʐɔntku]",
+     "de": "Alles war in Ordnung."
+    },
+    {
+     "pl": "Dziękuję za wszystko!",
+     "lt": "dsch'en-KU-je sa FSCHYST-ko",
+     "ipa": "[d͡ʑɛŋˈkujɛ za ˈfʂɨstkɔ]",
+     "de": "Danke für alles!"
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Dzień dobry, chciałabym się wymeldować. Oddaję klucz.",
+     "lt": "dsch'enj DOB-ry, chtsch'a-WA-bym sch'e wy-mel-DO-watsch'. od-DA-je klutsch",
+     "de": "Guten Tag, ich möchte auschecken. Hier ist der Schlüssel."
+    },
+    {
+     "wer": "A",
+     "pl": "Dziękuję. Wszystko było w porządku?",
+     "lt": "dsch'en-KU-je. FSCHYST-ko BY-wo f po-SHONT-ku",
+     "de": "Danke. War alles in Ordnung?"
+    },
+    {
+     "wer": "du",
+     "pl": "Tak, dziękuję za wszystko! Czy mogę zostawić bagaż do pierwszej?",
+     "lt": "tak, dsch'en-KU-je sa FSCHYST-ko! tschy MO-ge so-STA-witsch' BA-gasch do PJERF-schej",
+     "de": "Ja, danke für alles! Kann ich mein Gepäck bis eins hierlassen?"
+    },
+    {
+     "wer": "A",
+     "pl": "Oczywiście.",
+     "lt": "o-tschy-WISCH'-tsch'e",
+     "de": "Selbstverständlich."
+    }
+   ]
+  }
+ ],
+ "probe": {
+  "art": "gespraech",
+  "gross": true,
+  "titel": "Großes Probegespräch: ankommen in Krakau",
+  "einleitung": "Du kommst abends in deinem Hotel in Krakau an. Erst checkst du ein, dann fragst du nach dem Weg in die Altstadt. Hier kommen Hotel, Unterwegs und Restaurant zusammen.",
+  "schritte": [
+   {
+    "pl": "Dzień dobry! W czym mogę pomóc?",
+    "lt": "dsch'enj DOB-ry! f tschym MO-ge PO-muz",
+    "de": "Guten Tag! Wie kann ich helfen?",
+    "aufgabe": "Sag, dass du eine Reservierung hast.",
+    "schluessel": [
+     [
+      "rezerwacje",
+      "rezerwacja",
+      "zarezerwowalam",
+      "zarezerwowalem"
+     ]
+    ],
+    "beispiel": "Dzień dobry, mam rezerwację.",
+    "beispiel_de": "Guten Tag, ich habe eine Reservierung."
+   },
+   {
+    "pl": "Na jakie nazwisko?",
+    "lt": "na JA-kje nas-WIß-ko",
+    "de": "Auf welchen Namen?",
+    "aufgabe": "Nenn deinen Nachnamen.",
+    "schluessel": [],
+    "beispiel": "Na nazwisko Weber.",
+    "beispiel_de": "Auf den Namen Weber."
+   },
+   {
+    "pl": "Pokój numer dwanaście, na drugim piętrze.",
+    "lt": "PO-kuj NU-mer dwa-NASCH'-tsch'e, na DRU-gjim PJEN-tsche",
+    "de": "Zimmer Nummer zwölf, im zweiten Stock.",
+    "aufgabe": "Frag, wann es Frühstück gibt.",
+    "schluessel": [
+     [
+      "sniadanie"
+     ]
+    ],
+    "beispiel": "O której jest śniadanie?",
+    "beispiel_de": "Wann gibt es Frühstück?"
+   },
+   {
+    "pl": "Od siódmej do dziesiątej.",
+    "lt": "ot SCH'UD-mej do dsch'e-SCH'ON-tej",
+    "de": "Von sieben bis zehn.",
+    "aufgabe": "Frag, wie du zu Fuß in die Altstadt kommst.",
+    "schluessel": [
+     [
+      "miasto",
+      "miasta",
+      "rynek",
+      "rynku",
+      "centrum"
+     ]
+    ],
+    "beispiel": "Jak dojść do starego miasta?",
+    "beispiel_de": "Wie komme ich zur Altstadt?"
+   },
+   {
+    "pl": "Prosto, potem w lewo. Dziesięć minut.",
+    "lt": "PROß-to, PO-tem w LE-wo. DSCH'E-sch'entsch' MI-nut",
+    "de": "Geradeaus, dann links. Zehn Minuten.",
+    "aufgabe": "Frag, ob es weit ist.",
+    "schluessel": [
+     [
+      "daleko"
+     ]
+    ],
+    "beispiel": "Czy to daleko?",
+    "beispiel_de": "Ist das weit?"
+   },
+   {
+    "pl": "Nie, blisko. Polecam restaurację na rynku!",
+    "lt": "nje, BLIß-ko. po-LE-zam re-ßtau-RAZ-je na RYN-ku",
+    "de": "Nein, nah. Ich empfehle das Restaurant am Marktplatz!",
+    "aufgabe": "Bedank dich und verabschiede dich.",
+    "schluessel": [
+     [
+      "dziekuje",
+      "do widzenia",
+      "do zobaczenia"
+     ]
+    ],
+    "beispiel": "Dziękuję bardzo! Do zobaczenia!",
+    "beispiel_de": "Vielen Dank! Bis später!"
+   }
+  ]
+ }
+}

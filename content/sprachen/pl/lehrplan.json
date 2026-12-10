@@ -86,7 +86,7 @@
      "id": "a1-cafe-baeckerei",
      "titel": "Café, Bäckerei & Restaurant",
      "beschreibung": "Bestellen, Wünsche äußern, nachfragen und bezahlen",
-     "inhalt": false,
+     "inhalt": true,
      "lektionen": [
       {
        "id": "a1-cafe-baeckerei-1",
@@ -110,7 +110,7 @@
      "id": "a1-unterwegs-orientierung",
      "titel": "Unterwegs & Orientierung",
      "beschreibung": "Orte finden, Verkehrsmittel nutzen und einfache Wege verstehen",
-     "inhalt": false,
+     "inhalt": true,
      "lektionen": [
       {
        "id": "a1-unterwegs-orientierung-1",
@@ -134,7 +134,7 @@
      "id": "a1-hotel-unterkunft",
      "titel": "Hotel & Unterkunft",
      "beschreibung": "Anreise, Buchung, Zimmer und einfache Anliegen",
-     "inhalt": false,
+     "inhalt": true,
      "lektionen": [
       {
        "id": "a1-hotel-unterkunft-1",
