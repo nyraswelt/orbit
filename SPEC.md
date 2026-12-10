@@ -1,6 +1,6 @@
 # Orbit – Spezifikation
 
-Stand: 10.12.2026 · Version 0.10
+Stand: 10.12.2026 · Version 0.11
 
 Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
 
@@ -207,7 +207,8 @@ Die Liste und die Hinweise liegen **nur auf dem Gerät**, nie im Repository (öf
 Außerdem: Hinweis, wenn eine Packung zur Neige geht. Optional wird ein Bestand in Stück eingetragen; jede Einnahme zieht eins ab, ab 7 Stück erscheint „Packung geht zur Neige“.
 
 **Bedienung (Stand 0.9)**
-- **Heute-Karte:** alle festen Einnahmen des Tages, nach Uhrzeit sortiert, mit einem Tipp abhaken (ein zweiter Tipp nimmt es zurück). Wichtige Medikamente, die eine Stunde nach der geplanten Zeit noch offen sind, werden rot markiert. Sind alle erledigt, zeigt die Karte nur noch einen Haken.
+- **Heute-Karte:** alle festen Einnahmen des Tages, nach Uhrzeit gruppiert. Mittel mit derselben Uhrzeit bilden automatisch eine Gruppe mit dem Knopf „Alle genommen“; einzeln abhaken geht weiterhin.
+- **Uhrzeit nachträglich ändern:** „Genommen“ speichert die aktuelle Uhrzeit. Ein Tipp auf den abgehakten Knopf („✓ 11:42“) klappt eine Zeile auf, in der sich die Uhrzeit ändern oder die Einnahme zurücknehmen lässt (im Modul und auf „Heute“). Wichtige Medikamente, die eine Stunde nach der geplanten Zeit noch offen sind, werden rot markiert. Sind alle erledigt, zeigt die Karte nur noch einen Haken.
 - **Im Modul:** dieselbe Tagesliste, darunter „Bei Bedarf“ (ein Tipp trägt die hinterlegte Dosis mit Uhrzeit ein, die Dosis lässt sich vorher ändern), die Hinweise, „Meine Mittel“ zum Anlegen und Bearbeiten und „Eigener Hinweis“.
 - Beim Abhaken prüft die App die Hinweise: Wurde ein Mittel, zu dem Abstand gehalten werden soll, vor kurzem genommen oder ist es in den nächsten Stunden geplant, erscheint ein Hinweis. Eingetragen wird trotzdem; die App verbietet nichts.
 
@@ -255,41 +256,38 @@ Zum Abfragen von Lernstoff, z. B. für eine Ausbildung.
 
 Drei Säulen: **Kraft**, **Cardio**, **Mobilität**. Dazu Wochenplan, Muskel-Ampel, Periode, Körper & Fortschritt und Tagebuch.
 
-### 8.1 Tages-Check und Anpassung (regelbasiert, ohne KI)
+### 8.1 Tages-Check
 
-Der Check hat zwei Ebenen, damit er an normalen Tagen schnell geht.
+Ein kurzer Check pro Tag. Schnell auf „Heute“, ausführlich im Modul (Kachel „Tages-Check“ im Bereich Fitness). Stand 0.11.
 
-**Schnell (jeden Tag):**
-- Schlafqualität: sehr schlecht · schlecht · okay · gut · sehr gut
-- Energie: 1 bis 5
-- Zeit fürs Training heute: keine · wenig (unter 30 Min.) · normal · viel
+**Schnell (auf „Heute“, je Frage ein Tipp)**
+- **Schlafgefühl:** genau sieben Emojis in dieser Reihenfolge: 😫 😣 😞 😐 🙂 ☺️ 😁 (Werte 1–7; das sechste ist ausdrücklich ☺️).
+- **Energie:** 1 bis 10 (1 = völlig erschöpft, 10 = voller Energie) als zusammenhängende Zahlenleiste in einer Reihe, ein Tipp. Kein Regler (der hätte keinen „noch nicht gewählt“-Zustand und verstellt sich beim Scrollen).
+- **Zeit fürs Training heute:** Keine · Wenig (unter 30 Min.) · Normal · Viel.
 
-**Mehr Details (aufklappbar, nur bei Bedarf):**
-- Schlafdauer: unter 5 h · 5–6 h · 6–7 h · 7–8 h · über 8 h (später per Kurzbefehl von der Apple Watch)
-- Schlaf gestört: schwer eingeschlafen · oft aufgewacht · zu früh wach
-- Stress: niedrig · mittel · hoch
-- Lust aufs Training: keine · etwas · viel
-- Muskelkater: leicht oder stark, Ort: Beine · Po · Rücken · Brust · Schultern · Arme · Bauch
-- Schmerzen: Ort: Kopf · Nacken · Schulter · Rücken · Knie · Hüfte · Handgelenk · Bauch, jeweils leicht oder stark
-- Sonstiges: Krämpfe · Erkältung oder krank · verspannt · Kreislauf schwach · alles gut
-- Periode: wird automatisch aus dem Periodenmodul übernommen
+**Mehr Details (freiwillig)**
+- **Schlafdauer:** Unter 5 h · 5–6 h · 6–7 h · 7–8 h · Über 8 h.
+- **Schlafstörungen** (Mehrfachauswahl): Keine Störungen · Schwer eingeschlafen · Oft aufgewacht · Lange zum Wiedereinschlafen · Zu früh wach · Umgebungsgeräusche · Toilettengang · Schmerzen · Gedankenkarussell · Albträume · Raumtemperatur · Sonstiges. „Keine Störungen“ schließt alle anderen aus; eine andere Wahl hebt „Keine Störungen“ auf.
+- **Stress:** Niedrig · Mittel · Hoch. **Lust aufs Training:** Keine · Etwas · Viel.
+- **Muskelkater** und **Schmerzen**, getrennt erfasst, dieselben 13 Bereiche von oben nach unten: Kopf · Nacken · Schultern · Brust · Arme (Bizeps, Trizeps) · Ellbogen / Handgelenke (Ellbogen, Handgelenke) · Rücken (Oberer, Mittlerer, Unterer Rücken) · Bauch · Hüfte · Po · Beine (Oberschenkel Vorderseite, Oberschenkel Rückseite, Waden) · Knie · Füße.
+  - Alles sind normale Auswahl-Pills, die bei Platzmangel umbrechen; keine Tabellen, Dropdowns oder Stärke-Spalten.
+  - Bereiche **ohne** Unterbereiche: wiederholtes Antippen wechselt leicht (gelb) → mittel (orange) → stark (rot) → aus.
+  - Bereiche **mit** Unterbereichen klappen beim Antippen nur ihre Unterbereiche auf oder zu und zeigen, wie viele davon gewählt sind („Rücken · 2“). Die Stärke wird an jedem Unterbereich einzeln eingestellt; nichts wird vom Hauptbereich übertragen.
+- **Sonstiges** (Mehrfachauswahl): Krämpfe · Erkältung oder krank · Verspannt · Kreislauf · Kopfschmerzen · Niedergeschlagenheit · Motiviert · Unmotiviert · Antriebslos · Gut gelaunt · Energie geladen · Alles gut. „Alles gut“ schließt alle anderen aus und umgekehrt.
+- **Periode:** wird automatisch aus dem Periodenmodul gelesen („starke Periode“ = laufende Periode mit geschätzter Stärke heute „stark“ oder „sehr stark“).
 
-**Umsetzung (Stand 0.10):**
-- Eigenes Modul `tagescheck` (Kachel „Tages-Check“ im Bereich Fitness) mit Karte auf „Heute“. Den schnellen Teil tippt die Nutzerin direkt auf „Heute“ an, je Frage ein Tipp. Die Details öffnet „Mehr Details“ im Modul.
-- Solange es noch kein Training in der App gibt, zeigt der Check die Empfehlung als kurzen Satz (leichter Tag, starker Tag, Ruhetag, Kurzprogramm, Einstiegseinheit, wie geplant) plus Hinweise zu Muskelkater und Schmerzen.
-- „Starke Periode“: Eine Periode läuft, und die geschätzte Stärke heute ist „stark“ oder „sehr stark“.
-- Gespeichert wird pro Tag, zusammen mit der Mondphase (8.9). Im Modul steht der Verlauf der letzten 14 Tage. Ein Eintrag lässt sich den ganzen Tag ändern.
-- Daten (`tagescheck`, schemaVersion 1): `{ tage: { 'JJJJ-MM-TT': { schlaf, energie, zeit, dauer, gestoert: [], stress, lust, kater: [{ort, stufe}], schmerzen: [{ort, stufe}], sonstiges: [], mond } } }`
+**Empfehlung** (solange es noch kein Training in der App gibt, als kurzer Satz):
+- **Ruhetag:** „Erkältung oder krank“ oder „Kreislauf“, oder keine Zeit.
+- **Leichter Tag** (ein Satz weniger, Gewicht vom letzten Mal, Ausruhen ist okay): Schlafgefühl 😫 😣 😞, Energie 1–3, Krämpfe, Kopfschmerzen, starke Periode oder hoher Stress.
+- **Kleine Einstiegseinheit ohne Druck** (oder Pause): keine Lust, Niedergeschlagenheit, Antriebslos oder Unmotiviert – sofern kein leichter Tag oder Ruhetag greift.
+- **Starker Tag** (steigern erlaubt): Schlafgefühl 🙂 ☺️ 😁 und Energie 8–10.
+- Sonst **wie geplant**. Bei „Wenig“ Zeit zusätzlich **Kurzprogramm**.
+- Muskelkater mittel: in dem Bereich weniger Gewicht; stark: den Bereich auslassen. Schmerzen: belastende Übungen durch schonende ersetzen; stark: lieber pausieren.
+- Motiviert, Gut gelaunt und Energie geladen ändern die Empfehlung nicht.
 
-**Regeln:**
-- Schlaf schlecht oder sehr schlecht, Energie 1–2, Krämpfe, starke Periode oder hoher Stress → **leichter Tag:** ein Satz weniger pro Übung, Gewicht wie beim letzten Mal.
-- Schlaf gut oder sehr gut, Energie 4–5 → **starker Tag:** Steigerung erlaubt, wenn die Sätze leicht waren.
-- Muskelkater stark an einer Stelle → diese Muskelgruppe heute auslassen, andere trainieren.
-- Schmerzen an einem Gelenk oder Körperteil → Übungen, die es belasten, durch schonende Alternativen ersetzen. Bei starken Schmerzen: Hinweis, lieber zu pausieren.
-- Erkältung, krank oder Kreislauf schwach → Ruhetag, höchstens ein Spaziergang.
-- Wenig Zeit → Kurzprogramm mit den wichtigsten Übungen. Keine Zeit → Ruhetag, Plan verschiebt sich.
-- Keine Lust, sonst alles okay → kleine Einstiegseinheit vorschlagen, ohne Druck.
-- Sonst → Training wie geplant.
+**Speichern:** pro Tag, zusammen mit der Mondphase (8.9). Im Modul steht der Verlauf der letzten 14 Einträge. Ein Eintrag lässt sich den ganzen Tag ändern.
+Daten (`tagescheck`, schemaVersion 2): `{ tage: { 'JJJJ-MM-TT': { schlaf (1–7), energie (1–10), zeit, dauer, gestoert: [], stress, lust, kater: { bereichId: 'leicht'|'mittel'|'stark' }, schmerzen: { … }, sonstiges: [], mond } } }`.
+Migration 1 → 2: Schlaf 1–5 wird zu 2–6 (sehr schlecht → 😣 … sehr gut → ☺️), Energie wird verdoppelt (3 → 6), Muskelkater und Schmerzen werden in die neue Form übertragen (alte Ortsnamen auf die neuen Bereiche; Einträge für Bereiche, die jetzt Unterbereiche haben, bleiben unter dem Hauptbereich erhalten und erscheinen in Kopie und Verlauf), „Kreislauf schwach“ heißt jetzt „Kreislauf“.
 
 ### 8.2 Krafttraining
 
@@ -365,9 +363,14 @@ Wird aus dem Datum berechnet und neben Schlaf, Energie und Training gespeichert,
 Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „Kopieren für Claude“, um ihn bei Bedarf in ein eigenes Claude-Projekt einzufügen. Keine KI-Antwort in der App.
 
 - Oben ein Schreibfeld, darunter die Einträge, neueste zuerst. Einträge lassen sich bearbeiten und löschen (mit Rückfrage).
-- „Kopieren für Claude“ kopiert Datum, Uhrzeit und Text, auf Wunsch zusammen mit dem Tages-Check dieses Tages.
+- **Eintragskarten (Stand 0.11):** Jede Karte zeigt Datum und Uhrzeit, ein dekoratives Weltraum-Symbol, die Mondphase des Eintragsdatums und den Text. Bis drei Zeilen steht der Text vollständig da; ist er länger, wird er auf drei Zeilen gekürzt, sanft ausgeblendet und lässt sich mit „Weiterlesen“ aufklappen. Gespeichert bleibt immer der ganze Text.
+- **Symbole:** ein Set aus kleinen SVG-Grafiken (Planeten, Sterne, Sternbilder, Sternschnuppen) im Orbit-Stil, direkt im Code, offline. Jeder Eintrag bekommt beim Anlegen zufällig eines, das am Eintrag gespeichert wird und sich nie ändert; keine Tageszeit-Logik, keine Bedeutung. Bestehende Einträge bekommen beim Update einmalig eins.
+- **Mondphase:** nicht zufällig, sondern aus dem Datum des Eintrags berechnet und als SVG gezeichnet (nach dem tatsächlichen Beleuchtungsgrad).
+- **Aktionen:** über ein „⋯“-Menü an jeder Karte: Kopieren, Bearbeiten, Löschen (mit Rückfrage).
+- **Kopieren** (früher „Kopieren für Claude“): Der Schalter „Tages-Check mitkopieren“ bleibt und behält seine Einstellung. Format:
+  `TAGEBUCHEINTRAG` / Datum und Uhrzeit / Text, darunter bei eingeschaltetem Schalter `TAGES-CHECK` / Datum und je ausgefülltem Feld eine Zeile (Schlafgefühl mit dem gewählten Emoji, Energie x/10, Trainingszeit, Schlafdauer, Schlafstörungen, Stress, Lust aufs Training, Muskelkater und Schmerzen je Bereich mit Stärke, Sonstiges). Leere Felder fehlen, nichts wird ergänzt. Die Mondphase wird nicht mitkopiert.
 - Auf „Heute“ eine kleine Karte mit Knopf „Schreiben“, die direkt ins Schreibfeld führt.
-- Daten (`tagebuch`, schemaVersion 1): `{ eintraege: [{id, t, text, geaendert}] }`
+- Daten (`tagebuch`, schemaVersion 2): `{ eintraege: [{id, t, text, geaendert, symbol}], entwurf, mitCheck }`. Migration 1 → 2: jeder Eintrag ohne Symbol bekommt eines.
 
 ## 9. Bereich „Mehr“
 
