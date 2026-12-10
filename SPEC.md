@@ -1,6 +1,6 @@
 # Orbit – Spezifikation
 
-Stand: 10.12.2026 · Version 0.6
+Stand: 10.12.2026 · Version 0.7
 
 Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
 
@@ -99,7 +99,7 @@ Zeigt auf einen Blick, mit Daten aus beiden Bereichen:
 - **Fristen** in den nächsten Tagen.
 - **Termine**, sofern über Kurzbefehl übernommen.
 - **Zeiterfassung**, wenn eingestempelt, mit aktuellem Überstunden-Saldo.
-- **Lernen fällig:** Anzahl der Karten (Sprachen und Lernen), die heute zur Wiederholung anstehen.
+- **Lernen fällig:** Anzahl der Sprachkarten (später auch Lernen), die heute zur Wiederholung anstehen.
 - **Periode läuft**, mit Schnellzugriff auf „Wechsel eintragen“.
 
 Karten ohne Inhalt werden ausgeblendet.
@@ -176,11 +176,31 @@ Termine per Kurzbefehl aus dem Apple-Kalender übernehmen. Zeigt, an welchen Tag
 
 ### 7.4 Medikamente
 
-Einnahmezeiten hinterlegen, auf „Heute“ abhaken, Hinweis, wenn eine Packung zur Neige geht.
+Drei Arten, damit Wichtiges nicht zwischen Nebensächlichem untergeht:
+
+- **Wichtige Medikamente** mit festen Einnahmezeiten. Auf „Heute“ abhaken; vergessene Einnahmen sind auffällig markiert.
+- **Ergänzungsmittel** (Supplements) mit festen Zeiten, aber ruhiger dargestellt und freiwillig.
+- **Bei Bedarf** (z. B. Ibuprofen): mit einem Tipp eintragen, welche Dosis gerade genommen wurde. Die Uhrzeit trägt die App ein.
+
+Zu jedem Mittel kann die Nutzerin selbst hinterlegen (vom Beipackzettel, aus der Apotheke oder ärztlich):
+- **Höchstmenge pro Tag** und **Mindestabstand** zwischen zwei Einnahmen. Die App zeigt dann „heute X von Y mg“ und ab wann die nächste Einnahme frühestens möglich ist, und warnt, bevor eine Eintragung die Höchstmenge überschreitet. Die App gibt keine Dosierungen vor; die Felder sind leer, bis die Nutzerin sie ausfüllt.
+- **Eigene Hinweise** zu Unverträglichkeiten oder Einschränkungen (z. B. „nicht auf leeren Magen“). Sie erscheinen beim Eintragen.
+- **„Nicht zusammen mit …“:** Verweise auf andere Mittel aus der eigenen Liste. Werden beide am selben Tag eingetragen, erscheint ein Hinweis.
+
+Eine automatische Prüfung auf Wechselwirkungen gibt es nicht. Dafür bräuchte es eine verlässliche medizinische Datenbank, die es kostenlos und offline nicht gibt. Die App weist darauf hin, dass bei Fragen die Apotheke hilft.
+
+Außerdem: Hinweis, wenn eine Packung zur Neige geht (Menge der Packung minus Einnahmen).
 
 ### 7.5 Vorrat
 
 Was ist da, wie viel, bis wann haltbar. Hinweis einige Tage vor Ablauf. Was leer ist, wandert automatisch auf die Einkaufsliste.
+
+**Barcode scannen**, damit das Eintragen schnell geht:
+- Die App öffnet die iPhone-Kamera (beim ersten Mal fragt das iPhone um Erlaubnis). Die Erkennung übernimmt eine kleine Bibliothek, die im Repository liegt, denn Safari kann Barcodes nicht von selbst lesen.
+- **Produktname:** Die App fragt bei Open Food Facts nach, einer freien, kostenlosen Lebensmittel-Datenbank. Dabei wird nur die Barcode-Nummer gesendet. Ist das Produkt dort unbekannt, tippt die Nutzerin den Namen einmal ein, und Orbit merkt ihn sich für das nächste Mal.
+- **Haltbarkeit:** Das Datum steht nicht im Barcode. Nach dem Scannen gibt es Schnellwahlen (1 Woche, 1 Monat, 3 Monate, 1 Jahr) oder ein Datumsfeld.
+- Wird ein vorhandenes Produkt erneut gescannt, erhöht sich die Menge. Ein Modus „Verbraucht“ zieht beim Scannen eins ab.
+- Ohne Netz oder ohne Kamera geht alles auch von Hand.
 
 ### 7.6 Einkaufsliste
 
@@ -194,7 +214,9 @@ Fotos und PDFs, sortiert nach Bereichen (Auto, Wohnen, Arbeit …). Nur auf dem 
 
 TÜV, Versicherungen, Verträge, Kündigungsfristen, mit rechtzeitiger Vorwarnung auf „Heute“.
 
-### 7.9 Lernen
+### 7.9 Lernen (zurückgestellt)
+
+**Stand 0.7:** Vorerst nicht in der App, da noch nicht klar ist, ob die Ausbildung kommt. Die Kachel ist ausgeblendet. Die Idee bleibt hier beschrieben und kann bei Bedarf schnell gebaut werden, weil die Wiederholungs-Technik der Sprachen schon fertig ist.
 
 Zum Abfragen von Lernstoff, z. B. für eine Ausbildung.
 
@@ -271,6 +293,7 @@ Zählt die Sätze pro Muskelgruppe in der laufenden Woche gegen einen Zielwert. 
 **Erfassen**
 - Beim Einsetzen eines neuen Tampons tippt die Nutzerin die Größe an, die Uhrzeit trägt die App ein. Größen nach Saugstärke (Tropfen 1 bis 4: Mini, Normal, Super, Super Plus). Voreingestellte Marke: Jessa (dm), in den Einstellungen des Moduls änderbar.
 - Die Nutzerin trägt zusätzlich eine Binde als Auslaufschutz. Nach dem Antippen der Größe kann sie optional angeben, wie die Binde beim Wechsel aussah: sauber · etwas · deutlich. Das bezieht sich auf den gerade gewechselten Tampon.
+- **Nur Schmierblutung:** Manchmal trägt die Nutzerin nur eine Slipeinlage oder eine Binde, ohne Tampon. Dafür gibt es zwei Knöpfe, „Slipeinlage“ und „Binde“. Ein Tipp speichert Tag und Uhrzeit, ohne Tragedauer und ohne Stärke. Schmierblutung beginnt keine Periode und beendet keine. Sie erscheint in einer eigenen Liste der letzten 60 Tage, damit die Nutzerin sieht, wann es vor oder zwischen den Perioden Schmierblutung gab.
 - Der letzte Eintrag lässt sich rückgängig machen, und seine Uhrzeit lässt sich korrigieren (falls das Antippen vergessen wurde).
 - „Periode beendet“ schließt die laufende Periode ab. Eine neue Periode beginnt automatisch mit dem ersten Wechsel, wenn der letzte Eintrag mehr als drei Tage zurückliegt oder die vorige Periode beendet wurde.
 
@@ -313,7 +336,7 @@ Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „
 
 - **Sicherung:** alle Daten als Datei exportieren und wieder importieren. Erinnerung, wenn die letzte Sicherung länger als zwei Wochen her ist.
 - **Einstellungen:** Körperzahlen ein/aus, Studio- und Geräteprofile, Tampon-Marke, Lautschrift ein/aus, Sollarbeitszeit und Urlaubsanspruch.
-- **Aussehen:** Die App hat ein festes Hintergrundbild, das als Datei im Repository liegt (`img/hintergrund.webp`, optional eine dunkle Variante `img/hintergrund-dunkel.webp`). Karten sind dann leicht durchscheinend, damit Text lesbar bleibt. Hell, dunkel oder automatisch. Farben: Blau für den Bereich Alltag, Lila (#7c3fd6, in hellem und dunklem Modus gleich) für den Bereich Fitness. App-Symbol: Planet mit Ring (`icons/`). Alle Bilder im Repository sind öffentlich, daher keine persönlichen Fotos.
+- **Aussehen:** Die App hat ein festes Hintergrundbild, das als Datei im Repository liegt (`img/hintergrund.webp`, optional eine dunkle Variante `img/hintergrund-dunkel.webp`). Karten und Kacheln sind deutlich durchscheinend, damit der Hintergrund gut zu erkennen ist; ein leichter Weichzeichner hält den Text lesbar. Hell, dunkel oder automatisch. Farben: Blau für den Bereich Alltag, Lila (#7c3fd6, in hellem und dunklem Modus gleich) für den Bereich Fitness. App-Symbol: Planet mit Ring (`icons/`). Alle Bilder im Repository sind öffentlich, daher keine persönlichen Fotos.
 - **Über Orbit:** Version und Änderungsliste.
 
 ## 10. Reihenfolge des Baus
@@ -328,7 +351,7 @@ Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „
 | 5 | Cardio, Mobilität, Wochenplan |
 | 6 | Körper & Fortschritt |
 | 7 | Alltagsmodule: Zeiterfassung mit Überstunden- und Urlaubskonto, Medikamente, Vorrat, Einkaufsliste, Fristen, Dokumente, Kalender |
-| 8 | Lernen (spätestens vor Beginn einer Ausbildung, Mitte 2027) |
+| 8 | Lernen, nur falls die Ausbildung kommt (zurückgestellt, siehe 7.9) |
 | später | Polnisch A2 bis C2, weitere Sprachen, Kurzbefehle für Health und Kalender, eventuell echte iPhone-App |
 
 ## 11. Offene Entscheidungen

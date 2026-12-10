@@ -2,8 +2,9 @@
 
 import { esc, icon } from '../../core/ui.js';
 import {
-  GROESSEN, BINDE, STUFEN, STUNDE, MAX_STUNDEN, BALD_STUNDEN,
-  perioden, laufendePeriode, periodenTag, tagesVerlauf, starkeBlutung, uebersicht, groesse
+  GROESSEN, BINDE, STUFEN, STUNDE, MAX_STUNDEN, BALD_STUNDEN, SCHMIER, SCHMIER_TAGE,
+  perioden, laufendePeriode, periodenTag, tagesVerlauf, starkeBlutung, uebersicht, groesse,
+  schmierMittel, schmierTage
 } from './logik.js';
 
 const ID = 'periode';
@@ -31,7 +32,7 @@ function statusKarte(p, jetzt) {
   if (!p) {
     return `<section class="card">
       <h2>Keine laufende Periode</h2>
-      <p class="note" style="margin:0">Wenn es losgeht, tipp unten einfach auf die Größe des Tampons, den du einsetzt. Damit beginnt automatisch eine neue Periode.</p>
+      <p class="note" style="margin:0">Wenn es losgeht, tipp unten einfach auf die Größe des Tampons, den du einsetzt. Damit beginnt automatisch eine neue Periode. Bei Schmierblutung nimm die Knöpfe „Slipeinlage“ oder „Binde“.</p>
     </section>`;
   }
   const akt = p.tampons[p.tampons.length - 1];
@@ -63,12 +64,16 @@ function wechselKarte(d, p) {
     <div class="groessen">
       ${GROESSEN.map(g => `<button class="groesse" data-groesse="${g.k}"><span>${g.t}</span>${tropfen(g.tropfen)}</button>`).join('')}
     </div>
+    <div class="lbl">Nur Schmierblutung, ohne Tampon</div>
+    <div class="schmier">
+      ${SCHMIER.map(m => `<button class="btn" data-schmier="${m.k}">${m.t}</button>`).join('')}
+    </div>
     ${bindeFrage ? `
       <div class="lbl">Wie sah die Binde beim Wechsel aus? (freiwillig)</div>
       <div class="chips">${BINDE.map(b => `<button class="chip" data-binde="${b.k}" aria-pressed="${letzter.binde === b.k}">${b.t}</button>`).join('')}</div>` : ''}
     ${letzter ? `
       <div class="zeile-klein">
-        <span class="note" style="margin:0">Letzter Eintrag: ${letzter.typ === 'ende' ? 'Periode beendet' : esc(groesse(letzter.groesse).t)} um</span>
+        <span class="note" style="margin:0">Letzter Eintrag: ${letzter.typ === 'ende' ? 'Periode beendet' : letzter.typ === 'schmier' ? `${esc(schmierMittel(letzter.mittel).t)} (Schmierblutung)` : esc(groesse(letzter.groesse).t)} um</span>
         <input type="time" class="zeit" id="zeitKorrektur" value="${uhrzeit(letzter.t)}" aria-label="Uhrzeit des letzten Eintrags ändern">
         <button class="mini" data-aktion="rueckgaengig">Rückgängig</button>
       </div>` : ''}
@@ -107,6 +112,19 @@ function fruehereKarte(liste) {
   </section>`;
 }
 
+function schmierKarte(d, jetzt) {
+  const tage = schmierTage(d.eintraege, jetzt);
+  if (!tage.length) return '';
+  return `<section class="card">
+    <h2>Schmierblutung <small>letzte ${SCHMIER_TAGE} Tage</small></h2>
+    <ul class="list">${tage.map(x => `<li>
+      <span>${new Date(x.t).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
+      <span class="r">${x.mittel.map(esc).join(', ')}</span>
+    </li>`).join('')}</ul>
+    <p class="note">Schmierblutung zählt nicht als Periode und hat keine Tragedauer.</p>
+  </section>`;
+}
+
 function einstellungenKarte(d) {
   return `<details class="card">
     <summary><b>Einstellungen</b></summary>
@@ -121,7 +139,7 @@ async function zeichnen(container, ctx) {
   const liste = perioden(d.eintraege, jetzt);
   const p = laufendePeriode(liste);
   container.innerHTML =
-    statusKarte(p, jetzt) + wechselKarte(d, p) + listeKarte(p) + fruehereKarte(liste) + einstellungenKarte(d);
+    statusKarte(p, jetzt) + wechselKarte(d, p) + listeKarte(p) + schmierKarte(d, jetzt) + fruehereKarte(liste) + einstellungenKarte(d);
 }
 
 export default {
@@ -142,10 +160,15 @@ export default {
       const g = e.target.closest('[data-groesse]');
       const b = e.target.closest('[data-binde]');
       const a = e.target.closest('[data-aktion]');
-      if (!g && !b && !a) return;
+      const sm = e.target.closest('[data-schmier]');
+      if (!g && !b && !a && !sm) return;
       const d = await laden(ctx.speicher);
       const sortiert = () => [...d.eintraege].sort((x, y) => x.t - y.t);
-      if (g) {
+      if (sm) {
+        d.eintraege.push({ id: neueId(), typ: 'schmier', t: Date.now(), mittel: sm.dataset.schmier });
+        gerade = null;
+        await speichern(d);
+      } else if (g) {
         const id = neueId();
         d.eintraege.push({ id, typ: 'wechsel', t: Date.now(), groesse: g.dataset.groesse, binde: null });
         gerade = id;

@@ -10,7 +10,8 @@ import vorrat from './vorrat/index.js';
 import einkauf from './einkauf/index.js';
 import dokumente from './dokumente/index.js';
 import fristen from './fristen/index.js';
-import lernen from './lernen/index.js';
+// „Lernen“ ist zurückgestellt (SPEC 7.9). Zum Einblenden: Import und Zeile unten wieder aktivieren.
+// import lernen from './lernen/index.js';
 import kraft from './kraft/index.js';
 import cardio from './cardio/index.js';
 import mobilitaet from './mobilitaet/index.js';
@@ -29,7 +30,7 @@ export const MODULE = [
   einkauf,
   dokumente,
   fristen,
-  lernen,
+  // lernen,
   kraft,
   cardio,
   mobilitaet,

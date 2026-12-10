@@ -3,6 +3,8 @@
 // Gespeichert wird nur eine Liste von Einträgen:
 //   { id, typ: 'wechsel', t, groesse, binde }   – neuer Tampon eingesetzt um t
 //   { id, typ: 'ende', t }                        – „Periode beendet“
+//   { id, typ: 'schmier', t, mittel }             – nur Schmierblutung: 'slipeinlage' | 'binde'
+//                                                   (ohne Tragedauer, zählt nicht zur Periode)
 // `binde` am Wechsel beschreibt die Binde beim Herausnehmen des VORHERIGEN Tampons:
 //   null (nicht angegeben) | 'sauber' | 'etwas' | 'deutlich'
 // Alles andere (Perioden, Tragedauer, Stärke) wird daraus berechnet.
@@ -19,6 +21,15 @@ export const BINDE = [
   { k: 'deutlich', t: 'deutlich' }
 ];
 export const STUFEN = ['leicht', 'mittel', 'stark', 'sehr stark'];
+export const SCHMIER = [
+  { k: 'slipeinlage', t: 'Slipeinlage' },
+  { k: 'binde', t: 'Binde' }
+];
+export const SCHMIER_TAGE = 60;
+
+export function schmierMittel(k) {
+  return SCHMIER.find(m => m.k === k) || SCHMIER[0];
+}
 
 export const STUNDE = 36e5;
 export const MAX_STUNDEN = 8;
@@ -129,4 +140,17 @@ export function uebersicht(liste) {
     zyklusTage: i > 0 ? kalenderTage(liste[i - 1].start, p.start) : null,
     laeuft: p.laeuft
   }));
+}
+
+/** Schmierblutung der letzten Tage, nach Kalendertag gruppiert (neuester zuerst). */
+export function schmierTage(eintraege, jetzt = Date.now(), tage = SCHMIER_TAGE) {
+  const tageMap = new Map();
+  for (const e of [...eintraege].filter(e => e.typ === 'schmier').sort((a, b) => b.t - a.t)) {
+    if (kalenderTage(e.t, jetzt) >= tage) continue;
+    const d = new Date(e.t);
+    const k = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    if (!tageMap.has(k)) tageMap.set(k, { t: e.t, mittel: [] });
+    tageMap.get(k).mittel.push(schmierMittel(e.mittel).t);
+  }
+  return [...tageMap.values()].map(x => ({ t: x.t, mittel: x.mittel.reverse() }));
 }
