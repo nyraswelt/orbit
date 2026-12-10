@@ -1,15 +1,296 @@
-// Modul „Medikamente“ – noch geplant (siehe SPEC.md).
-import { geplantesModul } from '../../core/geplant.js';
+// Modul „Medikamente“ – siehe SPEC.md, Abschnitt 7.4.
 
-export default geplantesModul({
-  id: "medikamente",
-  area: "alltag",
-  title: "Medikamente",
-  icon: "pill",
-  beschreibung: "Einnahme abhaken",
-  plan: [
-    "Einnahmezeiten hinterlegen",
-    "Abhaken direkt auf „Heute“",
-    "Hinweis, wenn eine Packung zur Neige geht"
-  ]
-});
+import { esc, icon } from '../../core/ui.js';
+import {
+  ARTEN, BESTAND_KNAPP, leer, neueId, zeitenLesen, mittelVon, tagesplan, pruefen,
+  einnehmen, zuruecknehmen, bedarfHeute, hinweiseEinspielen
+} from './logik.js';
+
+const ID = 'medikamente';
+const SCHEMA = 1;
+
+let meldungen = [];        // Hinweise nach dem letzten Abhaken (im Modul und auf „Heute“)
+let loeschFrage = null;    // id des Mittels, bei dem „Wirklich löschen?“ gezeigt wird
+
+const uhr = t => new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+const artText = k => (ARTEN.find(a => a.k === k) || ARTEN[1]).t;
+
+async function laden(speicher) {
+  const d = await speicher.lesen(ID, null);
+  return d ? { ...leer(), ...d } : leer();
+}
+const speichern = (speicher, d) => speicher.schreiben(ID, d, SCHEMA);
+
+/* ---------- Bausteine ---------- */
+
+function meldungenHtml() {
+  return meldungen.map(m => `<div class="alert ${m.art}">${esc(m.text)}</div>`).join('');
+}
+
+function planListe(d, jetzt) {
+  const plan = tagesplan(d, jetzt);
+  let letzterSlot = null;
+  return plan.map(p => {
+    const kopf = p.slot !== letzterSlot ? `<div class="lbl">${p.slot} Uhr</div>` : '';
+    letzterSlot = p.slot;
+    const m = p.mittel;
+    const knapp = typeof m.bestand === 'number' && m.bestand <= BESTAND_KNAPP
+      ? `<span class="med-knapp">noch ${m.bestand} Stück</span>` : '';
+    return `${kopf}<div class="med-zeile${p.rot ? ' rot' : ''}">
+      <div class="med-name"><b>${esc(m.name)}</b>${m.dosis ? ` <span class="note-i">${esc(m.dosis)}</span>` : ''}
+        ${m.art === 'supplement' ? '<span class="med-tag">Ergänzung</span>' : ''}
+        ${p.rot ? '<span class="med-offen">noch offen</span>' : ''}${knapp}</div>
+      <button class="mini ${p.einnahme ? 'an' : ''}" data-abhaken="${m.id}|${p.slot}" aria-pressed="${!!p.einnahme}">
+        ${p.einnahme ? `✓ ${uhr(p.einnahme.t)}` : 'Genommen'}</button>
+    </div>`;
+  }).join('');
+}
+
+function tagesKarte(d, jetzt) {
+  if (!d.mittel.some(m => m.art !== 'bedarf')) {
+    return `<section class="card">
+      <h2>Heute einnehmen</h2>
+      <p class="note" style="margin:0">Noch keine Mittel mit festen Zeiten. Lege unten unter „Meine Mittel“ welche an oder spiel eine Hinweis-Datei ein.</p>
+    </section>`;
+  }
+  return `<section class="card"><h2>Heute einnehmen</h2>${planListe(d, jetzt)}${meldungenHtml()}</section>`;
+}
+
+function bedarfKarte(d, jetzt) {
+  const mittel = d.mittel.filter(m => m.art === 'bedarf');
+  const heute = bedarfHeute(d, jetzt);
+  if (!mittel.length && !heute.length) return '';
+  return `<section class="card">
+    <h2>Bei Bedarf</h2>
+    ${mittel.map(m => `<div class="med-zeile">
+      <div class="med-name"><b>${esc(m.name)}</b></div>
+      <input class="eingabe med-dosis" data-dosis-fuer="${m.id}" value="${esc(m.dosis)}" placeholder="Dosis" aria-label="Dosis ${esc(m.name)}">
+      <button class="mini" data-bedarf="${m.id}">Eintragen</button>
+    </div>`).join('')}
+    ${heute.length ? `<div class="lbl">Heute genommen</div><ul class="list">${heute.map(e => `<li>
+      <span>${uhr(e.t)} · ${esc(mittelVon(d, e.mittel).name)}${e.dosis ? ` · ${esc(e.dosis)}` : ''}</span>
+      <button class="mini" data-zurueck="${e.id}">Rückgängig</button></li>`).join('')}</ul>` : ''}
+  </section>`;
+}
+
+function regelText(d, r) {
+  const a = mittelVon(d, r.a), b = mittelVon(d, r.b);
+  if (!a || !b) return '';
+  const kern = r.typ === 'abstand'
+    ? `${a.name} und ${b.name}: mindestens ${r.stunden} Stunden Abstand.`
+    : `${a.name} nicht zusammen mit ${b.name}.`;
+  return kern + (r.text ? ` ${r.text}` : '');
+}
+
+function hinweisKarte(d) {
+  const regeln = d.regeln.filter(r => regelText(d, r));
+  const mitHinweis = d.mittel.filter(m => m.hinweis);
+  const claude = regeln.some(r => r.quelle === 'claude') || d.hinweiseStand;
+  return `<section class="card">
+    <h2>Hinweise</h2>
+    ${regeln.length ? `<ul class="list">${regeln.map(r => `<li>
+      <span>${esc(regelText(d, r))}${r.quelle === 'eigen' ? ' <span class="med-tag">eigener</span>' : ''}</span>
+      <button class="mini" data-regel-weg="${r.id}" aria-label="Hinweis entfernen">✕</button></li>`).join('')}</ul>` : ''}
+    ${mitHinweis.length ? `<ul class="list med-hinweise">${mitHinweis.map(m => `<li><span><b>${esc(m.name)}:</b> ${esc(m.hinweis)}</span></li>`).join('')}</ul>` : ''}
+    ${!regeln.length && !mitHinweis.length ? '<p class="note" style="margin:0">Noch keine Hinweise.</p>' : ''}
+    <p class="note">${claude ? `Von Claude zusammengestellt${d.hinweiseStand ? ` (Stand ${esc(new Date(d.hinweiseStand).toLocaleDateString('de-DE'))})` : ''}. ` : ''}Die App prüft keine Wechselwirkungen selbst. Im Zweifel hilft die Apotheke. Kommt ein neues Mittel dazu, lass die Liste von Claude neu prüfen.</p>
+    <button class="btn voll" style="margin-top:12px" data-aktion="einspielen">Hinweis-Datei einspielen</button>
+    <input class="datei" type="file" id="hinweisDatei" accept="application/json,.json">
+  </section>`;
+}
+
+function mittelFormular(m) {
+  const neu = !m;
+  m = m || { id: '', name: '', art: 'wichtig', dosis: '', zeiten: [], hinweis: '', bestand: null };
+  const zeitenAus = m.art === 'bedarf';
+  return `<form class="med-form" data-mittel-form="${m.id}">
+    <div class="lbl">Name</div><input class="eingabe" name="name" value="${esc(m.name)}" required maxlength="60">
+    <div class="lbl">Art</div>
+    <select class="eingabe" name="art">${ARTEN.map(a => `<option value="${a.k}" ${a.k === m.art ? 'selected' : ''}>${a.t}</option>`).join('')}</select>
+    <div class="lbl">Dosis (z. B. 100 µg, 400 mg)</div><input class="eingabe" name="dosis" value="${esc(m.dosis)}" maxlength="40">
+    <div class="lbl">Uhrzeiten (z. B. 9:00, 22:00) ${zeitenAus ? '– bei „Bei Bedarf“ nicht nötig' : ''}</div>
+    <input class="eingabe" name="zeiten" value="${esc((m.zeiten || []).join(', '))}" inputmode="text" maxlength="60">
+    <div class="lbl">Eigener Hinweis (freiwillig)</div><textarea class="eingabe" name="hinweis" rows="2" maxlength="300">${esc(m.hinweis)}</textarea>
+    <div class="lbl">Bestand in Stück (freiwillig)</div>
+    <input class="eingabe" name="bestand" type="number" min="0" inputmode="numeric" value="${m.bestand ?? ''}">
+    <div class="btns" style="margin-top:12px">
+      <button class="btn pri" type="submit">${neu ? 'Anlegen' : 'Speichern'}</button>
+      ${neu ? '' : loeschFrage === m.id
+        ? `<button class="btn" type="button" data-mittel-weg="${m.id}" data-sicher="1">Wirklich löschen?</button>`
+        : `<button class="btn" type="button" data-mittel-weg="${m.id}">Löschen</button>`}
+    </div>
+  </form>`;
+}
+
+function mittelKarte(d) {
+  return `<details class="card" ${loeschFrage ? 'open' : ''}>
+    <summary><b>Meine Mittel</b> <span class="note-i">(${d.mittel.length})</span></summary>
+    ${d.mittel.map(m => `<details class="med-eintrag" ${loeschFrage === m.id ? 'open' : ''}>
+      <summary><b>${esc(m.name)}</b> <span class="note-i">${esc(artText(m.art))}${m.zeiten?.length && m.art !== 'bedarf' ? ` · ${m.zeiten.join(', ')}` : ''}</span></summary>
+      ${mittelFormular(m)}
+    </details>`).join('')}
+    <details class="med-eintrag"><summary><b>+ Neues Mittel</b></summary>${mittelFormular(null)}</details>
+  </details>`;
+}
+
+function regelKarte(d) {
+  if (d.mittel.length < 2) return '';
+  const opts = d.mittel.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('');
+  return `<details class="card">
+    <summary><b>Eigener Hinweis</b></summary>
+    <form data-regel-form>
+      <div class="lbl">Mittel</div><select class="eingabe" name="a">${opts}</select>
+      <div class="lbl">und</div><select class="eingabe" name="b">${opts}</select>
+      <div class="lbl">Art</div>
+      <select class="eingabe" name="typ"><option value="abstand">Abstand halten</option><option value="nicht_zusammen">Nicht am selben Tag</option></select>
+      <div class="lbl">Abstand in Stunden (nur bei „Abstand halten“)</div>
+      <input class="eingabe" name="stunden" type="number" min="1" max="24" value="4" inputmode="numeric">
+      <div class="lbl">Notiz (freiwillig)</div><input class="eingabe" name="text" maxlength="120">
+      <button class="btn pri voll" style="margin-top:12px" type="submit">Hinweis speichern</button>
+    </form>
+  </details>`;
+}
+
+async function zeichnen(container, ctx) {
+  const d = await laden(ctx.speicher);
+  const jetzt = Date.now();
+  container.innerHTML = tagesKarte(d, jetzt) + bedarfKarte(d, jetzt) + hinweisKarte(d) + mittelKarte(d) + regelKarte(d);
+}
+
+/** Abhaken oder zurücknehmen einer festen Einnahme. Setzt `meldungen`. */
+function abhaken(d, wert) {
+  const [mittelId, slot] = wert.split('|');
+  const m = mittelVon(d, mittelId);
+  if (!m) return;
+  const tagPlan = tagesplan(d).find(p => p.mittel.id === mittelId && p.slot === slot);
+  if (tagPlan && tagPlan.einnahme) {
+    zuruecknehmen(d, tagPlan.einnahme.id);
+    meldungen = [];
+    return;
+  }
+  const t = Date.now();
+  meldungen = pruefen(d, mittelId, t).map(text => ({ art: 'warn', text }));
+  einnehmen(d, mittelId, { t, slot });
+  // Eigene Hinweise fester Mittel stehen dauerhaft unter „Hinweise“; täglich wiederholt wären sie nur Lärm.
+}
+
+/* ---------- Modul ---------- */
+
+export default {
+  id: ID,
+  area: 'alltag',
+  title: 'Medikamente',
+  icon: 'pill',
+  beschreibung: 'Einnahme abhaken, Hinweise im Blick',
+  status: 'probe',
+  schemaVersion: SCHEMA,
+
+  migrate(daten) { return daten; },
+
+  async render(container, ctx) {
+    meldungen = [];
+    loeschFrage = null;
+    const neu = async d => { await speichern(ctx.speicher, d); await zeichnen(container, ctx); };
+
+    container.onclick = async e => {
+      const el = e.target.closest('[data-abhaken],[data-bedarf],[data-zurueck],[data-regel-weg],[data-mittel-weg],[data-aktion]');
+      if (!el) return;
+      if (el.dataset.aktion === 'einspielen') { container.querySelector('#hinweisDatei').click(); return; }
+      const d = await laden(ctx.speicher);
+      if (el.dataset.abhaken) {
+        abhaken(d, el.dataset.abhaken);
+      } else if (el.dataset.bedarf) {
+        const id = el.dataset.bedarf;
+        const feld = container.querySelector(`[data-dosis-fuer="${id}"]`);
+        const t = Date.now();
+        meldungen = pruefen(d, id, t).map(text => ({ art: 'warn', text }));
+        einnehmen(d, id, { t, dosis: feld ? feld.value.trim() : undefined });
+        const m = mittelVon(d, id);
+        if (m.hinweis) meldungen.push({ art: 'info', text: `${m.name}: ${m.hinweis}` });
+      } else if (el.dataset.zurueck) {
+        zuruecknehmen(d, el.dataset.zurueck);
+        meldungen = [];
+      } else if (el.dataset.regelWeg) {
+        d.regeln = d.regeln.filter(r => r.id !== el.dataset.regelWeg);
+      } else if (el.dataset.mittelWeg) {
+        if (!el.dataset.sicher) { loeschFrage = el.dataset.mittelWeg; await zeichnen(container, ctx); return; }
+        const id = el.dataset.mittelWeg;
+        d.mittel = d.mittel.filter(m => m.id !== id);
+        d.regeln = d.regeln.filter(r => r.a !== id && r.b !== id);
+        loeschFrage = null;      // frühere Einnahmen bleiben gespeichert, werden aber nicht mehr angezeigt
+      }
+      await neu(d);
+    };
+
+    container.onsubmit = async e => {
+      e.preventDefault();
+      const f = e.target;
+      const werte = Object.fromEntries(new FormData(f));
+      const d = await laden(ctx.speicher);
+      if (f.matches('[data-mittel-form]')) {
+        const id = f.dataset.mittelForm;
+        const bestand = werte.bestand === '' ? null : Math.max(0, Math.round(+werte.bestand));
+        const daten = {
+          name: werte.name.trim(), art: werte.art, dosis: werte.dosis.trim(),
+          zeiten: werte.art === 'bedarf' ? [] : zeitenLesen(werte.zeiten), hinweis: werte.hinweis.trim(),
+          bestand: Number.isFinite(bestand) ? bestand : null
+        };
+        if (!daten.name) return;
+        if (id) Object.assign(mittelVon(d, id), daten);
+        else d.mittel.push({ id: neueId(), ...daten });
+        loeschFrage = null;
+      } else if (f.matches('[data-regel-form]')) {
+        if (werte.a === werte.b) return;
+        d.regeln.push({
+          id: neueId(), typ: werte.typ, a: werte.a, b: werte.b,
+          stunden: werte.typ === 'abstand' ? Math.max(1, +werte.stunden || 1) : 0, text: werte.text.trim(), quelle: 'eigen'
+        });
+      }
+      await neu(d);
+    };
+
+    container.onchange = async e => {
+      if (e.target.id !== 'hinweisDatei' || !e.target.files[0]) return;
+      const d = await laden(ctx.speicher);
+      try {
+        const r = hinweiseEinspielen(d, JSON.parse(await e.target.files[0].text()));
+        meldungen = [{ art: 'ok', text: `Eingespielt: ${r.neu} neue Mittel, ${r.aktualisiert} aktualisiert, ${r.regeln} Hinweise.` }];
+        await neu(d);
+      } catch (fehler) {
+        meldungen = [{ art: 'warn', text: fehler.message.includes('Orbit') ? fehler.message : 'Die Datei konnte nicht gelesen werden.' }];
+        await zeichnen(container, ctx);
+      }
+      container.querySelector('.card')?.scrollIntoView({ block: 'start' });
+    };
+
+    await zeichnen(container, ctx);
+  },
+
+  async today(ctx) {
+    const d = await laden(ctx.speicher);
+    const plan = tagesplan(d);
+    if (!plan.length) return '';
+    const offen = plan.filter(p => !p.einnahme).length;
+    const html = `<section class="card" data-heute="${ID}">
+      <div class="row" style="justify-content:space-between">
+        <div class="row"><span class="ic alltag">${icon('pill')}</span>
+          <div><b>Medikamente</b><div class="note" style="margin:0">${offen ? `${offen} von ${plan.length} offen` : 'Alles genommen ✓'}</div></div>
+        </div>
+        <a class="btn" href="#modul-${ID}" style="display:grid;place-items:center;text-decoration:none">Öffnen</a>
+      </div>
+      ${offen ? planListe(d, Date.now()) : ''}
+      ${meldungenHtml()}
+    </section>`;
+    meldungen = [];          // Hinweise nach dem Abhaken nur einmal zeigen
+    return html;
+  },
+
+  async todayClick(e, ctx) {
+    const el = e.target.closest('[data-abhaken]');
+    if (!el) return false;
+    const d = await laden(ctx.speicher);
+    abhaken(d, el.dataset.abhaken);
+    await speichern(ctx.speicher, d);
+    return true;
+  }
+};

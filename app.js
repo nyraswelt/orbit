@@ -80,6 +80,17 @@ function kontext() {
   return { speicher, gehe, module: MODULE };
 }
 
+/** Tipps auf Heute-Karten an das zuständige Modul weitergeben (optional: todayClick). */
+async function heuteKlick(e) {
+  const box = e.target.closest('[data-heute]');
+  if (!box) return;
+  const m = MODULE.find(x => x.id === box.dataset.heute);
+  if (!m || typeof m.todayClick !== 'function') return;
+  try {
+    if (await m.todayClick(e, kontext())) await zeichnen();
+  } catch (fehler) { console.error(m.id, fehler); }
+}
+
 function bereichZeichnen(view, area) {
   const text = area === 'alltag' ? 'Alles, was den Tag organisiert.' : 'Training, Körper und Wohlbefinden.';
   view.innerHTML = `
@@ -112,6 +123,7 @@ async function heuteZeichnen(view) {
     } catch (e) { console.error(m.id, e); }
   }
 
+  view.onclick = heuteKlick;
   view.innerHTML = `
     <p class="sub">${gruss} · ${esc(datum)}</p>
     ${await sicherungsHinweis()}
