@@ -1,6 +1,6 @@
 # Orbit – Spezifikation
 
-Stand: 10.12.2026 · Version 0.11
+Stand: 10.12.2026 · Version 0.12
 
 Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
 
@@ -240,6 +240,10 @@ Fotos und PDFs, sortiert nach Bereichen (Auto, Wohnen, Arbeit …). Nur auf dem 
 
 TÜV, Versicherungen, Verträge, Kündigungsfristen, mit rechtzeitiger Vorwarnung auf „Heute“.
 
+### 7.10 Finanzen (Platzhalter)
+
+Seit 0.12 als geplante Kachel im Bereich Alltag. Was genau hineinkommt, wird noch besprochen, z. B. Monatsbudget, Fixkosten, Ausgaben schnell eintragen, Sparziele. Beträge bleiben wie alle Daten nur auf dem Gerät.
+
 ### 7.9 Lernen (zurückgestellt)
 
 **Stand 0.7:** Vorerst nicht in der App, da noch nicht klar ist, ob die Ausbildung kommt. Die Kachel ist ausgeblendet. Die Idee bleibt hier beschrieben und kann bei Bedarf schnell gebaut werden, weil die Wiederholungs-Technik der Sprachen schon fertig ist.
@@ -346,6 +350,12 @@ Zählt die Sätze pro Muskelgruppe in der laufenden Woche gegen einen Zielwert. 
 - Karte auf „Heute“, solange eine Periode läuft: Periodentag, aktueller Tampon, Tragedauer, Knopf zum Modul.
 - Später: Werte fließen in den Tages-Check und in die Hinweise bei der Waage ein.
 
+**Geplant für das nächste Paket (besprochen am 10.12.2026):**
+- **Binde und Slipeinlage sind gleichwertig** und normale Einträge: ein Tipp trägt sie mit Uhrzeit ein, beide können eine Periode starten und gewechselt werden, beide zählen **nie** zur Stärke (nur Auslaufschutz). Die Frage „sauber · etwas · deutlich“ nach einem Tampon-Wechsel bleibt und bezieht sich auf das, was gerade getragen wird.
+- Die eigene Liste „Schmierblutung“ entfällt; bisherige Einträge daraus bleiben gespeichert und erscheinen als Binde oder Slipeinlage.
+- **Einträge korrigieren:** Jeder Eintrag (Tampon, Binde, Slipeinlage) lässt sich ändern (Uhrzeit, Größe oder Art) oder löschen, mit Rückfrage.
+- Die Statistik bleibt, wie sie ist.
+
 ### 8.8 Körper & Fortschritt
 
 - Gewicht, Körperfett, Muskeln und Wasser (Waagenwerte), Umfänge, Größe, Fortschrittsfotos (nur auf dem Gerät).
@@ -372,6 +382,12 @@ Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „
 - Auf „Heute“ eine kleine Karte mit Knopf „Schreiben“, die direkt ins Schreibfeld führt.
 - Daten (`tagebuch`, schemaVersion 2): `{ eintraege: [{id, t, text, geaendert, symbol}], entwurf, mitCheck }`. Migration 1 → 2: jeder Eintrag ohne Symbol bekommt eines.
 
+**Tagebuch – geplant für das nächste Paket (besprochen am 10.12.2026):**
+- Ein Tipp auf eine Eintragskarte oder auf „Weiterlesen“ öffnet den Eintrag in einer eigenen Ansicht über der Liste.
+- Dort oben rechts ein Stift zum Bearbeiten und „⋯“ zum Löschen; darunter der Text, der Schalter „Tages-Check mitkopieren“ und der Knopf „Kopieren“.
+- Ganz unten der Tages-Check dieses Tages, nur zum Anschauen.
+- Das „⋯“ in der Liste entfällt dann.
+
 ## 9. Bereich „Mehr“
 
 - **Sicherung:** alle Daten als Datei exportieren und wieder importieren. Erinnerung, wenn die letzte Sicherung länger als zwei Wochen her ist.
@@ -390,7 +406,7 @@ Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „
 | 4 | Krafttraining mit Übungsdatenbank, Geräteprofilen und Muskel-Ampel |
 | 5 | Cardio, Mobilität, Wochenplan |
 | 6 | Körper & Fortschritt |
-| 7 | Alltagsmodule: Zeiterfassung mit Überstunden- und Urlaubskonto, Medikamente, Vorrat, Einkaufsliste, Fristen, Dokumente, Kalender |
+| 7 | Alltagsmodule: Zeiterfassung mit Überstunden- und Urlaubskonto, Medikamente, Vorrat, Einkaufsliste, Fristen, Dokumente, Kalender, Finanzen |
 | 8 | Lernen, nur falls die Ausbildung kommt (zurückgestellt, siehe 7.9) |
 | später | Polnisch A2 bis C2, weitere Sprachen, Kurzbefehle für Health und Kalender, eventuell echte iPhone-App |
 
