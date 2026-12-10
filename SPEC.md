@@ -1,6 +1,6 @@
 # Orbit – Spezifikation
 
-Stand: 10.12.2026 · Version 0.8
+Stand: 10.12.2026 · Version 0.9
 
 Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
 
@@ -67,7 +67,8 @@ export default {
   schemaVersion: 1,          // Version der Datenstruktur dieses Moduls
   migrate(data, fromVersion) { /* alte Daten auf neue Version bringen */ },
   render(container, ctx) { /* Ansicht zeichnen */ },
-  today(ctx) { /* optional: Karte für „Heute“ */ }
+  today(ctx) { /* optional: Karte für „Heute“ */ },
+  todayClick(event, ctx) { /* optional: Tipp auf die eigene Heute-Karte (Element mit data-heute="<id>"); true = neu zeichnen */ }
 };
 ```
 
@@ -186,7 +187,7 @@ Drei Arten, damit Wichtiges nicht zwischen Nebensächlichem untergeht:
 Bei „bei Bedarf“ wird die Dosis mitgespeichert. Eine Höchstmenge pro Tag wird nicht verfolgt (Wunsch der Nutzerin).
 
 Zu jedem Mittel kann hinterlegt werden:
-- **Eigene Hinweise** zu Unverträglichkeiten oder Einschränkungen (z. B. „nicht auf leeren Magen“). Sie erscheinen beim Eintragen.
+- **Eigene Hinweise** zu Unverträglichkeiten oder Einschränkungen (z. B. „nicht auf leeren Magen“). Sie stehen in der Hinweis-Liste; bei Mitteln „bei Bedarf“ erscheinen sie zusätzlich beim Eintragen.
 - **„Nicht zusammen mit …“:** Verweis auf ein anderes Mittel aus der eigenen Liste. Werden beide am selben Tag eingetragen, erscheint der Hinweis.
 - **„Abstand zu …“:** Verweis auf ein anderes Mittel mit Mindestabstand in Stunden (z. B. bei Mitteln, die sich gegenseitig die Aufnahme erschweren). Die App zeigt beim Eintragen, ab wann das andere Mittel wieder passt.
 
@@ -196,7 +197,17 @@ Zu jedem Mittel kann hinterlegt werden:
 3. Die Nutzerin spielt die Datei in der App ein; danach lassen sich die Hinweise in der App ansehen und ändern.
 Die Liste und die Hinweise liegen **nur auf dem Gerät**, nie im Repository (öffentlich). Die App kennzeichnet sie als „von Claude zusammengestellt, im Zweifel in der Apotheke nachfragen“ und erinnert daran, die Prüfung bei einem neuen Mittel zu wiederholen.
 
-Außerdem: Hinweis, wenn eine Packung zur Neige geht (Menge der Packung minus Einnahmen).
+Außerdem: Hinweis, wenn eine Packung zur Neige geht. Optional wird ein Bestand in Stück eingetragen; jede Einnahme zieht eins ab, ab 7 Stück erscheint „Packung geht zur Neige“.
+
+**Bedienung (Stand 0.9)**
+- **Heute-Karte:** alle festen Einnahmen des Tages, nach Uhrzeit sortiert, mit einem Tipp abhaken (ein zweiter Tipp nimmt es zurück). Wichtige Medikamente, die eine Stunde nach der geplanten Zeit noch offen sind, werden rot markiert. Sind alle erledigt, zeigt die Karte nur noch einen Haken.
+- **Im Modul:** dieselbe Tagesliste, darunter „Bei Bedarf“ (ein Tipp trägt die hinterlegte Dosis mit Uhrzeit ein, die Dosis lässt sich vorher ändern), die Hinweise, „Meine Mittel“ zum Anlegen und Bearbeiten und „Eigener Hinweis“.
+- Beim Abhaken prüft die App die Hinweise: Wurde ein Mittel, zu dem Abstand gehalten werden soll, vor kurzem genommen oder ist es in den nächsten Stunden geplant, erscheint ein Hinweis. Eingetragen wird trotzdem; die App verbietet nichts.
+
+**Daten** (`medikamente`, schemaVersion 1):
+`{ mittel: [{id, name, art: 'wichtig'|'supplement'|'bedarf', dosis, zeiten: ['09:00'], hinweis, bestand}], regeln: [{id, typ: 'abstand'|'nicht_zusammen', a, b, stunden, text, quelle: 'claude'|'eigen'}], einnahmen: [{id, mittel, t, tag, slot, dosis}], hinweiseStand }`
+
+**Hinweis-Datei** (von Claude erstellt, nur auf dem Gerät): `{ "orbit": "medikamente-hinweise", "version": 1, "stand": "JJJJ-MM-TT", "mittel": [...], "regeln": [...] }`. Beim Einspielen werden Mittel über den Namen zugeordnet (vorhandene behalten ihre Einnahmen, Zeiten und den Bestand und bekommen nur Hinweis, Art und Dosis aktualisiert; neue werden angelegt). Alle bisherigen Regeln mit Quelle „claude“ werden durch die neuen ersetzt, eigene Regeln bleiben.
 
 ### 7.5 Vorrat
 
