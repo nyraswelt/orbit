@@ -12,7 +12,7 @@ export const STUNDE = 36e5;
 export const OFFEN_ROT_NACH = 60 * 6e4;     // wichtige Mittel: eine Stunde nach der geplanten Zeit rot
 export const BESTAND_KNAPP = 7;
 
-export const leer = () => ({ mittel: [], regeln: [], einnahmen: [], hinweiseStand: null });
+export const leer = () => ({ mittel: [], regeln: [], einnahmen: [], hinweiseStand: null, vergessenGesehen: [] });
 export const neueId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 /** „09:00“ am Tag `tag` (JJJJ-MM-TT) als Zeitstempel. */
@@ -159,7 +159,7 @@ export function hinweiseEinspielen(d, datei) {
         id: neueId(), name: String(fm.name), art: ARTEN.some(a => a.k === fm.art) ? fm.art : 'supplement',
         dosis: fm.dosis || '', dosen: Array.isArray(fm.dosen) ? fm.dosen.map(String).slice(0, 6) : [],
         zeiten: zeitenLesen((fm.zeiten || []).join(',')), hinweis: fm.hinweis || '',
-        wochenendeFlexibel: !!fm.wochenendeFlexibel, einmalTaeglich: !!fm.einmalTaeglich,
+        wochenendeFlexibel: !!fm.wochenendeFlexibel, einmalTaeglich: !!fm.einmalTaeglich, angelegt: tagSchluessel(),
         bestand: typeof fm.bestand === 'number' ? fm.bestand : null
       };
       d.mittel.push(m);
@@ -177,4 +177,87 @@ export function hinweiseEinspielen(d, datei) {
   }
   d.hinweiseStand = datei.stand || tagSchluessel();
   return { neu, aktualisiert, regeln };
+}
+
+/* ---------- Einnahme-Kalender (Stand 0.14) ---------- */
+
+const tagVon = t => tagSchluessel(new Date(t));
+const tagPlus = (tag, n) => { const [j, m, d] = tag.split('-').map(Number); return tagVon(new Date(j, m - 1, d + n).getTime()); };
+
+/** Wichtige Mittel mit Uhrzeit, die an diesem Tag schon angelegt waren. */
+function wichtigeAm(d, tag) {
+  return d.mittel.filter(m => m.art === 'wichtig' && (m.zeiten || []).length && m.angelegt && m.angelegt <= tag);
+}
+
+/**
+ * Status eines Kalendertags für wichtige Medikamente:
+ * 'ok' (alles genommen) | 'teil' | 'vergessen' | 'offen' (heute, noch nicht alles) | null (nichts zu zählen).
+ */
+export function tagStatus(d, tag, heute = tagVon(Date.now())) {
+  if (tag > heute) return null;
+  const mittel = wichtigeAm(d, tag);
+  if (!mittel.length) return null;
+  let soll = 0, genommen = 0;
+  for (const m of mittel) {
+    for (const slot of m.zeiten) {
+      soll++;
+      if (d.einnahmen.some(e => e.mittel === m.id && e.tag === tag && e.slot === slot)) genommen++;
+    }
+  }
+  if (genommen === soll) return 'ok';
+  if (tag === heute) return 'offen';
+  return genommen === 0 ? 'vergessen' : 'teil';
+}
+
+/** Was an einem Tag fällig war und ob es genommen wurde (für die Tagesdetails). */
+export function tagDetails(d, tag) {
+  const raus = [];
+  for (const m of wichtigeAm(d, tag)) {
+    for (const slot of m.zeiten) {
+      const e = d.einnahmen.find(x => x.mittel === m.id && x.tag === tag && x.slot === slot) || null;
+      raus.push({ mittel: m, slot, einnahme: e });
+    }
+  }
+  return raus;
+}
+
+/** Zusammenfassung eines Monats: an wie vielen gezählten Tagen alles genommen wurde. */
+export function monatZusammenfassung(d, jahr, monat0, heute = tagVon(Date.now())) {
+  const tage = new Date(jahr, monat0 + 1, 0).getDate();
+  let gezaehlt = 0, ok = 0;
+  for (let i = 1; i <= tage; i++) {
+    const tag = tagVon(new Date(jahr, monat0, i).getTime());
+    const s = tagStatus(d, tag, heute);
+    if (!s || s === 'offen') continue;
+    gezaehlt++;
+    if (s === 'ok') ok++;
+  }
+  return { gezaehlt, ok };
+}
+
+/** Gestern offen gebliebene wichtige Einnahmen (für den Hinweis auf „Heute“). */
+export function gesternOffen(d, jetzt = Date.now()) {
+  const gestern = tagPlus(tagVon(jetzt), -1);
+  if ((d.vergessenGesehen || []).includes(gestern)) return { tag: gestern, offen: [] };
+  return { tag: gestern, offen: tagDetails(d, gestern).filter(x => !x.einnahme) };
+}
+
+/** Eine Einnahme für einen vergangenen Tag nachtragen (Uhrzeit 'HH:MM'). */
+export function nachtragen(d, mittelId, tag, slot, uhrzeit) {
+  const [h, min] = (uhrzeit || slot).split(':').map(Number);
+  const t = slotZeit(tag, `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`);
+  if (d.einnahmen.some(e => e.mittel === mittelId && e.tag === tag && e.slot === slot)) return null;
+  return einnehmen(d, mittelId, { t, slot });
+}
+
+/** Migration 1 → 2: jedes Mittel bekommt ein Anlegedatum (erste Einnahme, sonst heute). */
+export function migriere(daten, von = 1) {
+  if (!daten || von >= 2) return daten;
+  const heute = tagVon(Date.now());
+  const mittel = (daten.mittel || []).map(m => {
+    if (m.angelegt) return m;
+    const erste = (daten.einnahmen || []).filter(e => e.mittel === m.id).map(e => e.tag).sort()[0];
+    return { ...m, angelegt: erste || heute };
+  });
+  return { ...daten, mittel, vergessenGesehen: daten.vergessenGesehen || [] };
 }

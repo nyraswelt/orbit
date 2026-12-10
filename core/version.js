@@ -1,8 +1,9 @@
 // Version der App und kurze Änderungsliste für „Mehr → Über Orbit“.
 
-export const VERSION = '0.7.0';
+export const VERSION = '0.8.0';
 
 export const AENDERUNGEN = [
+  { version: '0.8.0', datum: '2026-12-10', text: 'Neu: Zeiterfassung (Kalender, Feiertage NRW, Monatsabschluss, Urlaub) und Finanzen (Haushaltsbuch, Budgets, Spartöpfe als Planetengläser, Schulden). Profil mit Begrüßung. Medikamente: Einnahme-Kalender und Hinweis bei Vergessenem. Tagebuch mit Papierkorb. Muskel-Ampel im Wochenplan. Polnisch langsamer und lauter über Medien. Nichts ragt mehr über den Kartenrand.' },
   { version: '0.7.0', datum: '2026-12-10', text: 'Neu: Cardio & Sport und Körper & Fortschritt. Tagebuch-Einträge öffnen sich in einer eigenen Ansicht mit dem Tages-Check des Tages. Periode: Binde und Slipeinlage als normale Einträge, „Tampon raus“, Füllgrad, Einträge ändern und löschen.' },
   { version: '0.6.1', datum: '2026-12-10', text: 'Neue geplante Kachel „Finanzen“ im Bereich Alltag.' },
   { version: '0.6.0', datum: '2026-12-10', text: 'Tagebuch als Karten mit Weltraum-Symbol, Mondphase, „Weiterlesen“ und ⋯-Menü; neues Kopierformat. Tages-Check: 7 Schlaf-Emojis, Energie 1–10, mehr Schlafstörungen und Sonstiges, Körperbereiche mit Unterbereichen und drei Stufen. Medikamente: „Alle genommen“ und Uhrzeit nachträglich ändern.' },

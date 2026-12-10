@@ -2,7 +2,8 @@
 // Kümmert sich um die vier Bereiche (Tabs), das Öffnen von Modulen und den Start.
 // Module selbst wissen nichts voneinander; sie stehen nur in modules/index.js.
 
-import { MODULE } from './modules/index.js';
+import { MODULE, KACHELN } from './modules/index.js';
+import { profilLaden, profilSpeichern, alterVon, gruss as grussText, BUNDESLAENDER } from './core/profil.js';
 import { icon, esc, STATUS_TEXT, tagSchluessel } from './core/ui.js';
 import * as speicher from './core/speicher.js';
 import { mondphase, mondBild } from './core/mond.js';
@@ -19,7 +20,7 @@ const UNTERTITEL = {
   fitness: 'Kraft, Cardio, Mobilität und Körper',
   mehr: 'Sicherung und Infos'
 };
-const SICHERUNG_ERINNERN_NACH_TAGEN = 14;
+const SICHERUNG_ERINNERN_NACH_TAGEN = 7;
 
 const $ = id => document.getElementById(id);
 
@@ -95,23 +96,29 @@ async function heuteKlick(e) {
 
 function bereichZeichnen(view, area) {
   const text = area === 'alltag' ? 'Alles, was den Tag organisiert.' : 'Training, Körper und Wohlbefinden.';
+  // Reihenfolge aus KACHELN (null = freie Stelle); Module, die dort fehlen, kommen ans Ende.
+  const geplant = KACHELN[area] || [];
+  const ids = [...geplant, ...MODULE.filter(m => m.area === area && !geplant.includes(m.id)).map(m => m.id)];
   view.innerHTML = `
     <div class="area ${area}"><p>${text}</p></div>
     <div class="grid ${area}">
-      ${MODULE.filter(m => m.area === area).map(m => `
+      ${ids.map(id => {
+        const m = id && MODULE.find(x => x.id === id && x.area === area);
+        if (!m) return id === null ? '<div class="tile leer" aria-hidden="true"></div>' : '';
+        return `
         <button class="tile" data-kachel="${m.id}">
           <span class="ic">${icon(m.icon)}</span>
           <b>${esc(m.title)}</b>
           <span class="d">${esc(m.beschreibung || '')}</span>
           <span class="st ${m.status}">${STATUS_TEXT[m.status] || ''}</span>
-        </button>`).join('')}
+        </button>`;
+      }).join('')}
     </div>`;
 }
 
 async function heuteZeichnen(view) {
   const jetzt = new Date();
-  const h = jetzt.getHours();
-  const gruss = h < 11 ? 'Guten Morgen' : h < 18 ? 'Hallo' : 'Guten Abend';
+  const gruss = grussText(await profilLaden(speicher), jetzt);
   const datum = jetzt.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
   const mond = mondphase(jetzt);
 
@@ -149,7 +156,7 @@ async function sicherungsHinweis() {
   if (!export_.module.length) return '';              // noch keine Daten, nichts zu sichern
   const tage = letzte ? (Date.now() - letzte) / 864e5 : Infinity;
   if (tage < SICHERUNG_ERINNERN_NACH_TAGEN) return '';
-  return `<div class="alert info" style="margin:0 0 12px">Deine letzte Sicherung ist ${letzte ? 'über zwei Wochen her' : 'noch nicht gemacht'}. <a href="#mehr">Jetzt sichern</a></div>`;
+  return `<div class="alert info" style="margin:0 0 12px">Deine letzte Sicherung ist ${letzte ? 'über eine Woche her' : 'noch nicht gemacht'}. Deine Daten liegen nur auf diesem Handy. <a href="#mehr">Jetzt sichern</a>: „Sicherung speichern“ → „In Dateien sichern“ → iCloud Drive.</div>`;
 }
 
 async function statistikHtml() {
@@ -169,7 +176,35 @@ async function statistikHtml() {
 async function mehrZeichnen(view) {
   const letzte = await speicher.metaLesen('letzteSicherung');
   const letzteText = letzte ? new Date(letzte).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) : 'noch nie';
+  const p = await profilLaden(speicher);
+  const alter = alterVon(p.geburt);
+  const tage = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
   view.innerHTML = `
+    <details class="card profil" ${p.name ? '' : 'open'}>
+      <summary><b>Profil</b> <span class="note-i">${esc(p.name || 'noch leer')}${alter != null ? ` · ${alter} Jahre` : ''}</span></summary>
+      <div class="ca-raster">
+        <label class="ca-feld ca-breit"><span>Name</span><input class="eingabe" data-profil="name" value="${esc(p.name)}" maxlength="30" autocomplete="given-name"></label>
+        <label class="ca-feld"><span>Geburtsdatum</span><input class="eingabe" type="date" data-profil="geburt" value="${esc(p.geburt || '')}"></label>
+        <label class="ca-feld"><span>Größe <small>cm</small></span><input class="eingabe" data-profil="groesse" inputmode="numeric" value="${p.groesse ?? ''}"></label>
+      </div>
+      <div class="lbl">Begrüßung auf „Heute“</div>
+      <div class="chips">
+        <button class="chip" data-profil-gruss="wechselnd" aria-pressed="${p.begruessung !== 'hey'}">Nach Tageszeit</button>
+        <button class="chip" data-profil-gruss="hey" aria-pressed="${p.begruessung === 'hey'}">Immer „Hey“</button>
+      </div>
+      <div class="lbl">Arbeitszeit</div>
+      <div class="ca-raster" style="margin-top:0">
+        <label class="ca-feld"><span>Soll pro Tag <small>Std.</small></span><input class="eingabe" data-profil="arbeit.soll" inputmode="decimal" value="${String(p.arbeit.soll).replace('.', ',')}"></label>
+        <label class="ca-feld"><span>Standard-Pause <small>Min.</small></span><input class="eingabe" data-profil="arbeit.pause" inputmode="numeric" value="${p.arbeit.pause}"></label>
+        <label class="ca-feld"><span>Üblich: Kommen</span><input class="eingabe" type="time" data-profil="arbeit.kommen" value="${esc(p.arbeit.kommen)}"></label>
+        <label class="ca-feld"><span>Üblich: Gehen</span><input class="eingabe" type="time" data-profil="arbeit.gehen" value="${esc(p.arbeit.gehen)}"></label>
+        <label class="ca-feld"><span>Urlaubstage pro Jahr</span><input class="eingabe" data-profil="arbeit.urlaub" inputmode="numeric" value="${p.arbeit.urlaub}"></label>
+        <label class="ca-feld"><span>Bundesland</span><select class="eingabe" data-profil="arbeit.bundesland">${BUNDESLAENDER.map(b => `<option value="${b.k}" ${b.k === p.arbeit.bundesland ? 'selected' : ''}>${b.t}</option>`).join('')}</select></label>
+      </div>
+      <div class="lbl">Arbeitstage</div>
+      <div class="chips">${tage.map((t, i) => `<button class="chip" data-profil-tag="${i + 1}" aria-pressed="${p.arbeit.tage.includes(i + 1)}">${t}</button>`).join('')}</div>
+      <p class="note">Alles bleibt nur auf diesem Handy. Körper nutzt die Größe für den BMI, Cardio das Alter für die Puls-Schätzung, die Zeiterfassung die Arbeitszeit.</p>
+    </details>
     <section class="card">
       <h2>Sicherung</h2>
       <p class="note" style="margin:0">Deine Daten liegen nur auf diesem Gerät. Speichere ab und zu eine Sicherung, zum Beispiel in der Dateien-App oder in einer Mail an dich selbst.</p>
@@ -181,11 +216,11 @@ async function mehrZeichnen(view) {
       <input class="datei" type="file" id="sicherungDatei" accept="application/json,.json">
       <div id="sicherungMeldung" role="status"></div>
     </section>
+    ${await statistikHtml()}
     <section class="card">
       <h2>Über Orbit <small>Version ${esc(VERSION)}</small></h2>
       <ul class="list">${AENDERUNGEN.map(a => `<li><span><b>${esc(a.version)}</b> · ${esc(a.text)}</span></li>`).join('')}</ul>
-    </section>
-    ${await statistikHtml()}`;
+    </section>`;
 }
 
 function meldung(text, art) {
@@ -245,8 +280,43 @@ document.addEventListener('click', e => {
   if (aktion.dataset.appAktion === 'wiederherstellen') $('sicherungDatei').click();
 });
 
-document.addEventListener('change', e => {
+/* Profil: Knöpfe (Begrüßung, Arbeitstage) und Felder speichern sofort. */
+document.addEventListener('click', async e => {
+  const g = e.target.closest('[data-profil-gruss]');
+  const t = e.target.closest('[data-profil-tag]');
+  if (!g && !t) return;
+  const p = await profilLaden(speicher);
+  if (g) p.begruessung = g.dataset.profilGruss;
+  if (t) {
+    const tag = Number(t.dataset.profilTag);
+    p.arbeit.tage = p.arbeit.tage.includes(tag) ? p.arbeit.tage.filter(x => x !== tag) : [...p.arbeit.tage, tag].sort();
+  }
+  await profilSpeichern(speicher, p);
+  const box = e.target.closest('.chips');
+  box.querySelectorAll('[aria-pressed]').forEach(b => {
+    b.setAttribute('aria-pressed', g ? (b.dataset.profilGruss === 'hey') === (p.begruessung === 'hey') : p.arbeit.tage.includes(Number(b.dataset.profilTag)));
+  });
+});
+
+document.addEventListener('change', async e => {
   if (e.target.id === 'sicherungDatei' && e.target.files[0]) wiederherstellen(e.target.files[0]);
+  const feld = e.target.dataset && e.target.dataset.profil;
+  if (!feld) return;
+  const p = await profilLaden(speicher);
+  const wert = e.target.value.trim();
+  const zahl = x => { const n = Number(String(x).replace(',', '.')); return Number.isFinite(n) && n > 0 ? n : null; };
+  if (feld === 'name') p.name = wert.slice(0, 30);
+  if (feld === 'geburt') p.geburt = wert || null;
+  if (feld === 'groesse') p.groesse = zahl(wert) ? Math.round(zahl(wert)) : null;
+  if (feld.startsWith('arbeit.')) {
+    const k = feld.slice(7);
+    if (k === 'soll') p.arbeit.soll = zahl(wert) || p.arbeit.soll;
+    else if (k === 'pause' || k === 'urlaub') p.arbeit[k] = Number.isFinite(Number(wert)) && wert !== '' ? Math.max(0, Math.round(Number(wert))) : p.arbeit[k];
+    else if (wert) p.arbeit[k] = wert;
+  }
+  await profilSpeichern(speicher, p);
+  const sum = e.target.closest('details.profil')?.querySelector('summary .note-i');
+  if (sum) { const a = alterVon(p.geburt); sum.textContent = `${p.name || 'noch leer'}${a != null ? ` · ${a} Jahre` : ''}`; }
 });
 
 $('back').addEventListener('click', () => {
@@ -258,9 +328,19 @@ window.addEventListener('hashchange', () => zeichnen());
 
 /* ---------- Start ---------- */
 
+/** Einmalig: Die Größe stand früher bei „Körper“; seit 0.14 steht sie im Profil. */
+async function groesseInsProfil() {
+  const k = await speicher.lesen('koerper', null);
+  const alt = k && k.einstellungen && k.einstellungen.groesse;
+  if (!alt) return;
+  const p = await profilLaden(speicher);
+  if (!p.groesse) { p.groesse = alt; await profilSpeichern(speicher, p); }
+}
+
 async function start() {
   try {
     await speicher.migrieren(MODULE);
+    await groesseInsProfil();
     speicher.dauerhaftAnfragen();
   } catch (e) {
     console.error('Speicher nicht verfügbar', e);

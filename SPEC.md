@@ -1,6 +1,6 @@
 # Orbit – Spezifikation
 
-Stand: 10.12.2026 · Version 0.13
+Stand: 10.12.2026 · Version 0.14
 
 Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
 
@@ -92,6 +92,8 @@ Eine zentrale Liste (`modules/index.js`) führt alle Module auf. Ein neues Modul
 
 ## 6. Bereich „Heute“
 
+**Begrüßung (Stand 0.14):** oben mit dem Namen aus dem Profil. Einstellbar: wechselnd nach Tageszeit („Guten Morgen“ bis 11 Uhr, „Hey“ bis 18 Uhr, „Guten Abend“ danach) oder immer „Hey“. Ohne Namen nur der Gruß.
+
 Zeigt auf einen Blick, mit Daten aus beiden Bereichen:
 
 - **Tages-Check** (Details und Regeln in 8.1), daraus eine Empfehlung fürs Training.
@@ -166,12 +168,43 @@ Das Modul ist für beliebige Sprachen gebaut. Jede Sprache ist ein eigener Kurs 
 
 **Einrichtungshilfe:** Anleitung, wie man die Tastatur der jeweiligen Sprache und die Diktierfunktion auf dem iPhone aktiviert.
 
+**Ton und Tempo (Stand 0.14):**
+- Vor dem Vorlesen meldet Orbit den Ton dem iPhone als Medienwiedergabe (Audio-Session „playback“, wo vorhanden), damit er auch im Lautlos-Modus zu hören ist. Reicht das nicht, bleibt als letzter Schritt ein kurzer unhörbarer Ton vor dem Vorlesen (noch nicht eingebaut).
+- Vor dem Vorlesen wird eine laufende Ausgabe nur abgebrochen, wenn wirklich etwas läuft, und der neue Satz startet einen Augenblick später. So wird er auf dem iPhone nicht verschluckt.
+- „Langsam“ spricht mit deutlich geringerem Tempo. „Sehr langsam“ liest Wort für Wort mit kurzen Pausen, damit es unabhängig davon wirkt, ob iOS das Tempo beachtet.
+- Gibt es keine polnische Stimme oder schlägt das Vorlesen fehl, erscheint der Hinweis „Kein Ton? Stummschalter aus und unter Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen eine polnische Stimme laden.“
+
 ### 7.2 Zeiterfassung
 
-- Ein- und Ausstempeln mit einem Tipp, laufende Uhr, Tagessumme, Liste der Einträge, nachträgliches Bearbeiten.
-- **Überstundenkonto:** Sollzeit pro Arbeitstag einstellbar (Gleitzeit). Die App zeigt den laufenden Saldo (Plus- oder Minusstunden), dazu Wochen- und Monatssummen. Startsaldo eintragbar.
-- **Urlaubskonto:** Jahresanspruch in Tagen, genommene und geplante Urlaubstage, Resturlaub. Halbe Tage möglich. Urlaubs- und Feiertage zählen nicht als Fehlzeit.
-- Optional: Krankheitstage erfassen, ebenfalls ohne Einfluss auf den Saldo.
+Stand 0.14. Vorbild ist das Programm eines Kollegen, angepasst ans Handy. Keine Stempeluhr.
+
+**Grundlagen aus dem Profil:** Sollzeit pro Tag (8 h), Arbeitstage (Mo–Fr), Standard-Pause (30 Min), übliche Zeiten für „Wie immer“ (Kommen 07:00, Gehen 16:05), Urlaubstage pro Jahr (20), Bundesland (NRW).
+
+**Feiertage** rechnet Orbit selbst aus (NRW: Neujahr, Karfreitag, Ostermontag, 1. Mai, Christi Himmelfahrt, Pfingstmontag, Fronleichnam, 3. Oktober, Allerheiligen, 1. und 2. Weihnachtstag). Ein Feiertag an einem Arbeitstag senkt das Soll.
+
+**Tagesarten**
+- **Arbeit:** Kommen, Gehen, Pause (vorbelegt, an jedem Tag änderbar). Ist = Gehen − Kommen − Pause.
+- **Urlaub:** zählt mit der Tagessollzeit ins Ist und zieht einen Urlaubstag ab. Keine halben Tage.
+- **Krank:** zählt mit der Tagessollzeit ins Ist.
+- **Bezahlte Freizeit** (Sondertage, z. B. Dezember und Karneval, wenn die Firma zu ist): zählt mit der Tagessollzeit ins Ist, kein Urlaubstag.
+- **Überstundenabbau:** Soll bleibt, Ist 0.
+
+**Ansicht**
+- Oben: Überstundenkonto (Stand nach dem letzten Monatsabschluss), Saldo im laufenden Monat (Ist − Soll bis heute), Urlaub übrig im Jahr.
+- Monat zum Blättern mit Soll bis heute, Ist und Saldo, dazu „Diese Woche“ als Balken.
+- Monatskalender (Mo–So) mit Farbe je Tagesart, Feiertagen und Stunden. Ein Tipp öffnet den Tag zum Eintragen oder Ändern.
+- **Mehrere Tage markieren:** Tage antippen, dann eine Tagesart wählen (z. B. 24.12.–03.01. bezahlte Freizeit). Wochenenden und Feiertage werden dabei übersprungen.
+- **Auf „Heute“:** an Arbeitstagen ohne Eintrag ein Knopf „Wie immer“ (trägt die üblichen Zeiten ein) und „Anpassen“. Mit Eintrag: Zeiten, Ist und Plus/Minus des Tages.
+
+**Monatsabschluss:** Das Überstundenkonto ändert sich nur hier. Orbit zeigt Ist und Soll des Monats; die Nutzerin trägt die ausgezahlten Stunden ein (vorbelegt mit dem Soll). Neues Konto = altes Konto + Ist − ausgezahlt. Beispiel: 20:00 + 165:00 − 168:00 = 17:00. Abschlüsse stehen in einer Liste; der letzte lässt sich rückgängig machen (mit Rückfrage).
+
+**Startwerte:** Überstundenkonto zu einem Stichtag und Resturlaub für das laufende Jahr, aus der Startdatei oder von Hand. Ob Resturlaub ins nächste Jahr übertragen wird, ist noch offen; bis dahin beginnt jedes Jahr mit dem vollen Anspruch.
+
+**Später:** Stundenzettel als PDF (vorerst im Programm des Kollegen).
+
+**Startdatei** (JSON, nur auf dem Gerät): `{ "orbit": "zeit", "version": 1, "start": {konto, stichtag, urlaubRest: {jahr, tage}}, "tage": { "JJJJ-MM-TT": {art, kommen, gehen, pause} } }`. Beim Einspielen werden die Tage aus der Datei übernommen, vorhandene Tage mit gleichem Datum überschrieben.
+
+Daten (`zeit`, schemaVersion 1): `{ start, tage, abschluesse: [{monat, ist, soll, ausgezahlt, vorher, nachher, t}] }` (Zeiten in Minuten).
 
 ### 7.3 Kalender
 
@@ -212,8 +245,11 @@ Außerdem: Hinweis, wenn eine Packung zur Neige geht. Optional wird ein Bestand 
 - **Im Modul:** dieselbe Tagesliste, darunter „Bei Bedarf“ (ein Tipp trägt die hinterlegte Dosis mit Uhrzeit ein, die Dosis lässt sich vorher ändern), die Hinweise, „Meine Mittel“ zum Anlegen und Bearbeiten und „Eigener Hinweis“.
 - Beim Abhaken prüft die App die Hinweise: Wurde ein Mittel, zu dem Abstand gehalten werden soll, vor kurzem genommen oder ist es in den nächsten Stunden geplant, erscheint ein Hinweis. Eingetragen wird trotzdem; die App verbietet nichts.
 
-**Daten** (`medikamente`, schemaVersion 1):
-`{ mittel: [{id, name, art: 'wichtig'|'supplement'|'bedarf', dosis, dosen: ['400 mg', '600 mg'], zeiten: ['09:00'], wochenendeFlexibel, einmalTaeglich, hinweis, bestand}], regeln: [{id, typ: 'abstand'|'nicht_zusammen', a, b, stunden, text, quelle: 'claude'|'eigen'}], einnahmen: [{id, mittel, t, tag, slot, dosis}], hinweiseStand }`
+**Einnahme-Kalender (Stand 0.14):** unten im Modul eine Monatsansicht zum Blättern, nur für wichtige Medikamente mit Uhrzeit. Pro Tag: lila ✓ alle genommen, orange teilweise, roter Punkt vergessen; leer vor dem Tag, an dem das Mittel angelegt wurde, und an zukünftigen Tagen; der heutige Tag zählt erst als vergessen, wenn er vorbei ist. Darunter „Dezember: 28 von 30 Tagen genommen“. Ein Tipp auf einen Tag zeigt, was wann genommen wurde; Fehlendes lässt sich mit Uhrzeit nachtragen.
+**Hinweis auf „Heute“:** Blieb gestern ein wichtiges Medikament offen, erscheint „Gestern ‹Name› nicht abgehakt“ mit „Doch genommen“ (trägt es zur geplanten Uhrzeit nach) und „Stimmt, vergessen“ (Hinweis schließen).
+
+**Daten** (`medikamente`, schemaVersion 2):
+`{ mittel: [{id, name, art: 'wichtig'|'supplement'|'bedarf', dosis, dosen: ['400 mg', '600 mg'], zeiten: ['09:00'], wochenendeFlexibel, einmalTaeglich, hinweis, bestand}], regeln: [{id, typ: 'abstand'|'nicht_zusammen', a, b, stunden, text, quelle: 'claude'|'eigen'}], einnahmen: [{id, mittel, t, tag, slot, dosis}], hinweiseStand, vergessenGesehen: ['JJJJ-MM-TT'] }`; jedes Mittel hat zusätzlich `angelegt` (Datum). Migration 1 → 2: `angelegt` = Tag der ersten Einnahme, sonst heute.
 
 **Hinweis-Datei** (von Claude erstellt, nur auf dem Gerät): `{ "orbit": "medikamente-hinweise", "version": 1, "stand": "JJJJ-MM-TT", "mittel": [...], "regeln": [...] }`. Beim Einspielen werden Mittel über den Namen zugeordnet. Vorhandene behalten ihre Einnahmen und den Bestand; alles, was in der Datei steht (Art, Dosis, Dosen, Zeiten, Wochenende, einmal täglich, Hinweis), wird übernommen. Neue werden angelegt. Alle bisherigen Regeln mit Quelle „claude“ werden durch die neuen ersetzt, eigene Regeln bleiben.
 
@@ -240,9 +276,24 @@ Fotos und PDFs, sortiert nach Bereichen (Auto, Wohnen, Arbeit …). Nur auf dem 
 
 TÜV, Versicherungen, Verträge, Kündigungsfristen, mit rechtzeitiger Vorwarnung auf „Heute“.
 
-### 7.10 Finanzen (Platzhalter)
+### 7.10 Finanzen
 
-Seit 0.12 als geplante Kachel im Bereich Alltag. Was genau hineinkommt, wird noch besprochen, z. B. Monatsbudget, Fixkosten, Ausgaben schnell eintragen, Sparziele. Beträge bleiben wie alle Daten nur auf dem Gerät.
+Stand 0.14. Angelehnt an die Budget-Tabelle, die die Nutzerin mit Claude führt. Eingetragen wird von Hand oder per JSON-Datei, die Claude aus Umsatz-Screenshots erstellt. Alles bleibt auf dem Gerät; eine Verbindung zur Bank gibt es nicht.
+
+**Kategorien:** Wohnen · Versicherungen · Abos · Gesundheit · Auto · Lebensmittel · Drogerie · Freizeit · Gastro · Sparen / Rücklagen · Schulden / Rückzahlungen · Sonstiges, dazu **Einkommen** und **Umbuchung** (zwischen eigenen Konten, zählt nicht als Ausgabe).
+
+**Teile**
+- **Einkommen pro Monat:** Gehalt in zwei Zahlungen (Pauschale, später der Rest) und sonstige Einnahmen.
+- **Fixkosten:** Name, Betrag, Buchungstag, Kategorie, optional „ab“ und „bis“ (gekündigte Abos fallen nach dem Enddatum von selbst aus der Summe).
+- **Budgets** pro Kategorie und Monat mit Balken: geplant und ausgegeben.
+- **Buchungen:** Datum, Betrag, Text, Kategorie, optional **„davon spontan“** (Betrag, z. B. Snacks im normalen Einkauf) und „Fixkosten“ (eine abgebuchte Fixkosten-Position, damit sie nicht doppelt zählt). Schnell eintragen, bearbeiten, löschen (mit Rückfrage).
+- **Monatsübersicht:** Einkommen − Fixkosten = frei verfügbar; davon variable Ausgaben; Rest. Ausgaben nach Kategorie, Summe der Spontankäufe.
+- **Spartöpfe und Sparziele** als leuchtende Planetengläser (SVG, acht Farben, angelehnt an die Bilder der Nutzerin): Stand, optional Ziel; das Glas füllt sich mit Sternennebel bis zum erreichten Anteil. Ohne Ziel bleibt die Füllung dekorativ. Ein Topf kann „tabu“ sein (z. B. ein Depot): wird angezeigt, zählt aber nicht in die Summe der Rücklagen.
+- **Schulden begleichen:** Restbetrag zu einem Stichmonat und monatliche Rate ab einem Monat; der Rest sinkt jeden Monat (ab dem Buchungstag) um die Rate, bis 0. Zeigt, wann es abbezahlt ist.
+
+**Datei** (JSON, nur auf dem Gerät, nie im Repository): `{ "orbit": "finanzen", "version": 1, "einkommen": [...], "fixkosten": [...], "budgets": {...}, "buchungen": [...], "toepfe": [...], "schulden": [...], "hinweise": ["…"] }`. Alle Teile sind freiwillig. `hinweise` sind Punkte, die die Nutzerin prüfen soll (z. B. geschätzte Beträge); sie erscheinen als Karte „Bitte prüfen“ und lassen sich abhaken. Fixkosten, Töpfe und Schulden werden über den Namen zugeordnet (vorhandene aktualisiert), Buchungen werden ergänzt; doppelte Buchungen (gleiches Datum, gleicher Betrag, gleicher Text) werden übersprungen.
+
+Daten (`finanzen`, schemaVersion 1): `{ einkommen: [{id, monat, art: 'pauschale'|'rest'|'sonstig', betrag, text}], fixkosten: [{id, name, betrag, tag, kategorie, ab, bis}], budgets: {kategorie: betrag}, buchungen: [{id, datum, betrag, text, kategorie, art: 'ausgabe'|'einnahme'|'umbuchung', spontan, fix}], toepfe: [{id, name, stand, ziel, glas, stichtag, notiz, tabu}], schulden: [{id, name, rest, stichmonat, rate, ab, tag}], hinweise: [{id, text}] }`
 
 ### 7.9 Lernen (zurückgestellt)
 
@@ -320,13 +371,13 @@ Optional, eingeklappt: **Minuten pro Herzfrequenzzone 1–5**, so wie die Apple 
 | Crosstrainer | optional Strecke (km) |
 | Rudergerät | optional Strecke (m) und/oder Pace pro 500 m, so wie das Gerät sie anzeigt |
 | Stairmaster | optional Stufen und/oder Stockwerke |
-| Schwimmen | Bahnen und Bahnlänge (m, wird gemerkt, voreingestellt 25 m) |
+| Schwimmen | Bahnen und Bahnlänge (m, die zuletzt benutzte wird vorbelegt, anfangs 25 m; keine eigene Einstellung) |
 | Badminton | nur die allgemeinen Felder |
 | eigene Sportarten | nur die allgemeinen Felder; die Nutzerin legt sie selbst an |
 
 **Berechnet, nicht getippt:** Pace in min/km (Spazieren), km/h (Fahrrad), Gesamtstrecke und Pace pro 100 m (Schwimmen). Beim Rudern ergänzt Orbit aus Dauer und einem der beiden Werte den anderen (Strecke ↔ Pace pro 500 m).
 
-**Wochenzusammenfassung** (Montag bis Sonntag): Einheiten, Minuten, Strecke, Ø-Anstrengung und Minuten je Herzfrequenzzone. Wurden die Zonen von der Watch übertragen, zählen diese. Sonst ordnet Orbit jede Einheit über ihren Ø-Puls grob einer Zone zu (Zonen in Prozent des Maximalpulses: 50–60, 60–70, 70–80, 80–90, 90–100); dafür wird in den Einstellungen der Maximalpuls eingetragen. Ohne Maximalpuls keine Schätzung. Geschätzte Zonen werden als Schätzung beschriftet. Dazu die Minuten der letzten Wochen zum Vergleich, ohne Ziel und ohne Druck.
+**Wochenzusammenfassung** (Montag bis Sonntag): Einheiten, Minuten, Strecke, Ø-Anstrengung und Minuten je Herzfrequenzzone. Wurden die Zonen von der Watch übertragen, zählen diese. Sonst ordnet Orbit jede Einheit über ihren Ø-Puls grob einer Zone zu (Zonen in Prozent des Maximalpulses: 50–60, 60–70, 70–80, 80–90, 90–100); dafür nutzt Orbit den eingetragenen Maximalpuls oder, solange keiner eingetragen ist, eine grobe Schätzung aus dem Alter im Profil (220 − Alter, als „geschätzt“ gekennzeichnet). Ohne beides keine Schätzung. Geschätzte Zonen werden als Schätzung beschriftet. Dazu die Minuten der letzten Wochen zum Vergleich, ohne Ziel und ohne Druck.
 
 **Fitness-Trend:** Beim Spazieren (draußen und Laufband) zeigt Orbit Pace und Ø-Puls der letzten Einheiten nebeneinander. Sinkt der Puls bei ähnlichem Tempo, wird die Ausdauer besser.
 
@@ -338,13 +389,13 @@ Daten (`cardio`, schemaVersion 1): `{ einheiten: [{id, sport, t, dauer, anstreng
 
 Dehnübungen passend zu den zuletzt trainierten Muskeln. Achtet darauf, dass über die Woche keine Muskelgruppe fehlt.
 
-### 8.5 Wochenplan
+### 8.5 Wochenplan (mit Muskel-Ampel)
 
 Verteilt Kraft, Cardio, Mobilität und Ruhetage auf die Woche. Berücksichtigt Termine und Tages-Check. Schwimmen und Krafttraining wechseln sich ab.
 
-### 8.6 Muskel-Ampel
+**Muskel-Ampel** (seit 0.14 Teil des Wochenplans, keine eigene Kachel): zählt die Sätze pro Muskelgruppe in der laufenden Woche gegen einen Zielwert, aus Krafttraining, Mobilität und Cardio. Grün ab 80 %, Gelb ab 50 %, sonst Rot. Zeigt schon beim Zusammenstellen eines Plans, was zu kurz kommt oder zu viel ist.
 
-Zählt die Sätze pro Muskelgruppe in der laufenden Woche gegen einen Zielwert. Grün ab 80 %, Gelb ab 50 %, sonst Rot. Zeigt schon beim Zusammenstellen eines Plans, was zu kurz kommt oder zu viel ist.
+### 8.6 (entfällt, siehe 8.5)
 
 ### 8.7 Periode
 
@@ -388,8 +439,8 @@ Migration 1 → 2: Die Binden-Angabe, die bisher am folgenden Wechsel stand, wan
 Stand 0.13.
 
 **Erfassen** (alles freiwillig, jede Messung mit Datum und Uhrzeit, vorbelegt mit jetzt):
-- **Waage:** Gewicht (kg), Wasser (%), Fett (%), Muskeln (%), BMI. Ist der BMI leer und die Größe in den Einstellungen eingetragen, rechnet Orbit ihn aus (als „berechnet“ gekennzeichnet).
-- **Umfänge** (cm), jeweils mit kurzem Hinweis, wo gemessen wird (meist an der dicksten Stelle, Taille an der schmalsten): Hals · Oberarm links · Oberarm rechts · Brust (im normalen BH) · Unterbrust · Taille · Bauch (Höhe Bauchnabel) · Hüfte · Po · Oberschenkel links · Oberschenkel rechts · Wade links · Wade rechts.
+- **Waage:** Gewicht (kg), Wasser (%), Fett (%), Muskeln (%), BMI. Ist der BMI leer und die Größe im Profil eingetragen, rechnet Orbit ihn aus (als „berechnet“ gekennzeichnet).
+- **Umfänge** (cm), paarweise angeordnet, jeweils mit kurzem Hinweis, wo gemessen wird (meist an der dicksten Stelle, Taille an der schmalsten): Oberarm links · Oberarm rechts · Brust (im normalen BH) · Unterbrust · Taille · Bauch (Höhe Bauchnabel) · Hüfte · Po · Oberschenkel links · Oberschenkel rechts · Wade links · Wade rechts. (Hals seit 0.14 nicht mehr abgefragt; vorhandene Werte bleiben gespeichert.)
 - **Umstände** (Mehrfachauswahl): Salzig gegessen · Viele Kohlenhydrate gestern · Spät oder viel gegessen · Wenig getrunken · Kein Toilettengang · Nur Pipi · Hartes Training gestern · Schlecht geschlafen · Andere Uhrzeit als sonst · Periode (wird automatisch vorausgewählt, wenn gerade eine Periode läuft).
 - **Foto** optional (bleibt nur auf dem Gerät, wird verkleinert gespeichert; macht die Sicherungsdatei größer).
 
@@ -403,7 +454,7 @@ Stand 0.13.
 - Messungen lassen sich bearbeiten und löschen (mit Rückfrage).
 - Kein Kalorienzähler.
 
-Daten (`koerper`, schemaVersion 1): `{ einstellungen: {groesse, zahlenAus}, zeitraeume: [{id, start, ziele: {gewicht, fett, muskeln}}], aktiv, messungen: [{id, t, zeitraum, waage: {gewicht, wasser, fett, muskeln, bmi}, umfaenge: {…}, umstaende: [], foto}] }`
+Daten (`koerper`, schemaVersion 1): `{ einstellungen: {zahlenAus}, zeitraeume: [{id, start, ziele: {gewicht, fett, muskeln}}], aktiv, messungen: [{id, t, zeitraum, waage: {gewicht, wasser, fett, muskeln, bmi}, umfaenge: {…}, umstaende: [], foto}] }`
 
 ### 8.9 Mondphase
 
@@ -425,16 +476,31 @@ Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „
 
 **Eintrag öffnen (Stand 0.13):**
 - Ein Tipp auf eine Eintragskarte oder auf „Weiterlesen“ öffnet den Eintrag in einer eigenen Ansicht über der Liste (Schließen oben links).
-- Oben rechts ein Stift zum Bearbeiten und „⋯“ mit „Löschen“ (mit Rückfrage). Darunter Symbol, Datum, Mondphase und der vollständige Text, dann der Schalter „Tages-Check mitkopieren“ und der Knopf „Kopieren“.
-- Ganz unten der Tages-Check dieses Tages, nur zum Anschauen (keine Änderung möglich). Gibt es keinen, steht das dort.
+- Oben rechts ein Stift zum Bearbeiten und daneben ein Mülleimer zum Löschen (mit Rückfrage; seit 0.14, vorher „⋯“). Darunter Symbol, Datum, Mondphase und der vollständige Text, dann der Schalter „Tages-Check mitkopieren“ und der Knopf „Kopieren“.
+- Ganz unten der Tages-Check dieses Tages, nur zum Anschauen (keine Änderung möglich). Lange Angaben brechen um. Gibt es keinen, steht das dort.
+- **Papierkorb** ganz unten in der Liste: Gelöschte Einträge landen zuerst dort, lassen sich wiederherstellen oder endgültig löschen und verschwinden nach 30 Tagen von selbst.
 - Das „⋯“ an den Karten in der Liste entfällt; die Liste zeigt weiter die Drei-Zeilen-Vorschau.
 
 ## 9. Bereich „Mehr“
 
-- **Sicherung:** alle Daten als Datei exportieren und wieder importieren. Erinnerung, wenn die letzte Sicherung länger als zwei Wochen her ist.
-- **Einstellungen:** Körperzahlen ein/aus, Studio- und Geräteprofile, Tampon-Marke, Lautschrift ein/aus, Sollarbeitszeit und Urlaubsanspruch.
-- **Aussehen:** Die App hat ein festes Hintergrundbild, das als Datei im Repository liegt (`img/hintergrund.webp`, optional eine dunkle Variante `img/hintergrund-dunkel.webp`). Karten und Kacheln sind deutlich durchscheinend, damit der Hintergrund gut zu erkennen ist; ein leichter Weichzeichner hält den Text lesbar. Hell, dunkel oder automatisch. Farben: Blau für den Bereich Alltag, Lila (#7c3fd6, in hellem und dunklem Modus gleich) für den Bereich Fitness. App-Symbol: Planet mit Ring (`icons/`). Alle Bilder im Repository sind öffentlich, daher keine persönlichen Fotos.
-- **Über Orbit:** Version, Änderungsliste und eine kleine Code-Statistik (Dateien und Zeilen nach Art). Die Statistik erzeugt `tools/statistik.mjs` bei jeder Änderung und legt sie in `core/statistik.json` ab.
+Reihenfolge (Stand 0.14): Profil, Sicherung, „So viel steckt in Orbit“, „Über Orbit“.
+
+- **Profil:** Name, Geburtsdatum (daraus das Alter), Größe, Begrüßung (wechselnd oder immer „Hey“), Arbeitszeit (Sollstunden pro Tag, Arbeitstage, Standard-Pause, übliche Zeiten Kommen/Gehen, Urlaubstage, Bundesland). Alles nur auf dem Gerät. Andere Module lesen daraus: Körper die Größe für den BMI, Cardio das Alter für die Maximalpuls-Schätzung, Zeiterfassung die Arbeitszeit. Daten unter `profil`.
+- **Sicherung:** alle Daten als Datei exportieren und wieder importieren. Erinnerung auf „Heute“, wenn die letzte Sicherung länger als **7 Tage** her ist, mit kurzer Erklärung („Teilen → In Dateien sichern → iCloud Drive“).
+- **Einstellungen:** Körperzahlen ein/aus, Studio- und Geräteprofile, Tampon-Marke, Lautschrift ein/aus.
+- **Aussehen:** Die App hat ein festes Hintergrundbild, das als Datei im Repository liegt (`img/hintergrund.webp`, optional eine dunkle Variante `img/hintergrund-dunkel.webp`). Karten und Kacheln sind deutlich durchscheinend, damit der Hintergrund gut zu erkennen ist; ein leichter Weichzeichner hält den Text lesbar. Hell, dunkel oder automatisch. Farben: Blau für den Bereich Alltag, Lila (#7c3fd6, in hellem und dunklem Modus gleich) für den Bereich Fitness. App-Symbol: Planet mit Ring (`icons/`). Alle Bilder im Repository sind öffentlich, daher keine persönlichen Fotos. Kein Text und kein Eingabefeld ragt über den Rand seiner Karte.
+- **So viel steckt in Orbit:** kleine Code-Statistik (Dateien und Zeilen nach Art). Erzeugt von `tools/statistik.mjs` bei jeder Änderung, abgelegt in `core/statistik.json`.
+- **Über Orbit:** Version und Änderungsliste.
+
+**Reihenfolge der Kacheln** (je zwei nebeneinander; „frei“ = Lücke für Späteres):
+
+| Alltag | | Fitness | |
+|---|---|---|---|
+| Kalender | Zeiterfassung | Tages-Check | Wochenplan |
+| Finanzen | Sprachen | Krafttraining | Cardio & Sport |
+| Medikamente | frei | Mobilität | Körper & Fortschritt |
+| Einkaufsliste | Vorrat | Periode | Tagebuch |
+| Fristen | Dokumente | | |
 
 ## 10. Reihenfolge des Baus
 

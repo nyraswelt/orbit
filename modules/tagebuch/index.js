@@ -1,26 +1,30 @@
 // Modul „Tagebuch“ – siehe SPEC.md, Abschnitt 8.10 (Stand 0.11).
 
 import { esc, icon, tagSchluessel } from '../../core/ui.js';
+
+const PAPIERKORB_TAGE = 30;
 import { mondphase, mondBild } from '../../core/mond.js';
 import { kopierZeilen } from '../tagescheck/logik.js';
 import { symbolSvg, zufallsSymbol } from './symbole.js';
 
 const ID = 'tagebuch';
 const SCHEMA = 2;
-const leer = () => ({ eintraege: [], entwurf: '', mitCheck: true });
+const leer = () => ({ eintraege: [], entwurf: '', mitCheck: true, papierkorb: [] });
 const neueId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
 let bearbeite = null;      // id des Eintrags, der gerade bearbeitet wird
 let loeschFrage = null;    // id des Eintrags mit „Wirklich löschen?“
 let offen = null;          // id des Eintrags, der gerade in der eigenen Ansicht geöffnet ist
-let menue = false;         // „⋯“-Menü in der geöffneten Ansicht offen?
 let kopiert = null;        // 'ok' | 'fehler' | null – kurze Rückmeldung nach dem Kopieren
 let suche = '';
 let entwurfUhr = null;
 
 async function laden(speicher) {
   const d = await speicher.lesen(ID, null);
-  return d ? { ...leer(), ...d } : leer();
+  const x = d ? { ...leer(), ...d } : leer();
+  // Papierkorb: nach 30 Tagen endgültig weg (wird beim nächsten Speichern übernommen).
+  x.papierkorb = (x.papierkorb || []).filter(e => Date.now() - e.geloescht < PAPIERKORB_TAGE * 864e5);
+  return x;
 }
 
 const datumLang = t => new Date(t).toLocaleString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -83,14 +87,14 @@ function ansichtHtml(e, d, check) {
     <div class="tb-ansicht-kopf">
       <button class="tb-rund" data-aktion="schliessen" aria-label="Schließen">✕</button>
       <span class="tb-ansicht-titel">Tagebuch</span>
-      <button class="tb-rund" data-bearbeiten="${e.id}" aria-label="Bearbeiten">✎</button>
-      <button class="tb-rund" data-aktion="menue" aria-label="Weitere Aktionen" aria-expanded="${menue}">⋯</button>
-      ${menue ? `<div class="tb-menue" role="menu">
-        ${loeschFrage === e.id
-          ? `<button role="menuitem" class="gefahr" data-loeschen="${e.id}" data-sicher="1">Wirklich löschen?</button>`
-          : `<button role="menuitem" data-loeschen="${e.id}">Löschen</button>`}
-      </div>` : ''}
+      <button class="tb-rund" data-bearbeiten="${e.id}" aria-label="Bearbeiten">${icon('stift')}</button>
+      <button class="tb-rund" data-loeschen="${e.id}" aria-label="Löschen">${icon('trash')}</button>
     </div>
+    ${loeschFrage === e.id ? `<div class="tb-frage" role="alertdialog" aria-label="Löschen bestätigen">
+      <span>Eintrag in den Papierkorb legen? Dort kannst du ihn ${PAPIERKORB_TAGE} Tage lang wiederherstellen.</span>
+      <div class="btns"><button class="btn" data-aktion="nicht-loeschen">Abbrechen</button>
+      <button class="btn gefahr-btn" data-loeschen="${e.id}" data-sicher="1">Löschen</button></div>
+    </div>` : ''}
     <div class="tb-ansicht-inhalt">
       <article class="tb-karte tb-gross">
         <div class="tb-kopfzeile">${kopfzeile(e)}</div>
@@ -102,6 +106,25 @@ function ansichtHtml(e, d, check) {
       ${checkHtml(e, check)}
     </div>
   </div>`;
+}
+
+function papierkorbHtml(d) {
+  if (!d.papierkorb.length) return '';
+  const liste = [...d.papierkorb].sort((a, b) => b.geloescht - a.geloescht);
+  return `<details class="card tb-papierkorb" data-auf="papierkorb">
+    <summary><b>Papierkorb</b> <span class="note-i">(${liste.length})</span></summary>
+    <ul class="list">${liste.map(e => {
+      const weg = new Date(e.geloescht + PAPIERKORB_TAGE * 864e5).toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+      return `<li class="tb-pk">
+        <span>${esc(datumKurz(e.t))}<small class="pe-details">${esc(e.text.slice(0, 80))}${e.text.length > 80 ? ' …' : ''}</small><small class="pe-details">endgültig weg am ${weg}</small></span>
+        <span class="tb-pk-knoepfe"><button class="mini" data-wiederherstellen="${e.id}">${icon('zurueck')} Zurück</button>
+        ${loeschFrage === 'pk:' + e.id
+          ? `<button class="mini gefahr-btn" data-endgueltig="${e.id}" data-sicher="1">Wirklich?</button>`
+          : `<button class="mini" data-endgueltig="${e.id}">Endgültig</button>`}</span>
+      </li>`;
+    }).join('')}</ul>
+    <p class="note">Gelöschte Einträge bleiben ${PAPIERKORB_TAGE} Tage hier und verschwinden dann von selbst.</p>
+  </details>`;
 }
 
 function listeHtml(d) {
@@ -158,7 +181,8 @@ async function zeichnen(container, ctx) {
       <h2>Meine Einträge</h2><span class="tb-zahl">${d.eintraege.length}</span>
     </div>
     ${d.eintraege.length > 2 ? `<input class="eingabe tb-suche" id="tbSuche" type="search" placeholder="Suchen …" value="${esc(suche)}">` : ''}
-    <div id="tbListe"></div>`;
+    <div id="tbListe"></div>
+    <div id="tbPapierkorb">${papierkorbHtml(d)}</div>`;
   listeNeu(container, d);
   await ansichtNeu(container, ctx);
 }
@@ -179,30 +203,45 @@ export default {
   },
 
   async render(container, ctx) {
-    bearbeite = null; loeschFrage = null; menue = false; kopiert = null; offen = null; suche = '';
+    bearbeite = null; loeschFrage = null; kopiert = null; offen = null; suche = '';
     document.body.classList.remove('ohne-scroll');
     const speichern = d => ctx.speicher.schreiben(ID, d, SCHEMA);
 
     container.onclick = async e => {
-      const el = e.target.closest('[data-aktion],[data-kopieren],[data-bearbeiten],[data-loeschen],[data-oeffnen]');
-      if (!el) {
-        if (menue && !e.target.closest('.tb-menue')) { menue = false; loeschFrage = null; await ansichtNeu(container, ctx); }
-        return;
-      }
+      const el = e.target.closest('[data-aktion],[data-kopieren],[data-bearbeiten],[data-loeschen],[data-oeffnen],[data-wiederherstellen],[data-endgueltig]');
+      if (!el) return;
       const d = await laden(ctx.speicher);
       if (el.dataset.oeffnen) {
-        offen = el.dataset.oeffnen; menue = false; loeschFrage = null; kopiert = null;
+        offen = el.dataset.oeffnen; loeschFrage = null; kopiert = null;
         await ansichtNeu(container, ctx);
         return;
       }
       if (el.dataset.aktion === 'schliessen') {
-        offen = null; menue = false; loeschFrage = null; kopiert = null;
+        offen = null; loeschFrage = null; kopiert = null;
         await ansichtNeu(container, ctx);
         return;
       }
-      if (el.dataset.aktion === 'menue') {
-        menue = !menue; loeschFrage = null;
+      if (el.dataset.aktion === 'nicht-loeschen') {
+        loeschFrage = null;
         await ansichtNeu(container, ctx);
+        return;
+      }
+      if (el.dataset.wiederherstellen) {
+        const x = d.papierkorb.find(y => y.id === el.dataset.wiederherstellen);
+        if (!x) return;
+        const { geloescht, ...eintrag } = x;
+        d.papierkorb = d.papierkorb.filter(y => y.id !== x.id);
+        d.eintraege.push(eintrag);
+        loeschFrage = null;
+        await speichern(d); await zeichnen(container, ctx);
+        return;
+      }
+      if (el.dataset.endgueltig) {
+        if (!el.dataset.sicher) { loeschFrage = 'pk:' + el.dataset.endgueltig; container.querySelector('#tbPapierkorb').innerHTML = papierkorbHtml(d); container.querySelector('.tb-papierkorb').open = true; return; }
+        d.papierkorb = d.papierkorb.filter(y => y.id !== el.dataset.endgueltig);
+        loeschFrage = null;
+        await speichern(d); await zeichnen(container, ctx);
+        container.querySelector('.tb-papierkorb')?.setAttribute('open', '');
         return;
       }
       if (el.dataset.kopieren) {
@@ -233,15 +272,17 @@ export default {
       } else if (el.dataset.aktion === 'abbrechen') {
         bearbeite = null;
       } else if (el.dataset.bearbeiten) {
-        bearbeite = el.dataset.bearbeiten; loeschFrage = null; menue = false; offen = null;
+        bearbeite = el.dataset.bearbeiten; loeschFrage = null; offen = null;
         document.body.classList.remove('ohne-scroll');
         await zeichnen(container, ctx);
         window.scrollTo(0, 0);
         return;
       } else if (el.dataset.loeschen) {
         if (!el.dataset.sicher) { loeschFrage = el.dataset.loeschen; await ansichtNeu(container, ctx); return; }
+        const weg = d.eintraege.find(x => x.id === el.dataset.loeschen);
         d.eintraege = d.eintraege.filter(x => x.id !== el.dataset.loeschen);
-        loeschFrage = null; menue = false; offen = null;
+        if (weg) d.papierkorb.push({ ...weg, geloescht: Date.now() });
+        loeschFrage = null; offen = null;
       }
       await speichern(d);
       await zeichnen(container, ctx);
