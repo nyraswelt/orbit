@@ -1,0 +1,421 @@
+{
+ "id": "a1-unterwegs-orientierung",
+ "lektionen": [
+  {
+   "intro": "Mit „Przepraszam, gdzie jest …?“ fragst du nach allem. „Jak dojść do …?“ heißt „Wie komme ich zu Fuß zu …?“.",
+   "karten": [
+    {
+     "pl": "Przepraszam, gdzie jest …?",
+     "lt": "psche-PRA-scham, gdsch'e jeßt",
+     "ipa": "[pʂɛˈpraʂam ɡd͡ʑɛ jɛst]",
+     "de": "Entschuldigung, wo ist …?"
+    },
+    {
+     "pl": "Gdzie jest dworzec?",
+     "lt": "gdsch'e jeßt DWO-shez",
+     "ipa": "[ɡd͡ʑɛ jɛst ˈdvɔʐɛt͡s]",
+     "de": "Wo ist der Bahnhof?"
+    },
+    {
+     "pl": "Gdzie jest przystanek autobusowy?",
+     "lt": "gdsch'e jeßt pschy-STA-nek au-to-bu-SO-wy",
+     "ipa": "[ɡd͡ʑɛ jɛst pʂɨˈstanɛk awtɔbuˈsɔvɨ]",
+     "de": "Wo ist die Bushaltestelle?"
+    },
+    {
+     "pl": "Gdzie jest toaleta?",
+     "lt": "gdsch'e jeßt to-a-LE-ta",
+     "ipa": "[ɡd͡ʑɛ jɛst tɔaˈlɛta]",
+     "de": "Wo ist die Toilette?"
+    },
+    {
+     "pl": "Gdzie jest stare miasto?",
+     "lt": "gdsch'e jeßt STA-re MJAß-to",
+     "ipa": "[ɡd͡ʑɛ jɛst ˈstarɛ ˈmjastɔ]",
+     "de": "Wo ist die Altstadt?"
+    },
+    {
+     "pl": "Jak dojść do …?",
+     "lt": "jak DOJSCH'TSCH' do",
+     "ipa": "[jak ˈdɔjɕt͡ɕ dɔ]",
+     "de": "Wie komme ich (zu Fuß) zu …?"
+    },
+    {
+     "pl": "Czy to daleko?",
+     "lt": "tschy to da-LE-ko",
+     "ipa": "[t͡ʂɨ tɔ daˈlɛkɔ]",
+     "de": "Ist das weit?"
+    },
+    {
+     "pl": "blisko",
+     "lt": "BLIß-ko",
+     "ipa": "[ˈbliskɔ]",
+     "de": "nah"
+    },
+    {
+     "pl": "daleko",
+     "lt": "da-LE-ko",
+     "ipa": "[daˈlɛkɔ]",
+     "de": "weit"
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Przepraszam, gdzie jest stare miasto?",
+     "lt": "psche-PRA-scham, gdsch'e jeßt STA-re MJAß-to",
+     "de": "Entschuldigung, wo ist die Altstadt?"
+    },
+    {
+     "wer": "A",
+     "pl": "Prosto i w lewo.",
+     "lt": "PROß-to i w LE-wo",
+     "de": "Geradeaus und links."
+    },
+    {
+     "wer": "du",
+     "pl": "Czy to daleko?",
+     "lt": "tschy to da-LE-ko",
+     "de": "Ist das weit?"
+    },
+    {
+     "wer": "A",
+     "pl": "Nie, blisko. Pięć minut.",
+     "lt": "nje, BLIß-ko. pjentsch' MI-nut",
+     "de": "Nein, nah. Fünf Minuten."
+    }
+   ]
+  },
+  {
+   "intro": "Diese Richtungswörter hörst du bei jeder Wegbeschreibung. Achte auf „w prawo“: Das w klingt hier wie f.",
+   "karten": [
+    {
+     "pl": "prosto",
+     "lt": "PROß-to",
+     "ipa": "[ˈprɔstɔ]",
+     "de": "geradeaus"
+    },
+    {
+     "pl": "w lewo",
+     "lt": "w LE-wo",
+     "ipa": "[v ˈlɛvɔ]",
+     "de": "nach links"
+    },
+    {
+     "pl": "w prawo",
+     "lt": "f PRA-wo",
+     "ipa": "[f ˈpravɔ]",
+     "de": "nach rechts",
+     "hinweis": "w vor p klingt wie f."
+    },
+    {
+     "pl": "obok",
+     "lt": "O-bok",
+     "ipa": "[ˈɔbɔk]",
+     "de": "neben"
+    },
+    {
+     "pl": "naprzeciwko",
+     "lt": "na-psche-TSCH'IF-ko",
+     "ipa": "[napʂɛˈt͡ɕifkɔ]",
+     "de": "gegenüber"
+    },
+    {
+     "pl": "na rogu",
+     "lt": "na RO-gu",
+     "ipa": "[na ˈrɔɡu]",
+     "de": "an der Ecke"
+    },
+    {
+     "pl": "do końca ulicy",
+     "lt": "do KONJ-za u-LI-zy",
+     "ipa": "[dɔ ˈkɔɲt͡sa uˈlit͡sɨ]",
+     "de": "bis zum Ende der Straße"
+    },
+    {
+     "pl": "Proszę iść prosto.",
+     "lt": "PRO-sche isch'tsch' PROß-to",
+     "ipa": "[ˈprɔʂɛ iɕt͡ɕ ˈprɔstɔ]",
+     "de": "Gehen Sie geradeaus."
+    },
+    {
+     "pl": "Potem w prawo.",
+     "lt": "PO-tem f PRA-wo",
+     "ipa": "[ˈpɔtɛm f ˈpravɔ]",
+     "de": "Dann rechts."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Przepraszam, jak dojść do dworca?",
+     "lt": "psche-PRA-scham, jak DOJSCH'TSCH' do DWOR-za",
+     "de": "Entschuldigung, wie komme ich zum Bahnhof?"
+    },
+    {
+     "wer": "A",
+     "pl": "Proszę iść prosto do końca ulicy, potem w prawo.",
+     "lt": "PRO-sche isch'tsch' PROß-to do KONJ-za u-LI-zy, PO-tem f PRA-wo",
+     "de": "Gehen Sie geradeaus bis zum Ende der Straße, dann rechts."
+    },
+    {
+     "wer": "du",
+     "pl": "Prosto, potem w prawo. Dziękuję!",
+     "lt": "PROß-to, PO-tem f PRA-wo. dsch'en-KU-je",
+     "de": "Geradeaus, dann rechts. Danke!"
+    }
+   ]
+  },
+  {
+   "intro": "Fahrkarten kaufst du am Schalter, am Automaten oder per App. Im Bus und in der Straßenbahn musst du das Ticket oft gleich beim Einsteigen entwerten.",
+   "karten": [
+    {
+     "pl": "bilet",
+     "lt": "BI-let",
+     "ipa": "[ˈbilɛt]",
+     "de": "Fahrkarte, Ticket"
+    },
+    {
+     "pl": "Poproszę bilet do Krakowa.",
+     "lt": "po-PRO-sche BI-let do kra-KO-wa",
+     "ipa": "[pɔˈprɔʂɛ ˈbilɛt dɔ kraˈkɔva]",
+     "de": "Eine Fahrkarte nach Krakau, bitte.",
+     "hinweis": "Nach „do“ ändert sich der Ortsname: Kraków → do Krakowa."
+    },
+    {
+     "pl": "w jedną stronę",
+     "lt": "w JED-nong STRO-ne",
+     "ipa": "[v ˈjɛdnɔ̃ ˈstrɔnɛ]",
+     "de": "einfache Fahrt"
+    },
+    {
+     "pl": "tam i z powrotem",
+     "lt": "tam i ß po-WRO-tem",
+     "ipa": "[tam i s pɔˈvrɔtɛm]",
+     "de": "hin und zurück"
+    },
+    {
+     "pl": "normalny",
+     "lt": "nor-MAL-ny",
+     "ipa": "[nɔrˈmalnɨ]",
+     "de": "normal (voller Preis)"
+    },
+    {
+     "pl": "autobus",
+     "lt": "au-TO-buß",
+     "ipa": "[awˈtɔbus]",
+     "de": "Bus"
+    },
+    {
+     "pl": "tramwaj",
+     "lt": "TRAM-waj",
+     "ipa": "[ˈtramvaj]",
+     "de": "Straßenbahn"
+    },
+    {
+     "pl": "pociąg",
+     "lt": "PO-tsch'onk",
+     "ipa": "[ˈpɔt͡ɕɔŋk]",
+     "de": "Zug"
+    },
+    {
+     "pl": "Który autobus jedzie do centrum?",
+     "lt": "KTO-ry au-TO-buß JE-dsch'e do ZEN-trum",
+     "ipa": "[ˈktɔrɨ awˈtɔbus ˈjɛd͡ʑɛ dɔ ˈt͡sɛntrum]",
+     "de": "Welcher Bus fährt ins Zentrum?"
+    },
+    {
+     "pl": "Gdzie mogę kupić bilet?",
+     "lt": "gdsch'e MO-ge KU-pitsch' BI-let",
+     "ipa": "[ɡd͡ʑɛ ˈmɔɡɛ ˈkupit͡ɕ ˈbilɛt]",
+     "de": "Wo kann ich eine Fahrkarte kaufen?"
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Dzień dobry, poproszę bilet do Krakowa.",
+     "lt": "dsch'enj DOB-ry, po-PRO-sche BI-let do kra-KO-wa",
+     "de": "Guten Tag, eine Fahrkarte nach Krakau, bitte."
+    },
+    {
+     "wer": "A",
+     "pl": "W jedną stronę czy tam i z powrotem?",
+     "lt": "w JED-nong STRO-ne tschy tam i ß po-WRO-tem",
+     "de": "Einfach oder hin und zurück?"
+    },
+    {
+     "wer": "du",
+     "pl": "Tam i z powrotem, normalny.",
+     "lt": "tam i ß po-WRO-tem, nor-MAL-ny",
+     "de": "Hin und zurück, normal."
+    },
+    {
+     "wer": "A",
+     "pl": "Proszę. Sto dwadzieścia złotych.",
+     "lt": "PRO-sche. ßto dwa-DSCH'ESCH'-tsch'a SWO-tych",
+     "de": "Bitte. 120 Złoty."
+    }
+   ]
+  },
+  {
+   "intro": "Am Bahnhof hörst du „peron“ (Bahnsteig) und „tor“ (Gleis) – in Polen gibt es beides. Und manchmal leider „opóźnienie“: Verspätung.",
+   "karten": [
+    {
+     "pl": "O której odjeżdża pociąg?",
+     "lt": "o KTU-rej od-JESCH-dscha PO-tsch'onk",
+     "ipa": "[ɔ ˈkturɛj ɔdˈjɛʐd͡ʐa ˈpɔt͡ɕɔŋk]",
+     "de": "Wann fährt der Zug ab?"
+    },
+    {
+     "pl": "Z którego peronu?",
+     "lt": "ß ktu-RE-go pe-RO-nu",
+     "ipa": "[s ktuˈrɛɡɔ pɛˈrɔnu]",
+     "de": "Von welchem Bahnsteig?"
+    },
+    {
+     "pl": "peron",
+     "lt": "PE-ron",
+     "ipa": "[ˈpɛrɔn]",
+     "de": "Bahnsteig"
+    },
+    {
+     "pl": "tor",
+     "lt": "tor",
+     "ipa": "[tɔr]",
+     "de": "Gleis",
+     "hinweis": "Auf polnischen Bahnhöfen steht oft beides: zum Beispiel Bahnsteig 2, Gleis 4."
+    },
+    {
+     "pl": "odjazd",
+     "lt": "OD-jaßt",
+     "ipa": "[ˈɔdjast]",
+     "de": "Abfahrt"
+    },
+    {
+     "pl": "przyjazd",
+     "lt": "PSCHY-jaßt",
+     "ipa": "[ˈpʂɨjast]",
+     "de": "Ankunft"
+    },
+    {
+     "pl": "Pociąg jest opóźniony.",
+     "lt": "PO-tsch'onk jeßt o-push'-NJO-ny",
+     "ipa": "[ˈpɔt͡ɕɔŋk jɛst ɔpuʑˈɲɔnɨ]",
+     "de": "Der Zug hat Verspätung."
+    },
+    {
+     "pl": "Ile minut?",
+     "lt": "I-le MI-nut",
+     "ipa": "[ˈilɛ ˈminut]",
+     "de": "Wie viele Minuten?"
+    },
+    {
+     "pl": "odwołany",
+     "lt": "od-wo-WA-ny",
+     "ipa": "[ɔdvɔˈwanɨ]",
+     "de": "ausgefallen"
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Przepraszam, o której odjeżdża pociąg do Gdańska?",
+     "lt": "psche-PRA-scham, o KTU-rej od-JESCH-dscha PO-tsch'onk do GDANJ-ska",
+     "de": "Entschuldigung, wann fährt der Zug nach Danzig?"
+    },
+    {
+     "wer": "A",
+     "pl": "O czternastej dziesięć, z peronu trzeciego.",
+     "lt": "o tschter-NAß-tej DSCH'E-sch'entsch', ß pe-RO-nu tsche-TSCH'E-go",
+     "de": "Um 14:10, vom dritten Bahnsteig."
+    },
+    {
+     "wer": "du",
+     "pl": "Dziękuję!",
+     "lt": "dsch'en-KU-je",
+     "de": "Danke!"
+    }
+   ]
+  }
+ ],
+ "probe": {
+  "art": "gespraech",
+  "titel": "Probegespräch: am Bahnhof in Warschau",
+  "einleitung": "Du stehst am Fahrkartenschalter in Warschau und willst nach Krakau fahren.",
+  "schritte": [
+   {
+    "pl": "Dzień dobry, słucham?",
+    "lt": "dsch'enj DOB-ry, SWU-cham",
+    "de": "Guten Tag, ja bitte?",
+    "aufgabe": "Bitte um eine Fahrkarte nach Krakau.",
+    "schluessel": [
+     [
+      "bilet"
+     ],
+     [
+      "krakowa",
+      "krakow"
+     ]
+    ],
+    "beispiel": "Poproszę bilet do Krakowa.",
+    "beispiel_de": "Eine Fahrkarte nach Krakau, bitte."
+   },
+   {
+    "pl": "W jedną stronę czy tam i z powrotem?",
+    "lt": "w JED-nong STRO-ne tschy tam i ß po-WRO-tem",
+    "de": "Einfach oder hin und zurück?",
+    "aufgabe": "Sag: hin und zurück.",
+    "schluessel": [
+     [
+      "powrotem"
+     ]
+    ],
+    "beispiel": "Tam i z powrotem, proszę.",
+    "beispiel_de": "Hin und zurück, bitte."
+   },
+   {
+    "pl": "Sto dwadzieścia złotych.",
+    "lt": "ßto dwa-DSCH'ESCH'-tsch'a SWO-tych",
+    "de": "120 Złoty.",
+    "aufgabe": "Frag, ob du mit Karte zahlen kannst.",
+    "schluessel": [
+     [
+      "karta"
+     ]
+    ],
+    "beispiel": "Czy mogę zapłacić kartą?",
+    "beispiel_de": "Kann ich mit Karte zahlen?"
+   },
+   {
+    "pl": "Tak, oczywiście. Proszę, bilet.",
+    "lt": "tak, o-tschy-WISCH'-tsch'e. PRO-sche, BI-let",
+    "de": "Ja, natürlich. Bitte, die Fahrkarte.",
+    "aufgabe": "Frag, von welchem Bahnsteig der Zug fährt.",
+    "schluessel": [
+     [
+      "peronu",
+      "peron"
+     ]
+    ],
+    "beispiel": "Z którego peronu?",
+    "beispiel_de": "Von welchem Bahnsteig?"
+   },
+   {
+    "pl": "Z peronu drugiego.",
+    "lt": "ß pe-RO-nu dru-GJE-go",
+    "de": "Vom zweiten Bahnsteig.",
+    "aufgabe": "Bedank dich und verabschiede dich.",
+    "schluessel": [
+     [
+      "dziekuje",
+      "do widzenia",
+      "do zobaczenia"
+     ]
+    ],
+    "beispiel": "Dziękuję! Do widzenia!",
+    "beispiel_de": "Danke! Auf Wiedersehen!"
+   }
+  ]
+ }
+}

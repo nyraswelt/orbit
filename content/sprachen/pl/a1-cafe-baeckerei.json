@@ -1,0 +1,442 @@
+{
+ "id": "a1-cafe-baeckerei",
+ "lektionen": [
+  {
+   "intro": "Im Restaurant bittest du einfach um einen Tisch „für zwei Personen“. Kellnerinnen und Kellner siezen dich mit „pan“, „pani“ oder bei mehreren mit „państwo“.",
+   "karten": [
+    {
+     "pl": "Stolik dla dwóch osób, proszę.",
+     "lt": "STO-lik dla dwuch O-ßup, PRO-sche",
+     "ipa": "[ˈstɔlik dla dvux ˈɔsup ˈprɔʂɛ]",
+     "de": "Einen Tisch für zwei Personen, bitte."
+    },
+    {
+     "pl": "Stolik dla jednej osoby.",
+     "lt": "STO-lik dla JED-nej o-SO-by",
+     "ipa": "[ˈstɔlik dla ˈjɛdnɛj ɔˈsɔbɨ]",
+     "de": "Einen Tisch für eine Person."
+    },
+    {
+     "pl": "Czy ten stolik jest wolny?",
+     "lt": "tschy ten STO-lik jeßt WOL-ny",
+     "ipa": "[t͡ʂɨ tɛn ˈstɔlik jɛst ˈvɔlnɨ]",
+     "de": "Ist dieser Tisch frei?"
+    },
+    {
+     "pl": "Mają państwo rezerwację?",
+     "lt": "MA-jong PANJ-stwo re-ser-WAZ-je",
+     "ipa": "[ˈmajɔ̃ ˈpaɲstfɔ rɛzɛrˈvat͡sjɛ̃]",
+     "de": "Haben Sie reserviert?",
+     "hinweis": "Das hörst du oft gleich am Eingang."
+    },
+    {
+     "pl": "Nie mamy rezerwacji.",
+     "lt": "nje MA-my re-ser-WAZ-ji",
+     "ipa": "[ɲɛ ˈmamɨ rɛzɛrˈvat͡sji]",
+     "de": "Wir haben nicht reserviert."
+    },
+    {
+     "pl": "Na zewnątrz?",
+     "lt": "na SEW-nontsch",
+     "ipa": "[na ˈzɛvnɔntʂ]",
+     "de": "Draußen?"
+    },
+    {
+     "pl": "Tutaj",
+     "lt": "TU-taj",
+     "ipa": "[ˈtutaj]",
+     "de": "Hier"
+    },
+    {
+     "pl": "Poproszę kartę.",
+     "lt": "po-PRO-sche KAR-te",
+     "ipa": "[pɔˈprɔʂɛ ˈkartɛ]",
+     "de": "Die Speisekarte, bitte.",
+     "hinweis": "Nach „poproszę“ wird aus karta → kartę."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Dzień dobry! Mają państwo rezerwację?",
+     "lt": "dsch'enj DOB-ry! MA-jong PANJ-stwo re-ser-WAZ-je",
+     "de": "Guten Tag! Haben Sie reserviert?"
+    },
+    {
+     "wer": "du",
+     "pl": "Nie. Stolik dla dwóch osób, proszę.",
+     "lt": "nje. STO-lik dla dwuch O-ßup, PRO-sche",
+     "de": "Nein. Einen Tisch für zwei Personen, bitte."
+    },
+    {
+     "wer": "A",
+     "pl": "Proszę bardzo, tutaj.",
+     "lt": "PRO-sche BAR-dso, TU-taj",
+     "de": "Bitte sehr, hier."
+    },
+    {
+     "wer": "du",
+     "pl": "Dziękuję. Poproszę kartę.",
+     "lt": "dsch'en-KU-je. po-PRO-sche KAR-te",
+     "de": "Danke. Die Karte, bitte."
+    }
+   ]
+  },
+  {
+   "intro": "Mit „Poproszę …“ bestellst du alles. Das Wort danach ändert oft seine Endung: kawa → kawę, herbata → herbatę. Wenn du die Endung vergisst, versteht man dich trotzdem.",
+   "karten": [
+    {
+     "pl": "Poproszę kawę z mlekiem.",
+     "lt": "po-PRO-sche KA-we s MLE-kjem",
+     "ipa": "[pɔˈprɔʂɛ ˈkavɛ z ˈmlɛkjɛm]",
+     "de": "Einen Kaffee mit Milch, bitte."
+    },
+    {
+     "pl": "Poproszę herbatę.",
+     "lt": "po-PRO-sche cher-BA-te",
+     "ipa": "[pɔˈprɔʂɛ xɛrˈbatɛ]",
+     "de": "Einen Tee, bitte."
+    },
+    {
+     "pl": "woda niegazowana",
+     "lt": "WO-da nje-ga-so-WA-na",
+     "ipa": "[ˈvɔda ɲɛɡazɔˈvana]",
+     "de": "stilles Wasser"
+    },
+    {
+     "pl": "woda gazowana",
+     "lt": "WO-da ga-so-WA-na",
+     "ipa": "[ˈvɔda ɡazɔˈvana]",
+     "de": "Sprudelwasser"
+    },
+    {
+     "pl": "sok pomarańczowy",
+     "lt": "ßok po-ma-ranj-TSCHO-wy",
+     "ipa": "[sɔk pɔmaraɲˈt͡ʂɔvɨ]",
+     "de": "Orangensaft"
+    },
+    {
+     "pl": "pierogi ruskie",
+     "lt": "pje-RO-gi RUS-kje",
+     "ipa": "[pjɛˈrɔɡi ˈruskʲɛ]",
+     "de": "Pierogi mit Kartoffeln und Quark",
+     "hinweis": "Trotz des Namens nicht russisch, sondern ein polnischer Klassiker."
+    },
+    {
+     "pl": "zupa dnia",
+     "lt": "SU-pa dnja",
+     "ipa": "[ˈzupa dɲa]",
+     "de": "Tagessuppe"
+    },
+    {
+     "pl": "Co pani poleca?",
+     "lt": "zo PA-ni po-LE-za",
+     "ipa": "[t͡sɔ ˈpaɲi pɔˈlɛt͡sa]",
+     "de": "Was empfehlen Sie? (zu einer Frau)",
+     "hinweis": "Zu einem Mann: „Co pan poleca?“"
+    },
+    {
+     "pl": "Na miejscu czy na wynos?",
+     "lt": "na MJEJS-zu tschy na WY-noß",
+     "ipa": "[na ˈmjɛjst͡su t͡ʂɨ na ˈvɨnɔs]",
+     "de": "Zum Hieressen oder zum Mitnehmen?",
+     "hinweis": "Das fragt man dich oft in der Bäckerei oder im Café."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Co podać?",
+     "lt": "zo PO-datsch'",
+     "de": "Was darf ich bringen?"
+    },
+    {
+     "wer": "du",
+     "pl": "Poproszę kawę z mlekiem i pierogi.",
+     "lt": "po-PRO-sche KA-we s MLE-kjem i pje-RO-gi",
+     "de": "Einen Kaffee mit Milch und Pierogi, bitte."
+    },
+    {
+     "wer": "A",
+     "pl": "Ruskie czy z mięsem?",
+     "lt": "RUS-kje tschy s MJEN-ßem",
+     "de": "Mit Kartoffeln und Quark oder mit Fleisch?"
+    },
+    {
+     "wer": "du",
+     "pl": "Ruskie, proszę.",
+     "lt": "RUS-kje, PRO-sche",
+     "de": "Mit Kartoffeln und Quark, bitte."
+    }
+   ]
+  },
+  {
+   "intro": "Ob scharf, ohne Zucker oder ohne Alkohol – mit „bez …“ (ohne) und „lubię“ (ich mag) sagst du, was du möchtest.",
+   "karten": [
+    {
+     "pl": "Lubię …",
+     "lt": "LU-bje",
+     "ipa": "[ˈlubjɛ]",
+     "de": "Ich mag …"
+    },
+    {
+     "pl": "Nie lubię …",
+     "lt": "nje LU-bje",
+     "ipa": "[ɲɛ ˈlubjɛ]",
+     "de": "Ich mag … nicht."
+    },
+    {
+     "pl": "Bez cukru, proszę.",
+     "lt": "beß ZU-kru, PRO-sche",
+     "ipa": "[bɛs ˈt͡sukru ˈprɔʂɛ]",
+     "de": "Ohne Zucker, bitte."
+    },
+    {
+     "pl": "Bez alkoholu",
+     "lt": "bes al-ko-CHO-lu",
+     "ipa": "[bɛz alkɔˈxɔlu]",
+     "de": "ohne Alkohol"
+    },
+    {
+     "pl": "Bez mięsa",
+     "lt": "bes MJEN-ßa",
+     "ipa": "[bɛz ˈmjɛ̃sa]",
+     "de": "ohne Fleisch"
+    },
+    {
+     "pl": "Czy to jest ostre?",
+     "lt": "tschy to jeßt OS-tre",
+     "ipa": "[t͡ʂɨ tɔ jɛst ˈɔstrɛ]",
+     "de": "Ist das scharf?"
+    },
+    {
+     "pl": "Smacznego!",
+     "lt": "ßmatsch-NE-go",
+     "ipa": "[smat͡ʂˈnɛɡɔ]",
+     "de": "Guten Appetit!"
+    },
+    {
+     "pl": "Pyszne!",
+     "lt": "PYSCH-ne",
+     "ipa": "[ˈpɨʂnɛ]",
+     "de": "Lecker!"
+    },
+    {
+     "pl": "Coś jeszcze?",
+     "lt": "zosch' JESCH-tsche",
+     "ipa": "[t͡sɔɕ ˈjɛʂt͡ʂɛ]",
+     "de": "Noch etwas?"
+    },
+    {
+     "pl": "Jeszcze jedną herbatę, proszę.",
+     "lt": "JESCH-tsche JED-nong cher-BA-te, PRO-sche",
+     "ipa": "[ˈjɛʂt͡ʂɛ ˈjɛdnɔ̃ xɛrˈbatɛ ˈprɔʂɛ]",
+     "de": "Noch einen Tee, bitte."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Smacznego!",
+     "lt": "ßmatsch-NE-go",
+     "de": "Guten Appetit!"
+    },
+    {
+     "wer": "du",
+     "pl": "Dziękuję! … Pyszne!",
+     "lt": "dsch'en-KU-je! … PYSCH-ne",
+     "de": "Danke! … Lecker!"
+    },
+    {
+     "wer": "A",
+     "pl": "Coś jeszcze?",
+     "lt": "zosch' JESCH-tsche",
+     "de": "Noch etwas?"
+    },
+    {
+     "wer": "du",
+     "pl": "Tak, jeszcze jedną herbatę. Bez cukru, proszę.",
+     "lt": "tak, JESCH-tsche JED-nong cher-BA-te. beß ZU-kru, PRO-sche",
+     "de": "Ja, noch einen Tee. Ohne Zucker, bitte."
+    }
+   ]
+  },
+  {
+   "intro": "In Polen zahlt man fast überall mit Karte. Trinkgeld (napiwek) sind im Restaurant etwa zehn Prozent üblich.",
+   "karten": [
+    {
+     "pl": "Rachunek, proszę.",
+     "lt": "ra-CHU-nek, PRO-sche",
+     "ipa": "[raˈxunɛk ˈprɔʂɛ]",
+     "de": "Die Rechnung, bitte."
+    },
+    {
+     "pl": "Poproszę o rachunek.",
+     "lt": "po-PRO-sche o ra-CHU-nek",
+     "ipa": "[pɔˈprɔʂɛ ɔ raˈxunɛk]",
+     "de": "Die Rechnung, bitte. (etwas höflicher)"
+    },
+    {
+     "pl": "Czy mogę zapłacić kartą?",
+     "lt": "tschy MO-ge sa-PWA-tsch'itsch' KAR-tong",
+     "ipa": "[t͡ʂɨ ˈmɔɡɛ zaˈpwat͡ɕit͡ɕ ˈkartɔ̃]",
+     "de": "Kann ich mit Karte zahlen?"
+    },
+    {
+     "pl": "gotówką",
+     "lt": "go-TUF-kong",
+     "ipa": "[ɡɔˈtufkɔ̃]",
+     "de": "bar"
+    },
+    {
+     "pl": "Razem czy osobno?",
+     "lt": "RA-sem tschy o-SOB-no",
+     "ipa": "[ˈrazɛm t͡ʂɨ ɔˈsɔbnɔ]",
+     "de": "Zusammen oder getrennt?"
+    },
+    {
+     "pl": "Razem.",
+     "lt": "RA-sem",
+     "ipa": "[ˈrazɛm]",
+     "de": "Zusammen."
+    },
+    {
+     "pl": "Osobno.",
+     "lt": "o-SOB-no",
+     "ipa": "[ɔˈsɔbnɔ]",
+     "de": "Getrennt."
+    },
+    {
+     "pl": "Reszty nie trzeba.",
+     "lt": "RESCH-ty nje TSCHE-ba",
+     "ipa": "[ˈrɛʂtɨ ɲɛ ˈtʂɛba]",
+     "de": "Stimmt so."
+    },
+    {
+     "pl": "napiwek",
+     "lt": "na-PJI-wek",
+     "ipa": "[naˈpjivɛk]",
+     "de": "Trinkgeld"
+    },
+    {
+     "pl": "Oczywiście.",
+     "lt": "o-tschy-WISCH'-tsch'e",
+     "ipa": "[ɔt͡ʂɨˈviɕt͡ɕɛ]",
+     "de": "Selbstverständlich."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Przepraszam, rachunek proszę.",
+     "lt": "psche-PRA-scham, ra-CHU-nek PRO-sche",
+     "de": "Entschuldigung, die Rechnung bitte."
+    },
+    {
+     "wer": "A",
+     "pl": "Razem czy osobno?",
+     "lt": "RA-sem tschy o-SOB-no",
+     "de": "Zusammen oder getrennt?"
+    },
+    {
+     "wer": "du",
+     "pl": "Razem. Czy mogę zapłacić kartą?",
+     "lt": "RA-sem. tschy MO-ge sa-PWA-tsch'itsch' KAR-tong",
+     "de": "Zusammen. Kann ich mit Karte zahlen?"
+    },
+    {
+     "wer": "A",
+     "pl": "Oczywiście.",
+     "lt": "o-tschy-WISCH'-tsch'e",
+     "de": "Selbstverständlich."
+    }
+   ]
+  }
+ ],
+ "probe": {
+  "art": "gespraech",
+  "titel": "Probegespräch: im Café in Krakau",
+  "einleitung": "Du gehst mit einer Freundin in ein Café am Marktplatz von Krakau. Du bestellst für euch beide und zahlst am Ende.",
+  "schritte": [
+   {
+    "pl": "Dzień dobry! Stolik dla ilu osób?",
+    "lt": "dsch'enj DOB-ry! STO-lik dla I-lu O-ßup",
+    "de": "Guten Tag! Ein Tisch für wie viele Personen?",
+    "aufgabe": "Sag: für zwei Personen.",
+    "schluessel": [
+     [
+      "dwoch",
+      "dwie",
+      "dwa",
+      "2"
+     ]
+    ],
+    "beispiel": "Dla dwóch osób, proszę.",
+    "beispiel_de": "Für zwei Personen, bitte."
+   },
+   {
+    "pl": "Proszę bardzo. Co podać?",
+    "lt": "PRO-sche BAR-dso. zo PO-datsch'",
+    "de": "Bitte sehr. Was darf ich bringen?",
+    "aufgabe": "Bestell einen Kaffee mit Milch.",
+    "schluessel": [
+     [
+      "kawe",
+      "kawa",
+      "kawy"
+     ],
+     [
+      "mlekiem",
+      "mleko"
+     ]
+    ],
+    "beispiel": "Poproszę kawę z mlekiem.",
+    "beispiel_de": "Einen Kaffee mit Milch, bitte."
+   },
+   {
+    "pl": "Coś do jedzenia?",
+    "lt": "zosch' do je-DSE-nja",
+    "de": "Etwas zu essen?",
+    "aufgabe": "Bestell Pierogi oder die Tagessuppe.",
+    "schluessel": [
+     [
+      "pierogi",
+      "zupe",
+      "zupa"
+     ]
+    ],
+    "beispiel": "Poproszę pierogi ruskie.",
+    "beispiel_de": "Pierogi mit Kartoffeln und Quark, bitte."
+   },
+   {
+    "pl": "Smacznego!",
+    "lt": "ßmatsch-NE-go",
+    "de": "Guten Appetit!",
+    "aufgabe": "Bedank dich.",
+    "schluessel": [
+     [
+      "dziekuje"
+     ]
+    ],
+    "beispiel": "Dziękuję!",
+    "beispiel_de": "Danke!"
+   },
+   {
+    "pl": "Razem czy osobno?",
+    "lt": "RA-sem tschy o-SOB-no",
+    "de": "Zusammen oder getrennt?",
+    "aufgabe": "Du zahlst für beide: Sag „zusammen“ und frag, ob du mit Karte zahlen kannst.",
+    "schluessel": [
+     [
+      "razem"
+     ],
+     [
+      "karta"
+     ]
+    ],
+    "beispiel": "Razem. Czy mogę zapłacić kartą?",
+    "beispiel_de": "Zusammen. Kann ich mit Karte zahlen?"
+   }
+  ]
+ }
+}
