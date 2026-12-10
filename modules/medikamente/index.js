@@ -2,7 +2,7 @@
 
 import { esc, icon } from '../../core/ui.js';
 import {
-  ARTEN, BESTAND_KNAPP, leer, neueId, zeitenLesen, mittelVon, tagesplan, pruefen,
+  ARTEN, BESTAND_KNAPP, leer, neueId, zeitenLesen, dosenLesen, mittelVon, tagesplan, pruefen,
   einnehmen, zuruecknehmen, bedarfHeute, hinweiseEinspielen
 } from './logik.js';
 
@@ -10,6 +10,7 @@ const ID = 'medikamente';
 const SCHEMA = 1;
 
 let meldungen = [];        // Hinweise nach dem letzten Abhaken (im Modul und auf „Heute“)
+let meldungOrt = 'tag';    // in welcher Karte die Hinweise erscheinen: 'tag' | 'bedarf' | 'hinweise'
 let loeschFrage = null;    // id des Mittels, bei dem „Wirklich löschen?“ gezeigt wird
 
 const uhr = t => new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
@@ -23,7 +24,8 @@ const speichern = (speicher, d) => speicher.schreiben(ID, d, SCHEMA);
 
 /* ---------- Bausteine ---------- */
 
-function meldungenHtml() {
+function meldungenHtml(ort) {
+  if (ort && ort !== meldungOrt) return '';
   return meldungen.map(m => `<div class="alert ${m.art}">${esc(m.text)}</div>`).join('');
 }
 
@@ -31,8 +33,9 @@ function planListe(d, jetzt) {
   const plan = tagesplan(d, jetzt);
   let letzterSlot = null;
   return plan.map(p => {
-    const kopf = p.slot !== letzterSlot ? `<div class="lbl">${p.slot} Uhr</div>` : '';
-    letzterSlot = p.slot;
+    const gruppe = p.flexibel ? 'flex' : p.slot;
+    const kopf = gruppe !== letzterSlot ? `<div class="lbl">${p.flexibel ? 'Heute, ohne feste Uhrzeit' : `${p.slot} Uhr`}</div>` : '';
+    letzterSlot = gruppe;
     const m = p.mittel;
     const knapp = typeof m.bestand === 'number' && m.bestand <= BESTAND_KNAPP
       ? `<span class="med-knapp">noch ${m.bestand} Stück</span>` : '';
@@ -53,7 +56,7 @@ function tagesKarte(d, jetzt) {
       <p class="note" style="margin:0">Noch keine Mittel mit festen Zeiten. Lege unten unter „Meine Mittel“ welche an oder spiel eine Hinweis-Datei ein.</p>
     </section>`;
   }
-  return `<section class="card"><h2>Heute einnehmen</h2>${planListe(d, jetzt)}${meldungenHtml()}</section>`;
+  return `<section class="card"><h2>Heute einnehmen</h2>${planListe(d, jetzt)}${meldungenHtml('tag')}</section>`;
 }
 
 function bedarfKarte(d, jetzt) {
@@ -62,7 +65,10 @@ function bedarfKarte(d, jetzt) {
   if (!mittel.length && !heute.length) return '';
   return `<section class="card">
     <h2>Bei Bedarf</h2>
-    ${mittel.map(m => `<div class="med-zeile">
+    ${mittel.map(m => m.dosen && m.dosen.length ? `<div class="med-bedarf">
+      <div class="med-name"><b>${esc(m.name)}</b></div>
+      <div class="chips">${m.dosen.map(x => `<button class="mini" data-bedarf="${m.id}" data-dosis="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    </div>` : `<div class="med-zeile">
       <div class="med-name"><b>${esc(m.name)}</b></div>
       <input class="eingabe med-dosis" data-dosis-fuer="${m.id}" value="${esc(m.dosis)}" placeholder="Dosis" aria-label="Dosis ${esc(m.name)}">
       <button class="mini" data-bedarf="${m.id}">Eintragen</button>
@@ -70,6 +76,7 @@ function bedarfKarte(d, jetzt) {
     ${heute.length ? `<div class="lbl">Heute genommen</div><ul class="list">${heute.map(e => `<li>
       <span>${uhr(e.t)} · ${esc(mittelVon(d, e.mittel).name)}${e.dosis ? ` · ${esc(e.dosis)}` : ''}</span>
       <button class="mini" data-zurueck="${e.id}">Rückgängig</button></li>`).join('')}</ul>` : ''}
+    ${meldungenHtml('bedarf')}
   </section>`;
 }
 
@@ -96,6 +103,7 @@ function hinweisKarte(d) {
     <p class="note">${claude ? `Von Claude zusammengestellt${d.hinweiseStand ? ` (Stand ${esc(new Date(d.hinweiseStand).toLocaleDateString('de-DE'))})` : ''}. ` : ''}Die App prüft keine Wechselwirkungen selbst. Im Zweifel hilft die Apotheke. Kommt ein neues Mittel dazu, lass die Liste von Claude neu prüfen.</p>
     <button class="btn voll" style="margin-top:12px" data-aktion="einspielen">Hinweis-Datei einspielen</button>
     <input class="datei" type="file" id="hinweisDatei" accept="application/json,.json">
+    ${meldungenHtml('hinweise')}
   </section>`;
 }
 
@@ -108,8 +116,12 @@ function mittelFormular(m) {
     <div class="lbl">Art</div>
     <select class="eingabe" name="art">${ARTEN.map(a => `<option value="${a.k}" ${a.k === m.art ? 'selected' : ''}>${a.t}</option>`).join('')}</select>
     <div class="lbl">Dosis (z. B. 100 µg, 400 mg)</div><input class="eingabe" name="dosis" value="${esc(m.dosis)}" maxlength="40">
+    <div class="lbl">Mehrere Dosen als Knöpfe, mit Komma getrennt (nur bei „Bei Bedarf“, z. B. 400 mg, 600 mg)</div>
+    <input class="eingabe" name="dosen" value="${esc((m.dosen || []).join(', '))}" maxlength="120">
     <div class="lbl">Uhrzeiten (z. B. 9:00, 22:00) ${zeitenAus ? '– bei „Bei Bedarf“ nicht nötig' : ''}</div>
     <input class="eingabe" name="zeiten" value="${esc((m.zeiten || []).join(', '))}" inputmode="text" maxlength="60">
+    <label class="haken"><input type="checkbox" name="wochenendeFlexibel" ${m.wochenendeFlexibel ? 'checked' : ''}> Am Wochenende ohne feste Zeit</label>
+    <label class="haken"><input type="checkbox" name="einmalTaeglich" ${m.einmalTaeglich ? 'checked' : ''}> Höchstens einmal am Tag</label>
     <div class="lbl">Eigener Hinweis (freiwillig)</div><textarea class="eingabe" name="hinweis" rows="2" maxlength="300">${esc(m.hinweis)}</textarea>
     <div class="lbl">Bestand in Stück (freiwillig)</div>
     <input class="eingabe" name="bestand" type="number" min="0" inputmode="numeric" value="${m.bestand ?? ''}">
@@ -184,11 +196,13 @@ export default {
   beschreibung: 'Einnahme abhaken, Hinweise im Blick',
   status: 'probe',
   schemaVersion: SCHEMA,
+  heuteRang: 20,
 
   migrate(daten) { return daten; },
 
   async render(container, ctx) {
     meldungen = [];
+    meldungOrt = 'tag';
     loeschFrage = null;
     const neu = async d => { await speichern(ctx.speicher, d); await zeichnen(container, ctx); };
 
@@ -197,6 +211,7 @@ export default {
       if (!el) return;
       if (el.dataset.aktion === 'einspielen') { container.querySelector('#hinweisDatei').click(); return; }
       const d = await laden(ctx.speicher);
+      meldungOrt = el.dataset.bedarf || el.dataset.zurueck ? 'bedarf' : 'tag';
       if (el.dataset.abhaken) {
         abhaken(d, el.dataset.abhaken);
       } else if (el.dataset.bedarf) {
@@ -204,7 +219,8 @@ export default {
         const feld = container.querySelector(`[data-dosis-fuer="${id}"]`);
         const t = Date.now();
         meldungen = pruefen(d, id, t).map(text => ({ art: 'warn', text }));
-        einnehmen(d, id, { t, dosis: feld ? feld.value.trim() : undefined });
+        einnehmen(d, id, { t, dosis: el.dataset.dosis ?? (feld ? feld.value.trim() : undefined) });
+        meldungen.unshift({ art: 'ok', text: `Eingetragen: ${mittelVon(d, id).name}${el.dataset.dosis ? ` ${el.dataset.dosis}` : ''} um ${uhr(t)}.` });
         const m = mittelVon(d, id);
         if (m.hinweis) meldungen.push({ art: 'info', text: `${m.name}: ${m.hinweis}` });
       } else if (el.dataset.zurueck) {
@@ -231,7 +247,8 @@ export default {
         const id = f.dataset.mittelForm;
         const bestand = werte.bestand === '' ? null : Math.max(0, Math.round(+werte.bestand));
         const daten = {
-          name: werte.name.trim(), art: werte.art, dosis: werte.dosis.trim(),
+          name: werte.name.trim(), art: werte.art, dosis: werte.dosis.trim(), dosen: dosenLesen(werte.dosen),
+          wochenendeFlexibel: !!werte.wochenendeFlexibel, einmalTaeglich: !!werte.einmalTaeglich,
           zeiten: werte.art === 'bedarf' ? [] : zeitenLesen(werte.zeiten), hinweis: werte.hinweis.trim(),
           bestand: Number.isFinite(bestand) ? bestand : null
         };
@@ -252,6 +269,7 @@ export default {
     container.onchange = async e => {
       if (e.target.id !== 'hinweisDatei' || !e.target.files[0]) return;
       const d = await laden(ctx.speicher);
+      meldungOrt = 'hinweise';
       try {
         const r = hinweiseEinspielen(d, JSON.parse(await e.target.files[0].text()));
         meldungen = [{ art: 'ok', text: `Eingespielt: ${r.neu} neue Mittel, ${r.aktualisiert} aktualisiert, ${r.regeln} Hinweise.` }];
@@ -260,7 +278,7 @@ export default {
         meldungen = [{ art: 'warn', text: fehler.message.includes('Orbit') ? fehler.message : 'Die Datei konnte nicht gelesen werden.' }];
         await zeichnen(container, ctx);
       }
-      container.querySelector('.card')?.scrollIntoView({ block: 'start' });
+      container.querySelector('#hinweisDatei')?.closest('.card')?.scrollIntoView({ block: 'center' });
     };
 
     await zeichnen(container, ctx);

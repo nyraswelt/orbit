@@ -1,0 +1,445 @@
+{
+ "id": "a1-hilfe-gesundheit",
+ "lektionen": [
+  {
+   "intro": "Im Notfall rufst du „Pomocy!“ (Hilfe!). Für kleinere Probleme reicht ein höfliches „Przepraszam, czy może mi pan/pani pomóc?“",
+   "karten": [
+    {
+     "pl": "Pomocy!",
+     "lt": "po-MO-zy",
+     "ipa": "[pɔˈmɔt͡sɨ]",
+     "de": "Hilfe!"
+    },
+    {
+     "pl": "Czy może mi pan pomóc?",
+     "lt": "tschy MO-she mi pan PO-muz",
+     "ipa": "[t͡ʂɨ ˈmɔʐɛ mi pan ˈpɔmut͡s]",
+     "de": "Können Sie mir helfen? (zu einem Mann)",
+     "hinweis": "Zu einer Frau: „Czy może mi pani pomóc?“"
+    },
+    {
+     "pl": "Mam problem.",
+     "lt": "mam PROB-lem",
+     "ipa": "[mam ˈprɔblɛm]",
+     "de": "Ich habe ein Problem."
+    },
+    {
+     "pl": "Zgubiłam telefon.",
+     "lt": "sgu-BI-wam te-LE-fon",
+     "ipa": "[zɡuˈbiwam tɛˈlɛfɔn]",
+     "de": "Ich habe mein Handy verloren.",
+     "hinweis": "Als Mann: „Zgubiłem …“"
+    },
+    {
+     "pl": "Zgubiłam portfel.",
+     "lt": "sgu-BI-wam PORT-fel",
+     "ipa": "[zɡuˈbiwam ˈpɔrtfɛl]",
+     "de": "Ich habe meinen Geldbeutel verloren."
+    },
+    {
+     "pl": "Ktoś ukradł mi torebkę.",
+     "lt": "ktosch' U-krat mi to-REP-ke",
+     "ipa": "[ktɔɕ ˈukrat mi tɔˈrɛpkɛ]",
+     "de": "Jemand hat mir die Handtasche gestohlen."
+    },
+    {
+     "pl": "Gdzie jest policja?",
+     "lt": "gdsch'e jeßt po-LI-zja",
+     "ipa": "[ɡd͡ʑɛ jɛst pɔˈlit͡sja]",
+     "de": "Wo ist die Polizei?"
+    },
+    {
+     "pl": "Co się stało?",
+     "lt": "zo sch'e STA-wo",
+     "ipa": "[t͡sɔ ɕɛ ˈstawɔ]",
+     "de": "Was ist passiert?"
+    },
+    {
+     "pl": "Nic się nie stało.",
+     "lt": "niz sch'e nje STA-wo",
+     "ipa": "[ɲit͡s ɕɛ ɲɛ ˈstawɔ]",
+     "de": "Es ist nichts passiert."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "du",
+     "pl": "Przepraszam, czy może mi pani pomóc?",
+     "lt": "psche-PRA-scham, tschy MO-she mi PA-ni PO-muz",
+     "de": "Entschuldigung, können Sie mir helfen?"
+    },
+    {
+     "wer": "A",
+     "pl": "Tak, co się stało?",
+     "lt": "tak, zo sch'e STA-wo",
+     "de": "Ja, was ist passiert?"
+    },
+    {
+     "wer": "du",
+     "pl": "Zgubiłam telefon.",
+     "lt": "sgu-BI-wam te-LE-fon",
+     "de": "Ich habe mein Handy verloren."
+    },
+    {
+     "wer": "A",
+     "pl": "Proszę iść na policję. Tam, na rogu.",
+     "lt": "PRO-sche isch'tsch' na po-LI-zje. tam, na RO-gu",
+     "de": "Gehen Sie bitte zur Polizei. Dort, an der Ecke."
+    }
+   ]
+  },
+  {
+   "intro": "In der Apotheke (apteka) sagst du einfach, was weh tut: „Boli mnie …“ heißt „Mir tut … weh“.",
+   "karten": [
+    {
+     "pl": "apteka",
+     "lt": "ap-TE-ka",
+     "ipa": "[apˈtɛka]",
+     "de": "Apotheke"
+    },
+    {
+     "pl": "Boli mnie głowa.",
+     "lt": "BO-li mnje GWO-wa",
+     "ipa": "[ˈbɔli mɲɛ ˈɡwɔva]",
+     "de": "Ich habe Kopfschmerzen."
+    },
+    {
+     "pl": "Boli mnie brzuch.",
+     "lt": "BO-li mnje bshuch",
+     "ipa": "[ˈbɔli mɲɛ bʐux]",
+     "de": "Ich habe Bauchschmerzen."
+    },
+    {
+     "pl": "Boli mnie gardło.",
+     "lt": "BO-li mnje GAR-dwo",
+     "ipa": "[ˈbɔli mɲɛ ˈɡardwɔ]",
+     "de": "Ich habe Halsschmerzen."
+    },
+    {
+     "pl": "Mam gorączkę.",
+     "lt": "mam go-RONTSCH-ke",
+     "ipa": "[mam ɡɔˈrɔnt͡ʂkɛ]",
+     "de": "Ich habe Fieber."
+    },
+    {
+     "pl": "Mam alergię.",
+     "lt": "mam a-LER-gje",
+     "ipa": "[mam aˈlɛrɡjɛ]",
+     "de": "Ich habe eine Allergie."
+    },
+    {
+     "pl": "Coś na ból głowy, proszę.",
+     "lt": "zosch' na bul GWO-wy, PRO-sche",
+     "ipa": "[t͡sɔɕ na bul ˈɡwɔvɨ ˈprɔʂɛ]",
+     "de": "Etwas gegen Kopfschmerzen, bitte."
+    },
+    {
+     "pl": "Ile razy dziennie?",
+     "lt": "I-le RA-sy DSCH'EN-nje",
+     "ipa": "[ˈilɛ ˈrazɨ ˈd͡ʑɛɲɲɛ]",
+     "de": "Wie oft am Tag?"
+    },
+    {
+     "pl": "Dwa razy dziennie.",
+     "lt": "dwa RA-sy DSCH'EN-nje",
+     "ipa": "[dva ˈrazɨ ˈd͡ʑɛɲɲɛ]",
+     "de": "Zweimal am Tag."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Dzień dobry, w czym mogę pomóc?",
+     "lt": "dsch'enj DOB-ry, f tschym MO-ge PO-muz",
+     "de": "Guten Tag, wie kann ich helfen?"
+    },
+    {
+     "wer": "du",
+     "pl": "Boli mnie głowa. Coś na ból głowy, proszę.",
+     "lt": "BO-li mnje GWO-wa. zosch' na bul GWO-wy, PRO-sche",
+     "de": "Ich habe Kopfschmerzen. Etwas gegen Kopfschmerzen, bitte."
+    },
+    {
+     "wer": "A",
+     "pl": "Proszę, ibuprofen. Dwa razy dziennie.",
+     "lt": "PRO-sche, i-bu-PRO-fen. dwa RA-sy DSCH'EN-nje",
+     "de": "Bitte, Ibuprofen. Zweimal am Tag."
+    },
+    {
+     "wer": "du",
+     "pl": "Dziękuję. Ile płacę?",
+     "lt": "dsch'en-KU-je. I-le PWA-ze",
+     "de": "Danke. Was zahle ich?"
+    }
+   ]
+  },
+  {
+   "intro": "Die Notrufnummer ist in Polen wie in ganz Europa 112. Mit diesen Sätzen sagst du, dass es dringend ist und wo du bist.",
+   "karten": [
+    {
+     "pl": "Proszę zadzwonić po karetkę!",
+     "lt": "PRO-sche sa-DSWO-nitsch' po ka-RET-ke",
+     "ipa": "[ˈprɔʂɛ zaˈd͡zvɔɲit͡ɕ pɔ kaˈrɛtkɛ]",
+     "de": "Bitte rufen Sie einen Krankenwagen!"
+    },
+    {
+     "pl": "Proszę wezwać lekarza!",
+     "lt": "PRO-sche WES-watsch' le-KA-sha",
+     "ipa": "[ˈprɔʂɛ ˈvɛzvat͡ɕ lɛˈkaʐa]",
+     "de": "Bitte rufen Sie einen Arzt!"
+    },
+    {
+     "pl": "To pilne!",
+     "lt": "to PIL-ne",
+     "ipa": "[tɔ ˈpilnɛ]",
+     "de": "Das ist dringend!"
+    },
+    {
+     "pl": "Jestem w hotelu …",
+     "lt": "JEß-tem f cho-TE-lu",
+     "ipa": "[ˈjɛstɛm f xɔˈtɛlu]",
+     "de": "Ich bin im Hotel …"
+    },
+    {
+     "pl": "Mój adres to …",
+     "lt": "muj AD-reß to",
+     "ipa": "[muj ˈadrɛs tɔ]",
+     "de": "Meine Adresse ist …"
+    },
+    {
+     "pl": "szpital",
+     "lt": "SCHPI-tal",
+     "ipa": "[ˈʂpital]",
+     "de": "Krankenhaus"
+    },
+    {
+     "pl": "Gdzie jest najbliższy szpital?",
+     "lt": "gdsch'e jeßt naj-BLISCH-schy SCHPI-tal",
+     "ipa": "[ɡd͡ʑɛ jɛst najˈbliʂʂɨ ˈʂpital]",
+     "de": "Wo ist das nächste Krankenhaus?"
+    },
+    {
+     "pl": "Mam ubezpieczenie.",
+     "lt": "mam u-bes-pje-TSCHE-nje",
+     "ipa": "[mam ubɛspjɛˈt͡ʂɛɲɛ]",
+     "de": "Ich bin versichert.",
+     "hinweis": "Mit der Europäischen Krankenversicherungskarte (Rückseite deiner Gesundheitskarte) wirst du in Polen behandelt."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Numer alarmowy, słucham.",
+     "lt": "NU-mer a-lar-MO-wy, SWU-cham",
+     "de": "Notruf, ich höre."
+    },
+    {
+     "wer": "du",
+     "pl": "Proszę wysłać karetkę! To pilne!",
+     "lt": "PRO-sche WYß-watsch' ka-RET-ke! to PIL-ne",
+     "de": "Bitte schicken Sie einen Krankenwagen! Es ist dringend!"
+    },
+    {
+     "wer": "A",
+     "pl": "Gdzie pani jest?",
+     "lt": "gdsch'e PA-ni jeßt",
+     "de": "Wo sind Sie?"
+    },
+    {
+     "wer": "du",
+     "pl": "Jestem w hotelu Pod Różą, ulica Floriańska.",
+     "lt": "JEß-tem f cho-TE-lu pot RU-shong, u-LI-za flo-RJANJ-ska",
+     "de": "Ich bin im Hotel Pod Różą, Floriańska-Straße."
+    },
+    {
+     "wer": "A",
+     "pl": "Karetka już jedzie.",
+     "lt": "ka-RET-ka jusch JE-dsch'e",
+     "de": "Der Krankenwagen ist schon unterwegs."
+    }
+   ]
+  },
+  {
+   "intro": "Diese Sätze wirst du am häufigsten brauchen: sagen, dass du nicht verstehst, und um langsameres Sprechen bitten. Die meisten reagieren darauf sehr freundlich.",
+   "karten": [
+    {
+     "pl": "Nie rozumiem.",
+     "lt": "nje ro-SU-mjem",
+     "ipa": "[ɲɛ rɔˈzumjɛm]",
+     "de": "Ich verstehe nicht."
+    },
+    {
+     "pl": "Czy może pan powtórzyć?",
+     "lt": "tschy MO-she pan pof-TU-shytsch'",
+     "ipa": "[t͡ʂɨ ˈmɔʐɛ pan pɔfˈtuʐɨt͡ɕ]",
+     "de": "Können Sie das wiederholen? (zu einem Mann)",
+     "hinweis": "Zu einer Frau: „Czy może pani powtórzyć?“"
+    },
+    {
+     "pl": "Proszę mówić wolniej.",
+     "lt": "PRO-sche MU-witsch' WOL-njej",
+     "ipa": "[ˈprɔʂɛ ˈmuvit͡ɕ ˈvɔlɲɛj]",
+     "de": "Bitte sprechen Sie langsamer."
+    },
+    {
+     "pl": "Mówię trochę po polsku.",
+     "lt": "MU-wje TRO-che po POL-sku",
+     "ipa": "[ˈmuvjɛ ˈtrɔxɛ pɔ ˈpɔlsku]",
+     "de": "Ich spreche ein bisschen Polnisch."
+    },
+    {
+     "pl": "Czy mówi pan po angielsku?",
+     "lt": "tschy MU-wi pan po an-GJEL-sku",
+     "ipa": "[t͡ʂɨ ˈmuvi pan pɔ anˈɡʲɛlsku]",
+     "de": "Sprechen Sie Englisch? (zu einem Mann)"
+    },
+    {
+     "pl": "Czy mówi pani po niemiecku?",
+     "lt": "tschy MU-wi PA-ni po nje-MJEZ-ku",
+     "ipa": "[t͡ʂɨ ˈmuvi ˈpaɲi pɔ ɲɛˈmjɛt͡sku]",
+     "de": "Sprechen Sie Deutsch? (zu einer Frau)"
+    },
+    {
+     "pl": "Co to znaczy?",
+     "lt": "zo to SNA-tschy",
+     "ipa": "[t͡sɔ tɔ ˈznat͡ʂɨ]",
+     "de": "Was bedeutet das?"
+    },
+    {
+     "pl": "Jak to się mówi po polsku?",
+     "lt": "jak to sch'e MU-wi po POL-sku",
+     "ipa": "[jak tɔ ɕɛ ˈmuvi pɔ ˈpɔlsku]",
+     "de": "Wie sagt man das auf Polnisch?"
+    },
+    {
+     "pl": "Proszę to napisać.",
+     "lt": "PRO-sche to na-PI-ßatsch'",
+     "ipa": "[ˈprɔʂɛ tɔ naˈpisat͡ɕ]",
+     "de": "Bitte schreiben Sie es auf."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Tramwaj numer osiem dzisiaj nie jedzie.",
+     "lt": "TRAM-waj NU-mer O-sch'em DSCH'I-sch'aj nje JE-dsch'e",
+     "de": "Die Straßenbahn Nummer acht fährt heute nicht."
+    },
+    {
+     "wer": "du",
+     "pl": "Przepraszam, nie rozumiem. Proszę mówić wolniej.",
+     "lt": "psche-PRA-scham, nje ro-SU-mjem. PRO-sche MU-witsch' WOL-njej",
+     "de": "Entschuldigung, ich verstehe nicht. Bitte sprechen Sie langsamer."
+    },
+    {
+     "wer": "A",
+     "pl": "Tramwaj … osiem … dzisiaj … nie jedzie.",
+     "lt": "TRAM-waj … O-sch'em … DSCH'I-sch'aj … nje JE-dsch'e",
+     "de": "Straßenbahn … acht … heute … fährt nicht."
+    },
+    {
+     "wer": "du",
+     "pl": "Aha, rozumiem. Dziękuję!",
+     "lt": "a-CHA, ro-SU-mjem. dsch'en-KU-je",
+     "de": "Ach so, verstanden. Danke!"
+    }
+   ]
+  }
+ ],
+ "probe": {
+  "art": "gespraech",
+  "titel": "Probegespräch: in der Apotheke",
+  "einleitung": "Du hast seit gestern Kopfschmerzen und gehst in eine Apotheke in Krakau. Die Apothekerin spricht schnell.",
+  "schritte": [
+   {
+    "pl": "Dzień dobry, w czym mogę pomóc?",
+    "lt": "dsch'enj DOB-ry, f tschym MO-ge PO-muz",
+    "de": "Guten Tag, wie kann ich helfen?",
+    "aufgabe": "Sag, dass du Kopfschmerzen hast.",
+    "schluessel": [
+     [
+      "boli",
+      "bol"
+     ],
+     [
+      "glowa",
+      "glowy"
+     ]
+    ],
+    "beispiel": "Boli mnie głowa.",
+    "beispiel_de": "Ich habe Kopfschmerzen."
+   },
+   {
+    "pl": "Od kiedy panią boli?",
+    "lt": "ot KJE-dy PA-njong BO-li",
+    "de": "Seit wann tut es Ihnen weh?",
+    "aufgabe": "Sag, dass du das nicht verstanden hast.",
+    "schluessel": [
+     [
+      "nie rozumiem",
+      "powtorzyc",
+      "wolniej"
+     ]
+    ],
+    "beispiel": "Przepraszam, nie rozumiem.",
+    "beispiel_de": "Entschuldigung, ich verstehe nicht."
+   },
+   {
+    "pl": "Od kiedy? Od wczoraj?",
+    "lt": "ot KJE-dy? ot FTSCHO-raj",
+    "de": "Seit wann? Seit gestern?",
+    "aufgabe": "Sag ja, seit gestern.",
+    "schluessel": [
+     [
+      "tak",
+      "wczoraj"
+     ]
+    ],
+    "beispiel": "Tak, od wczoraj.",
+    "beispiel_de": "Ja, seit gestern."
+   },
+   {
+    "pl": "Ma pani gorączkę?",
+    "lt": "ma PA-ni go-RONTSCH-ke",
+    "de": "Haben Sie Fieber?",
+    "aufgabe": "Sag nein.",
+    "schluessel": [
+     [
+      "nie"
+     ]
+    ],
+    "beispiel": "Nie, nie mam gorączki.",
+    "beispiel_de": "Nein, ich habe kein Fieber."
+   },
+   {
+    "pl": "Proszę, to jest dobre na ból głowy. Dwa razy dziennie.",
+    "lt": "PRO-sche, to jeßt DOB-re na bul GWO-wy. dwa RA-sy DSCH'EN-nje",
+    "de": "Bitte, das ist gut gegen Kopfschmerzen. Zweimal am Tag.",
+    "aufgabe": "Frag, ob du mit Karte zahlen kannst.",
+    "schluessel": [
+     [
+      "karta",
+      "karte"
+     ]
+    ],
+    "beispiel": "Czy mogę zapłacić kartą?",
+    "beispiel_de": "Kann ich mit Karte zahlen?"
+   },
+   {
+    "pl": "Oczywiście. Dwadzieścia złotych.",
+    "lt": "o-tschy-WISCH'-tsch'e. dwa-DSCH'ESCH'-tsch'a SWO-tych",
+    "de": "Selbstverständlich. Zwanzig Złoty.",
+    "aufgabe": "Bedank dich und verabschiede dich.",
+    "schluessel": [
+     [
+      "dziekuje",
+      "do widzenia",
+      "do zobaczenia"
+     ]
+    ],
+    "beispiel": "Dziękuję, do widzenia!",
+    "beispiel_de": "Danke, auf Wiedersehen!"
+   }
+  ]
+ }
+}

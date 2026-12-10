@@ -1,6 +1,6 @@
 # Orbit – Spezifikation
 
-Stand: 10.12.2026 · Version 0.9
+Stand: 10.12.2026 · Version 0.10
 
 Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
 
@@ -68,7 +68,8 @@ export default {
   migrate(data, fromVersion) { /* alte Daten auf neue Version bringen */ },
   render(container, ctx) { /* Ansicht zeichnen */ },
   today(ctx) { /* optional: Karte für „Heute“ */ },
-  todayClick(event, ctx) { /* optional: Tipp auf die eigene Heute-Karte (Element mit data-heute="<id>"); true = neu zeichnen */ }
+  todayClick(event, ctx) { /* optional: Tipp auf die eigene Heute-Karte (Element mit data-heute="<id>"); true = neu zeichnen */ },
+  heuteRang: 50              // optional: Reihenfolge auf „Heute“ (kleiner = weiter oben)
 };
 ```
 
@@ -186,6 +187,12 @@ Drei Arten, damit Wichtiges nicht zwischen Nebensächlichem untergeht:
 
 Bei „bei Bedarf“ wird die Dosis mitgespeichert. Eine Höchstmenge pro Tag wird nicht verfolgt (Wunsch der Nutzerin).
 
+Weitere Einstellungen pro Mittel (Stand 0.10):
+- **Mehrere Dosen** (z. B. Ibuprofen 400 mg und 600 mg, oder verschiedene Allergietabletten): Bei Bedarf erscheint für jede Dosis ein eigener Knopf, ein Tipp trägt ein.
+- **Am Wochenende ohne feste Zeit:** Samstag und Sonntag steht das Mittel ohne Uhrzeit in der Tagesliste und wird nie rot markiert.
+- **Höchstens einmal am Tag:** Wird es am selben Tag ein zweites Mal eingetragen, erscheint ein Hinweis.
+- Mittel ohne Uhrzeit, die nicht „bei Bedarf“ sind (z. B. noch nicht gekauft), stehen nur unter „Meine Mittel“; ihre Hinweise gelten trotzdem.
+
 Zu jedem Mittel kann hinterlegt werden:
 - **Eigene Hinweise** zu Unverträglichkeiten oder Einschränkungen (z. B. „nicht auf leeren Magen“). Sie stehen in der Hinweis-Liste; bei Mitteln „bei Bedarf“ erscheinen sie zusätzlich beim Eintragen.
 - **„Nicht zusammen mit …“:** Verweis auf ein anderes Mittel aus der eigenen Liste. Werden beide am selben Tag eingetragen, erscheint der Hinweis.
@@ -205,9 +212,9 @@ Außerdem: Hinweis, wenn eine Packung zur Neige geht. Optional wird ein Bestand 
 - Beim Abhaken prüft die App die Hinweise: Wurde ein Mittel, zu dem Abstand gehalten werden soll, vor kurzem genommen oder ist es in den nächsten Stunden geplant, erscheint ein Hinweis. Eingetragen wird trotzdem; die App verbietet nichts.
 
 **Daten** (`medikamente`, schemaVersion 1):
-`{ mittel: [{id, name, art: 'wichtig'|'supplement'|'bedarf', dosis, zeiten: ['09:00'], hinweis, bestand}], regeln: [{id, typ: 'abstand'|'nicht_zusammen', a, b, stunden, text, quelle: 'claude'|'eigen'}], einnahmen: [{id, mittel, t, tag, slot, dosis}], hinweiseStand }`
+`{ mittel: [{id, name, art: 'wichtig'|'supplement'|'bedarf', dosis, dosen: ['400 mg', '600 mg'], zeiten: ['09:00'], wochenendeFlexibel, einmalTaeglich, hinweis, bestand}], regeln: [{id, typ: 'abstand'|'nicht_zusammen', a, b, stunden, text, quelle: 'claude'|'eigen'}], einnahmen: [{id, mittel, t, tag, slot, dosis}], hinweiseStand }`
 
-**Hinweis-Datei** (von Claude erstellt, nur auf dem Gerät): `{ "orbit": "medikamente-hinweise", "version": 1, "stand": "JJJJ-MM-TT", "mittel": [...], "regeln": [...] }`. Beim Einspielen werden Mittel über den Namen zugeordnet (vorhandene behalten ihre Einnahmen, Zeiten und den Bestand und bekommen nur Hinweis, Art und Dosis aktualisiert; neue werden angelegt). Alle bisherigen Regeln mit Quelle „claude“ werden durch die neuen ersetzt, eigene Regeln bleiben.
+**Hinweis-Datei** (von Claude erstellt, nur auf dem Gerät): `{ "orbit": "medikamente-hinweise", "version": 1, "stand": "JJJJ-MM-TT", "mittel": [...], "regeln": [...] }`. Beim Einspielen werden Mittel über den Namen zugeordnet. Vorhandene behalten ihre Einnahmen und den Bestand; alles, was in der Datei steht (Art, Dosis, Dosen, Zeiten, Wochenende, einmal täglich, Hinweis), wird übernommen. Neue werden angelegt. Alle bisherigen Regeln mit Quelle „claude“ werden durch die neuen ersetzt, eigene Regeln bleiben.
 
 ### 7.5 Vorrat
 
@@ -266,6 +273,13 @@ Der Check hat zwei Ebenen, damit er an normalen Tagen schnell geht.
 - Schmerzen: Ort: Kopf · Nacken · Schulter · Rücken · Knie · Hüfte · Handgelenk · Bauch, jeweils leicht oder stark
 - Sonstiges: Krämpfe · Erkältung oder krank · verspannt · Kreislauf schwach · alles gut
 - Periode: wird automatisch aus dem Periodenmodul übernommen
+
+**Umsetzung (Stand 0.10):**
+- Eigenes Modul `tagescheck` (Kachel „Tages-Check“ im Bereich Fitness) mit Karte auf „Heute“. Den schnellen Teil tippt die Nutzerin direkt auf „Heute“ an, je Frage ein Tipp. Die Details öffnet „Mehr Details“ im Modul.
+- Solange es noch kein Training in der App gibt, zeigt der Check die Empfehlung als kurzen Satz (leichter Tag, starker Tag, Ruhetag, Kurzprogramm, Einstiegseinheit, wie geplant) plus Hinweise zu Muskelkater und Schmerzen.
+- „Starke Periode“: Eine Periode läuft, und die geschätzte Stärke heute ist „stark“ oder „sehr stark“.
+- Gespeichert wird pro Tag, zusammen mit der Mondphase (8.9). Im Modul steht der Verlauf der letzten 14 Tage. Ein Eintrag lässt sich den ganzen Tag ändern.
+- Daten (`tagescheck`, schemaVersion 1): `{ tage: { 'JJJJ-MM-TT': { schlaf, energie, zeit, dauer, gestoert: [], stress, lust, kater: [{ort, stufe}], schmerzen: [{ort, stufe}], sonstiges: [], mond } } }`
 
 **Regeln:**
 - Schlaf schlecht oder sehr schlecht, Energie 1–2, Krämpfe, starke Periode oder hoher Stress → **leichter Tag:** ein Satz weniger pro Übung, Gewicht wie beim letzten Mal.
@@ -350,12 +364,17 @@ Wird aus dem Datum berechnet und neben Schlaf, Energie und Training gespeichert,
 
 Einträge mit Datum und Uhrzeit, durchsuchbar. Unter jedem Eintrag ein Knopf „Kopieren für Claude“, um ihn bei Bedarf in ein eigenes Claude-Projekt einzufügen. Keine KI-Antwort in der App.
 
+- Oben ein Schreibfeld, darunter die Einträge, neueste zuerst. Einträge lassen sich bearbeiten und löschen (mit Rückfrage).
+- „Kopieren für Claude“ kopiert Datum, Uhrzeit und Text, auf Wunsch zusammen mit dem Tages-Check dieses Tages.
+- Auf „Heute“ eine kleine Karte mit Knopf „Schreiben“, die direkt ins Schreibfeld führt.
+- Daten (`tagebuch`, schemaVersion 1): `{ eintraege: [{id, t, text, geaendert}] }`
+
 ## 9. Bereich „Mehr“
 
 - **Sicherung:** alle Daten als Datei exportieren und wieder importieren. Erinnerung, wenn die letzte Sicherung länger als zwei Wochen her ist.
 - **Einstellungen:** Körperzahlen ein/aus, Studio- und Geräteprofile, Tampon-Marke, Lautschrift ein/aus, Sollarbeitszeit und Urlaubsanspruch.
 - **Aussehen:** Die App hat ein festes Hintergrundbild, das als Datei im Repository liegt (`img/hintergrund.webp`, optional eine dunkle Variante `img/hintergrund-dunkel.webp`). Karten und Kacheln sind deutlich durchscheinend, damit der Hintergrund gut zu erkennen ist; ein leichter Weichzeichner hält den Text lesbar. Hell, dunkel oder automatisch. Farben: Blau für den Bereich Alltag, Lila (#7c3fd6, in hellem und dunklem Modus gleich) für den Bereich Fitness. App-Symbol: Planet mit Ring (`icons/`). Alle Bilder im Repository sind öffentlich, daher keine persönlichen Fotos.
-- **Über Orbit:** Version und Änderungsliste.
+- **Über Orbit:** Version, Änderungsliste und eine kleine Code-Statistik (Dateien und Zeilen nach Art). Die Statistik erzeugt `tools/statistik.mjs` bei jeder Änderung und legt sie in `core/statistik.json` ab.
 
 ## 10. Reihenfolge des Baus
 

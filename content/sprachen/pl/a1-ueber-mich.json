@@ -1,0 +1,412 @@
+{
+ "id": "a1-ueber-mich",
+ "lektionen": [
+  {
+   "intro": "„Mam na imię …“ heißt wörtlich „Ich habe zum Vornamen …“. Kürzer und genauso richtig: „Jestem …“ (Ich bin …). In den Beispielen heißt du Anna – setz beim Üben deinen eigenen Namen ein.",
+   "karten": [
+    {
+     "pl": "Jak masz na imię?",
+     "lt": "jak masch na I-mje",
+     "ipa": "[jak maʂ na ˈimjɛ]",
+     "de": "Wie heißt du?"
+    },
+    {
+     "pl": "Jak pani ma na imię?",
+     "lt": "jak PA-ni ma na I-mje",
+     "ipa": "[jak ˈpaɲi ma na ˈimjɛ]",
+     "de": "Wie heißen Sie? (zu einer Frau)",
+     "hinweis": "Zu einem Mann: „Jak pan ma na imię?“"
+    },
+    {
+     "pl": "Mam na imię Anna.",
+     "lt": "mam na I-mje AN-na",
+     "ipa": "[mam na ˈimjɛ ˈanna]",
+     "de": "Ich heiße Anna.",
+     "hinweis": "Setz hier deinen eigenen Namen ein."
+    },
+    {
+     "pl": "Jestem Anna.",
+     "lt": "JEß-tem AN-na",
+     "ipa": "[ˈjɛstɛm ˈanna]",
+     "de": "Ich bin Anna."
+    },
+    {
+     "pl": "A ty?",
+     "lt": "a ty",
+     "ipa": "[a tɨ]",
+     "de": "Und du?"
+    },
+    {
+     "pl": "Miło mi.",
+     "lt": "MI-wo mi",
+     "ipa": "[ˈmiwɔ mi]",
+     "de": "Freut mich."
+    },
+    {
+     "pl": "Bardzo mi miło.",
+     "lt": "BAR-dso mi MI-wo",
+     "ipa": "[ˈbard͡zɔ mi ˈmiwɔ]",
+     "de": "Sehr erfreut."
+    },
+    {
+     "pl": "Mnie też.",
+     "lt": "mnje tesch",
+     "ipa": "[mɲɛ tɛʂ]",
+     "de": "Mich auch."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Cześć! Jestem Marta. A ty?",
+     "lt": "tschesch'tsch'! JEß-tem MAR-ta. a ty",
+     "de": "Hallo! Ich bin Marta. Und du?"
+    },
+    {
+     "wer": "du",
+     "pl": "Cześć! Mam na imię Anna. Miło mi.",
+     "lt": "tschesch'tsch'! mam na I-mje AN-na. MI-wo mi",
+     "de": "Hallo! Ich heiße Anna. Freut mich."
+    },
+    {
+     "wer": "A",
+     "pl": "Mnie też!",
+     "lt": "mnje tesch",
+     "de": "Mich auch!"
+    }
+   ]
+  },
+  {
+   "intro": "„Jestem z Niemiec“ – ich komme aus Deutschland. Als Frau sagst du „Jestem Niemką“ (ich bin Deutsche), als Mann „Jestem Niemcem“.",
+   "karten": [
+    {
+     "pl": "Skąd jesteś?",
+     "lt": "ßkont JEß-tesch'",
+     "ipa": "[skɔnt ˈjɛstɛɕ]",
+     "de": "Woher kommst du?"
+    },
+    {
+     "pl": "Skąd pani jest?",
+     "lt": "ßkont PA-ni jeßt",
+     "ipa": "[skɔnt ˈpaɲi jɛst]",
+     "de": "Woher kommen Sie? (zu einer Frau)"
+    },
+    {
+     "pl": "Jestem z Niemiec.",
+     "lt": "JEß-tem s NJE-mjez",
+     "ipa": "[ˈjɛstɛm z ˈɲɛmjɛt͡s]",
+     "de": "Ich komme aus Deutschland."
+    },
+    {
+     "pl": "Jestem Niemką.",
+     "lt": "JEß-tem NJEM-kong",
+     "ipa": "[ˈjɛstɛm ˈɲɛmkɔ̃]",
+     "de": "Ich bin Deutsche.",
+     "hinweis": "Als Mann: „Jestem Niemcem.“"
+    },
+    {
+     "pl": "Gdzie mieszkasz?",
+     "lt": "gdsch'e MJESCH-kasch",
+     "ipa": "[ɡd͡ʑɛ ˈmjɛʂkaʂ]",
+     "de": "Wo wohnst du?"
+    },
+    {
+     "pl": "Mieszkam w Niemczech.",
+     "lt": "MJESCH-kam w NJEM-tschech",
+     "ipa": "[ˈmjɛʂkam v ˈɲɛmt͡ʂɛx]",
+     "de": "Ich wohne in Deutschland."
+    },
+    {
+     "pl": "Mieszkam w małym mieście.",
+     "lt": "MJESCH-kam w MA-wym MJESCH'-tsch'e",
+     "ipa": "[ˈmjɛʂkam v ˈmawɨm ˈmjɛɕt͡ɕɛ]",
+     "de": "Ich wohne in einer kleinen Stadt."
+    },
+    {
+     "pl": "Jestem tu na urlopie.",
+     "lt": "JEß-tem tu na ur-LO-pje",
+     "ipa": "[ˈjɛstɛm tu na urˈlɔpjɛ]",
+     "de": "Ich bin hier im Urlaub."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Skąd jesteś?",
+     "lt": "ßkont JEß-tesch'",
+     "de": "Woher kommst du?"
+    },
+    {
+     "wer": "du",
+     "pl": "Jestem z Niemiec. Mieszkam w małym mieście.",
+     "lt": "JEß-tem s NJE-mjez. MJESCH-kam w MA-wym MJESCH'-tsch'e",
+     "de": "Ich komme aus Deutschland. Ich wohne in einer kleinen Stadt."
+    },
+    {
+     "wer": "A",
+     "pl": "Jesteś tu na urlopie?",
+     "lt": "JEß-tesch' tu na ur-LO-pje",
+     "de": "Bist du hier im Urlaub?"
+    },
+    {
+     "wer": "du",
+     "pl": "Tak, na tydzień.",
+     "lt": "tak, na TY-dsch'enj",
+     "de": "Ja, für eine Woche."
+    }
+   ]
+  },
+  {
+   "intro": "Nach „po“ enden Sprachen auf -u: po polsku, po niemiecku, po angielsku. Und wenn jemand dich lobt – das passiert in Polen oft –, freu dich einfach.",
+   "karten": [
+    {
+     "pl": "Mówię po niemiecku.",
+     "lt": "MU-wje po nje-MJEZ-ku",
+     "ipa": "[ˈmuvjɛ pɔ ɲɛˈmjɛt͡sku]",
+     "de": "Ich spreche Deutsch."
+    },
+    {
+     "pl": "Mówię trochę po angielsku.",
+     "lt": "MU-wje TRO-che po an-GJEL-sku",
+     "ipa": "[ˈmuvjɛ ˈtrɔxɛ pɔ anˈɡʲɛlsku]",
+     "de": "Ich spreche ein bisschen Englisch."
+    },
+    {
+     "pl": "Uczę się polskiego.",
+     "lt": "U-tsche sch'e pol-SKJE-go",
+     "ipa": "[ˈut͡ʂɛ ɕɛ pɔlˈskʲɛɡɔ]",
+     "de": "Ich lerne Polnisch."
+    },
+    {
+     "pl": "Od niedawna.",
+     "lt": "od nje-DAW-na",
+     "ipa": "[ɔd ɲɛˈdavna]",
+     "de": "Seit kurzem."
+    },
+    {
+     "pl": "Polski jest trudny!",
+     "lt": "POL-ski jeßt TRUD-ny",
+     "ipa": "[ˈpɔlski jɛst ˈtrudnɨ]",
+     "de": "Polnisch ist schwer!"
+    },
+    {
+     "pl": "Ale piękny.",
+     "lt": "A-le PJENK-ny",
+     "ipa": "[ˈalɛ ˈpjɛŋknɨ]",
+     "de": "Aber schön."
+    },
+    {
+     "pl": "Dobrze pani mówi po polsku!",
+     "lt": "DOB-she PA-ni MU-wi po POL-sku",
+     "ipa": "[ˈdɔbʐɛ ˈpaɲi ˈmuvi pɔ ˈpɔlsku]",
+     "de": "Sie sprechen gut Polnisch!",
+     "hinweis": "Das wirst du hören – freu dich drüber!"
+    },
+    {
+     "pl": "Dopiero się uczę.",
+     "lt": "do-PJE-ro sch'e U-tsche",
+     "ipa": "[dɔˈpjɛrɔ ɕɛ ˈut͡ʂɛ]",
+     "de": "Ich lerne noch."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Mówisz po polsku?",
+     "lt": "MU-wisch po POL-sku",
+     "de": "Sprichst du Polnisch?"
+    },
+    {
+     "wer": "du",
+     "pl": "Trochę. Uczę się polskiego.",
+     "lt": "TRO-che. U-tsche sch'e pol-SKJE-go",
+     "de": "Ein bisschen. Ich lerne Polnisch."
+    },
+    {
+     "wer": "A",
+     "pl": "Dobrze mówisz!",
+     "lt": "DOB-she MU-wisch",
+     "de": "Du sprichst gut!"
+    },
+    {
+     "wer": "du",
+     "pl": "Dziękuję! Dopiero się uczę.",
+     "lt": "dsch'en-KU-je! do-PJE-ro sch'e U-tsche",
+     "de": "Danke! Ich lerne noch."
+    }
+   ]
+  },
+  {
+   "intro": "Ein „Czy …?“ am Anfang macht aus jedem Satz eine Ja-Nein-Frage. Bei „Ile masz lat?“ (Wie alt bist du?) antwortest du mit „Mam … lat“ – übe es mit deinem eigenen Alter.",
+   "karten": [
+    {
+     "pl": "Ile masz lat?",
+     "lt": "I-le masch lat",
+     "ipa": "[ˈilɛ maʂ lat]",
+     "de": "Wie alt bist du?"
+    },
+    {
+     "pl": "Mam dwadzieścia pięć lat.",
+     "lt": "mam dwa-DSCH'ESCH'-tsch'a pjentsch' lat",
+     "ipa": "[mam dvaˈd͡ʑɛɕt͡ɕa pjɛɲt͡ɕ lat]",
+     "de": "Ich bin 25 Jahre alt.",
+     "hinweis": "Mit deinem eigenen Alter üben."
+    },
+    {
+     "pl": "Czym się zajmujesz?",
+     "lt": "tschym sch'e saj-MU-jesch",
+     "ipa": "[t͡ʂɨm ɕɛ zajˈmujɛʂ]",
+     "de": "Was machst du beruflich?"
+    },
+    {
+     "pl": "Pracuję w biurze.",
+     "lt": "pra-ZU-je w BJU-she",
+     "ipa": "[praˈt͡sujɛ v ˈbjuʐɛ]",
+     "de": "Ich arbeite im Büro."
+    },
+    {
+     "pl": "Masz rodzeństwo?",
+     "lt": "masch ro-DSENJ-stwo",
+     "ipa": "[maʂ rɔˈd͡zɛɲstfɔ]",
+     "de": "Hast du Geschwister?"
+    },
+    {
+     "pl": "Mam siostrę i brata.",
+     "lt": "mam SCH'OS-tre i BRA-ta",
+     "ipa": "[mam ˈɕɔstrɛ i ˈbrata]",
+     "de": "Ich habe eine Schwester und einen Bruder."
+    },
+    {
+     "pl": "Co lubisz robić?",
+     "lt": "zo LU-bisch RO-bitsch'",
+     "ipa": "[t͡sɔ ˈlubiʂ ˈrɔbit͡ɕ]",
+     "de": "Was machst du gern?"
+    },
+    {
+     "pl": "Lubię spacerować.",
+     "lt": "LU-bje ßpa-ze-RO-watsch'",
+     "ipa": "[ˈlubjɛ spat͡sɛˈrɔvat͡ɕ]",
+     "de": "Ich gehe gern spazieren."
+    }
+   ],
+   "dialog": [
+    {
+     "wer": "A",
+     "pl": "Czym się zajmujesz?",
+     "lt": "tschym sch'e saj-MU-jesch",
+     "de": "Was machst du beruflich?"
+    },
+    {
+     "wer": "du",
+     "pl": "Pracuję w biurze. A ty?",
+     "lt": "pra-ZU-je w BJU-she. a ty",
+     "de": "Ich arbeite im Büro. Und du?"
+    },
+    {
+     "wer": "A",
+     "pl": "Jestem nauczycielką. Co lubisz robić?",
+     "lt": "JEß-tem na-u-tschy-TSCH'EL-kong. zo LU-bisch RO-bitsch'",
+     "de": "Ich bin Lehrerin. Was machst du gern?"
+    },
+    {
+     "wer": "du",
+     "pl": "Lubię spacerować.",
+     "lt": "LU-bje ßpa-ze-RO-watsch'",
+     "de": "Ich gehe gern spazieren."
+    }
+   ]
+  }
+ ],
+ "probe": {
+  "art": "gespraech",
+  "titel": "Probegespräch: neue Bekanntschaft im Zug",
+  "einleitung": "Im Zug nach Danzig setzt sich ein junger Mann neben dich und fängt ein Gespräch an. Antworte mit deinen eigenen Angaben.",
+  "schritte": [
+   {
+    "pl": "Cześć! Jestem Tomek. A ty?",
+    "lt": "tschesch'tsch'! JEß-tem TO-mek. a ty",
+    "de": "Hallo! Ich bin Tomek. Und du?",
+    "aufgabe": "Stell dich mit deinem Namen vor.",
+    "schluessel": [
+     [
+      "jestem",
+      "imie"
+     ]
+    ],
+    "beispiel": "Cześć! Mam na imię Anna.",
+    "beispiel_de": "Hallo! Ich heiße Anna."
+   },
+   {
+    "pl": "Miło mi! Skąd jesteś?",
+    "lt": "MI-wo mi! ßkont JEß-tesch'",
+    "de": "Freut mich! Woher kommst du?",
+    "aufgabe": "Sag, dass du aus Deutschland kommst.",
+    "schluessel": [
+     [
+      "niemiec",
+      "niemka",
+      "niemcem",
+      "niemcy"
+     ]
+    ],
+    "beispiel": "Jestem z Niemiec.",
+    "beispiel_de": "Ich komme aus Deutschland."
+   },
+   {
+    "pl": "O, z Niemiec! Mówisz po polsku?",
+    "lt": "o, s NJE-mjez! MU-wisch po POL-sku",
+    "de": "Oh, aus Deutschland! Sprichst du Polnisch?",
+    "aufgabe": "Sag, dass du ein bisschen Polnisch sprichst oder es lernst.",
+    "schluessel": [
+     [
+      "troche",
+      "ucze",
+      "polsku",
+      "polskiego"
+     ]
+    ],
+    "beispiel": "Trochę. Uczę się polskiego.",
+    "beispiel_de": "Ein bisschen. Ich lerne Polnisch."
+   },
+   {
+    "pl": "Dobrze mówisz! Jesteś tu na urlopie?",
+    "lt": "DOB-she MU-wisch! JEß-tesch' tu na ur-LO-pje",
+    "de": "Du sprichst gut! Bist du hier im Urlaub?",
+    "aufgabe": "Sag ja.",
+    "schluessel": [
+     [
+      "tak",
+      "urlop"
+     ]
+    ],
+    "beispiel": "Tak, na tydzień.",
+    "beispiel_de": "Ja, für eine Woche."
+   },
+   {
+    "pl": "Super! Co lubisz robić w wolnym czasie?",
+    "lt": "SU-per! zo LU-bisch RO-bitsch' w WOL-nym TSCHA-sch'e",
+    "de": "Super! Was machst du gern in deiner Freizeit?",
+    "aufgabe": "Sag, was du gern machst.",
+    "schluessel": [],
+    "beispiel": "Lubię spacerować.",
+    "beispiel_de": "Ich gehe gern spazieren."
+   },
+   {
+    "pl": "Fajnie! O, to moja stacja. Cześć!",
+    "lt": "FAJ-nje! o, to MO-ja STAZ-ja. tschesch'tsch'",
+    "de": "Cool! Oh, das ist meine Station. Tschüss!",
+    "aufgabe": "Verabschiede dich.",
+    "schluessel": [
+     [
+      "czesc",
+      "do widzenia",
+      "do zobaczenia",
+      "milo"
+     ]
+    ],
+    "beispiel": "Cześć! Miło było cię poznać.",
+    "beispiel_de": "Tschüss! Schön, dich kennengelernt zu haben."
+   }
+  ]
+ }
+}

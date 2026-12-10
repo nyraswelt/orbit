@@ -227,3 +227,30 @@ details.card summary { cursor: pointer; min-height: 28px; list-style-position: i
 .med-form textarea.eingabe { padding: 10px 12px; min-height: 64px; resize: vertical; font: inherit; }
 .list .mini { flex: none; }
 .card .row > .btn { flex: none; padding: 0 16px; }
+.med-bedarf { padding: 8px 0; border-top: 1px solid var(--line); }
+.lbl + .med-bedarf, h2 + .med-bedarf { border-top: 0; }
+.med-bedarf .chips { margin-top: 6px; }
+.haken { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; }
+.haken input { width: 22px; height: 22px; accent-color: #2f5fe0; }
+
+/* Tages-Check */
+.tc-emoji { font-size: 22px; line-height: 1; }
+[data-feld="schlaf"].chip { min-width: 52px; justify-content: center; }
+[data-feld="energie"].chip { min-width: 48px; }
+.tc-klein .chip { padding: 0 12px; }
+.chip.tc-leicht { background: light-dark(#fff3d6, #4a3a12); color: var(--ink); border-color: var(--warn); }
+.chip.tc-stark { background: light-dark(#fdecee, #4a1c26); color: var(--bad); border-color: var(--bad); }
+.tc-empf { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); border-left: 4px solid #7c3fd6; }
+.tc-empf b { display: block; font-size: 16px; }
+.tc-empf p { margin: 6px 0 0; font-size: 15px; }
+.tc-empf.tc-ruhe, .tc-empf.tc-leicht { border-left-color: var(--warn); }
+.tc-empf.tc-stark { border-left-color: var(--ok); }
+.tc-mehr { display: inline-block; margin-top: 12px; font-weight: 600; color: #7c3fd6; min-height: 32px; }
+
+/* Tagebuch */
+.tb-feld { min-height: 140px; padding: 12px; font: inherit; line-height: 1.45; resize: vertical; }
+.tb-eintrag { border-top: 1px solid var(--line); padding: 12px 0; }
+.tb-eintrag:first-child { border-top: 0; }
+.tb-kopf { font-size: 13px; color: var(--mute); font-weight: 600; }
+.tb-text { white-space: pre-wrap; margin-top: 4px; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+#tbSuche { margin-bottom: 4px; }

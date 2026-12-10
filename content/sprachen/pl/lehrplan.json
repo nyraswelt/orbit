@@ -158,7 +158,7 @@
      "id": "a1-hilfe-gesundheit",
      "titel": "Hilfe, Gesundheit & Notfälle",
      "beschreibung": "In grundlegenden Problemsituationen verständlich reagieren",
-     "inhalt": false,
+     "inhalt": true,
      "lektionen": [
       {
        "id": "a1-hilfe-gesundheit-1",
@@ -182,7 +182,7 @@
      "id": "a1-ueber-mich",
      "titel": "Ich bin … – über mich sprechen",
      "beschreibung": "Name, Herkunft, Sprachen und persönliche Basisinformationen",
-     "inhalt": false,
+     "inhalt": true,
      "lektionen": [
       {
        "id": "a1-ueber-mich-1",
@@ -206,7 +206,7 @@
      "id": "a1-einkaufen-dienstleistungen",
      "titel": "Einkaufen & Dienstleistungen",
      "beschreibung": "Mengen, Größen, Farben, Preise und einfache Kaufgespräche",
-     "inhalt": false,
+     "inhalt": true,
      "lektionen": [
       {
        "id": "a1-einkaufen-dienstleistungen-1",
