@@ -12,9 +12,9 @@ const neueId = () => Date.now().toString(36) + Math.random().toString(36).slice(
 
 let bearbeite = null;      // id des Eintrags, der gerade bearbeitet wird
 let loeschFrage = null;    // id des Eintrags mit „Wirklich löschen?“
-let menue = null;          // id des Eintrags, dessen „⋯“-Menü offen ist
-let kopiert = null;        // id des Eintrags, der gerade kopiert wurde (kurze Bestätigung)
-const aufgeklappt = new Set();
+let offen = null;          // id des Eintrags, der gerade in der eigenen Ansicht geöffnet ist
+let menue = false;         // „⋯“-Menü in der geöffneten Ansicht offen?
+let kopiert = null;        // 'ok' | 'fehler' | null – kurze Rückmeldung nach dem Kopieren
 let suche = '';
 let entwurfUhr = null;
 
@@ -52,27 +52,56 @@ async function kopieren(text) {
 
 const treffer = e => !suche || e.text.toLowerCase().includes(suche.toLowerCase());
 
-function karteHtml(e) {
+function kopfzeile(e) {
   const mond = mondphase(new Date(e.t));
-  const auf = aufgeklappt.has(e.id);
-  return `<article class="tb-karte${menue === e.id ? ' menue-offen' : ''}" data-id="${e.id}">
-    <div class="tb-kopfzeile">
-      <span class="tb-symbol">${symbolSvg(e.symbol)}</span>
+  return `<span class="tb-symbol">${symbolSvg(e.symbol)}</span>
       <span class="tb-datum">${esc(datumKurz(e.t))}${e.geaendert ? ' · bearbeitet' : ''}</span>
-      <span class="tb-mond" title="${esc(mond.name)}" aria-label="Mondphase: ${esc(mond.name)}">${mondBild(mond.anteil)}</span>
-      <button class="tb-menue-knopf" data-menue="${e.id}" aria-label="Aktionen" aria-expanded="${menue === e.id}">⋯</button>
-    </div>
-    ${menue === e.id ? `<div class="tb-menue" role="menu">
-      <button role="menuitem" data-kopieren="${e.id}">Kopieren</button>
-      <button role="menuitem" data-bearbeiten="${e.id}">Bearbeiten</button>
-      ${loeschFrage === e.id
-        ? `<button role="menuitem" class="gefahr" data-loeschen="${e.id}" data-sicher="1">Wirklich löschen?</button>`
-        : `<button role="menuitem" data-loeschen="${e.id}">Löschen</button>`}
-    </div>` : ''}
-    ${kopiert === e.id ? '<div class="tb-kopiert">Kopiert ✓</div>' : ''}${kopiert === 'fehler:' + e.id ? '<div class="tb-kopiert fehler">Kopieren ging nicht</div>' : ''}
-    <div class="tb-text${auf ? ' auf' : ''}">${esc(e.text)}</div>
-    <button class="tb-weiter" data-weiter="${e.id}" hidden>${auf ? 'Weniger anzeigen ▴' : 'Weiterlesen ▾'}</button>
+      <span class="tb-mond" title="${esc(mond.name)}" aria-label="Mondphase: ${esc(mond.name)}">${mondBild(mond.anteil)}</span>`;
+}
+
+function karteHtml(e) {
+  return `<article class="tb-karte" data-oeffnen="${e.id}" tabindex="0" role="button" aria-label="Eintrag öffnen">
+    <div class="tb-kopfzeile">${kopfzeile(e)}</div>
+    <div class="tb-text">${esc(e.text)}</div>
+    <span class="tb-weiter" hidden>Weiterlesen ▾</span>
   </article>`;
+}
+
+/** Tages-Check eines Tages, nur zum Anschauen. */
+function checkHtml(e, check) {
+  const zeilen = kopierZeilen(check);
+  return `<div class="tb-check">
+    <h3>Tages-Check vom ${esc(new Date(e.t).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }))}</h3>
+    ${zeilen.length
+      ? `<ul class="list">${zeilen.map(z => { const i = z.indexOf(': '); return `<li><span>${esc(z.slice(0, i))}</span><span class="r">${esc(z.slice(i + 2))}</span></li>`; }).join('')}</ul>`
+      : '<p class="note" style="margin:0">Für diesen Tag gibt es keinen Tages-Check.</p>'}
+  </div>`;
+}
+
+function ansichtHtml(e, d, check) {
+  return `<div class="tb-ansicht" role="dialog" aria-modal="true" aria-label="Tagebucheintrag">
+    <div class="tb-ansicht-kopf">
+      <button class="tb-rund" data-aktion="schliessen" aria-label="Schließen">✕</button>
+      <span class="tb-ansicht-titel">Tagebuch</span>
+      <button class="tb-rund" data-bearbeiten="${e.id}" aria-label="Bearbeiten">✎</button>
+      <button class="tb-rund" data-aktion="menue" aria-label="Weitere Aktionen" aria-expanded="${menue}">⋯</button>
+      ${menue ? `<div class="tb-menue" role="menu">
+        ${loeschFrage === e.id
+          ? `<button role="menuitem" class="gefahr" data-loeschen="${e.id}" data-sicher="1">Wirklich löschen?</button>`
+          : `<button role="menuitem" data-loeschen="${e.id}">Löschen</button>`}
+      </div>` : ''}
+    </div>
+    <div class="tb-ansicht-inhalt">
+      <article class="tb-karte tb-gross">
+        <div class="tb-kopfzeile">${kopfzeile(e)}</div>
+        <div class="tb-text auf">${esc(e.text)}</div>
+        <label class="schalter"><input type="checkbox" id="tbMitCheck" ${d.mitCheck ? 'checked' : ''}><span class="schalter-bahn" aria-hidden="true"></span> Tages-Check mitkopieren</label>
+        <button class="btn pri voll" data-kopieren="${e.id}">Kopieren</button>
+        ${kopiert ? `<div class="tb-kopiert${kopiert === 'fehler' ? ' fehler' : ''}">${kopiert === 'fehler' ? 'Kopieren ging nicht' : 'Kopiert ✓'}</div>` : ''}
+      </article>
+      ${checkHtml(e, check)}
+    </div>
+  </div>`;
 }
 
 function listeHtml(d) {
@@ -87,13 +116,23 @@ function laengenPruefen(root) {
   root.querySelectorAll('.tb-karte').forEach(k => {
     const text = k.querySelector('.tb-text');
     const knopf = k.querySelector('.tb-weiter');
-    const auf = text.classList.contains('auf');
-    text.classList.remove('auf');
     const lang = text.scrollHeight > text.clientHeight + 2;
-    if (auf) text.classList.add('auf');
-    text.classList.toggle('lang', lang && !auf);
+    text.classList.toggle('lang', lang);
     knopf.hidden = !lang;
   });
+}
+
+/** Geöffnete Ansicht neu zeichnen (oder entfernen). */
+async function ansichtNeu(container, ctx) {
+  container.querySelector('.tb-ansicht')?.remove();
+  document.body.classList.toggle('ohne-scroll', !!offen);
+  if (!offen) return;
+  const d = await laden(ctx.speicher);
+  const e = d.eintraege.find(x => x.id === offen);
+  if (!e) { offen = null; document.body.classList.remove('ohne-scroll'); return; }
+  const tc = await ctx.speicher.lesen('tagescheck', null);
+  const check = tc && tc.tage ? tc.tage[tagSchluessel(new Date(e.t))] : null;
+  container.insertAdjacentHTML('beforeend', ansichtHtml(e, d, check));
 }
 
 function listeNeu(container, d) {
@@ -119,9 +158,9 @@ async function zeichnen(container, ctx) {
       <h2>Meine Einträge</h2><span class="tb-zahl">${d.eintraege.length}</span>
     </div>
     ${d.eintraege.length > 2 ? `<input class="eingabe tb-suche" id="tbSuche" type="search" placeholder="Suchen …" value="${esc(suche)}">` : ''}
-    <label class="schalter"><input type="checkbox" id="tbMitCheck" ${d.mitCheck ? 'checked' : ''}><span class="schalter-bahn" aria-hidden="true"></span> Tages-Check mitkopieren</label>
     <div id="tbListe"></div>`;
   listeNeu(container, d);
+  await ansichtNeu(container, ctx);
 }
 
 export default {
@@ -140,27 +179,30 @@ export default {
   },
 
   async render(container, ctx) {
-    bearbeite = null; loeschFrage = null; menue = null; kopiert = null; suche = '';
-    aufgeklappt.clear();
+    bearbeite = null; loeschFrage = null; menue = false; kopiert = null; offen = null; suche = '';
+    document.body.classList.remove('ohne-scroll');
     const speichern = d => ctx.speicher.schreiben(ID, d, SCHEMA);
 
     container.onclick = async e => {
-      const el = e.target.closest('[data-aktion],[data-kopieren],[data-bearbeiten],[data-loeschen],[data-menue],[data-weiter]');
+      const el = e.target.closest('[data-aktion],[data-kopieren],[data-bearbeiten],[data-loeschen],[data-oeffnen]');
       if (!el) {
-        if (menue && !e.target.closest('.tb-menue')) { menue = null; loeschFrage = null; listeNeu(container, await laden(ctx.speicher)); }
+        if (menue && !e.target.closest('.tb-menue')) { menue = false; loeschFrage = null; await ansichtNeu(container, ctx); }
         return;
       }
       const d = await laden(ctx.speicher);
-      if (el.dataset.menue) {
-        menue = menue === el.dataset.menue ? null : el.dataset.menue;
-        loeschFrage = null;
-        listeNeu(container, d);
+      if (el.dataset.oeffnen) {
+        offen = el.dataset.oeffnen; menue = false; loeschFrage = null; kopiert = null;
+        await ansichtNeu(container, ctx);
         return;
       }
-      if (el.dataset.weiter) {
-        const id = el.dataset.weiter;
-        if (aufgeklappt.has(id)) aufgeklappt.delete(id); else aufgeklappt.add(id);
-        listeNeu(container, d);
+      if (el.dataset.aktion === 'schliessen') {
+        offen = null; menue = false; loeschFrage = null; kopiert = null;
+        await ansichtNeu(container, ctx);
+        return;
+      }
+      if (el.dataset.aktion === 'menue') {
+        menue = !menue; loeschFrage = null;
+        await ansichtNeu(container, ctx);
         return;
       }
       if (el.dataset.kopieren) {
@@ -171,11 +213,9 @@ export default {
           const tc = await ctx.speicher.lesen('tagescheck', null);
           check = tc && tc.tage ? tc.tage[tagSchluessel(new Date(eintrag.t))] : null;
         }
-        const ok = await kopieren(kopierText(eintrag, check));
-        menue = null;
-        kopiert = ok ? eintrag.id : 'fehler:' + eintrag.id;
-        listeNeu(container, d);
-        setTimeout(() => { if (kopiert && kopiert.endsWith(eintrag.id)) { kopiert = null; const box = container.querySelector(`[data-id="${eintrag.id}"] .tb-kopiert`); if (box) box.remove(); } }, 2000);
+        kopiert = (await kopieren(kopierText(eintrag, check))) ? 'ok' : 'fehler';
+        await ansichtNeu(container, ctx);
+        setTimeout(() => { if (kopiert) { kopiert = null; container.querySelector('.tb-ansicht .tb-kopiert')?.remove(); } }, 2000);
         return;
       }
       if (el.dataset.aktion === 'speichern') {
@@ -193,17 +233,23 @@ export default {
       } else if (el.dataset.aktion === 'abbrechen') {
         bearbeite = null;
       } else if (el.dataset.bearbeiten) {
-        bearbeite = el.dataset.bearbeiten; loeschFrage = null; menue = null;
+        bearbeite = el.dataset.bearbeiten; loeschFrage = null; menue = false; offen = null;
+        document.body.classList.remove('ohne-scroll');
         await zeichnen(container, ctx);
         window.scrollTo(0, 0);
         return;
       } else if (el.dataset.loeschen) {
-        if (!el.dataset.sicher) { loeschFrage = el.dataset.loeschen; listeNeu(container, d); return; }
+        if (!el.dataset.sicher) { loeschFrage = el.dataset.loeschen; await ansichtNeu(container, ctx); return; }
         d.eintraege = d.eintraege.filter(x => x.id !== el.dataset.loeschen);
-        loeschFrage = null; menue = null;
+        loeschFrage = null; menue = false; offen = null;
       }
       await speichern(d);
       await zeichnen(container, ctx);
+    };
+
+    container.onkeydown = e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-oeffnen]')) { e.preventDefault(); e.target.click(); }
+      if (e.key === 'Escape' && offen) container.querySelector('[data-aktion="schliessen"]')?.click();
     };
 
     container.oninput = async e => {

@@ -1,12 +1,13 @@
 // Rechenlogik des Periodenmoduls – ohne Oberfläche, damit sie sich leicht testen lässt.
+// Siehe SPEC.md, Abschnitt 8.7 (Stand 0.13).
 //
-// Gespeichert wird nur eine Liste von Einträgen:
-//   { id, typ: 'wechsel', t, groesse, binde }   – neuer Tampon eingesetzt um t
-//   { id, typ: 'ende', t }                        – „Periode beendet“
-//   { id, typ: 'schmier', t, mittel }             – nur Schmierblutung: 'slipeinlage' | 'binde'
-//                                                   (ohne Tragedauer, zählt nicht zur Periode)
-// `binde` am Wechsel beschreibt die Binde beim Herausnehmen des VORHERIGEN Tampons:
-//   null (nicht angegeben) | 'sauber' | 'etwas' | 'deutlich'
+// Gespeichert wird nur eine Liste von Einträgen (schemaVersion 2):
+//   { id, typ: 'wechsel', t, groesse, fuell, auslauf }  – Tampon eingesetzt um t
+//        fuell   = wie voll er beim Herausnehmen war: 'kaum' | 'halb' | 'voll' | 'durch' | null
+//        auslauf = Binde/Slipeinlage beim Herausnehmen: 'sauber' | 'etwas' | 'deutlich' | null
+//   { id, typ: 'schutz', t, mittel }   – Binde oder Slipeinlage eingesetzt ('binde' | 'slipeinlage')
+//   { id, typ: 'raus', t }             – Tampon raus, kein neuer
+//   { id, typ: 'ende', t }             – „Periode beendet“
 // Alles andere (Perioden, Tragedauer, Stärke) wird daraus berechnet.
 
 export const GROESSEN = [
@@ -15,41 +16,46 @@ export const GROESSEN = [
   { k: 'super', t: 'Super', tropfen: 3 },
   { k: 'superplus', t: 'Super Plus', tropfen: 4 }
 ];
-export const BINDE = [
+export const AUSLAUF = [
   { k: 'sauber', t: 'sauber' },
   { k: 'etwas', t: 'etwas' },
   { k: 'deutlich', t: 'deutlich' }
 ];
-export const STUFEN = ['leicht', 'mittel', 'stark', 'sehr stark'];
-export const SCHMIER = [
-  { k: 'slipeinlage', t: 'Slipeinlage' },
-  { k: 'binde', t: 'Binde' }
+export const FUELL = [
+  { k: 'kaum', t: 'kaum', faktor: 0.25 },
+  { k: 'halb', t: 'halb', faktor: 0.5 },
+  { k: 'voll', t: 'voll', faktor: 1 },
+  { k: 'durch', t: 'durchgesickert', faktor: 1 }
 ];
-export const SCHMIER_TAGE = 60;
-
-export function schmierMittel(k) {
-  return SCHMIER.find(m => m.k === k) || SCHMIER[0];
-}
+export const SCHUTZ = [
+  { k: 'binde', t: 'Binde' },
+  { k: 'slipeinlage', t: 'Slipeinlage' }
+];
+export const STUFEN = ['leicht', 'mittel', 'stark', 'sehr stark'];
 
 export const STUNDE = 36e5;
 export const MAX_STUNDEN = 8;
 export const BALD_STUNDEN = 6;
 const NEUE_PERIODE_NACH = 72 * STUNDE;   // mehr als drei Tage Pause = neue Periode
-const AKTIV_HOECHSTENS = 24 * STUNDE;    // länger als einen Tag nichts eingetragen = kein „aktueller Tampon“ mehr
+const AKTIV_HOECHSTENS = 24 * STUNDE;    // länger als einen Tag nichts eingetragen = Periode läuft nicht mehr
 
-export function groesse(k) {
-  return GROESSEN.find(g => g.k === k) || GROESSEN[1];
-}
+export const groesse = k => GROESSEN.find(g => g.k === k) || GROESSEN[1];
+export const schutzMittel = k => SCHUTZ.find(m => m.k === k) || SCHUTZ[0];
+export const fuellText = k => (FUELL.find(f => f.k === k) || {}).t || '';
 
 /** Geschätzte Stärke als Stufen-Index (0 bis 3). */
-export function staerke(tropfen, dauerMs, binde) {
+export function staerke(tropfen, dauerMs, auslauf, fuell) {
   const stunden = Math.max(dauerMs / STUNDE, 0.5);
-  const rate = tropfen / stunden;
+  const f = FUELL.find(x => x.k === fuell);
+  const rate = tropfen * (f ? f.faktor : 1) / stunden;
   let i = rate < 0.5 ? 0 : rate < 1.2 ? 1 : rate < 2 ? 2 : 3;
-  if (binde === 'etwas') i += 1;
-  if (binde === 'deutlich') i += 2;
+  if (fuell === 'durch') i += 1;
+  if (auslauf === 'etwas') i += 1;
+  if (auslauf === 'deutlich') i += 2;
   return Math.min(i, STUFEN.length - 1);
 }
+
+const zaehltZurPeriode = e => e.typ === 'wechsel' || e.typ === 'schutz' || e.typ === 'raus';
 
 /** Teilt die Einträge in Perioden auf und berechnet für jeden Tampon die Tragedauer. */
 export function perioden(eintraege, jetzt = Date.now()) {
@@ -59,12 +65,15 @@ export function perioden(eintraege, jetzt = Date.now()) {
   let letzteZeit = -Infinity;
 
   for (const e of liste) {
-    if (e.typ === 'wechsel') {
+    if (e.typ === 'wechsel' || e.typ === 'schutz') {
       if (!aktuell || aktuell.ende != null || e.t - letzteZeit > NEUE_PERIODE_NACH) {
-        aktuell = { start: e.t, ende: null, wechsel: [] };
+        aktuell = { start: e.t, ende: null, eintraege: [] };
         ergebnis.push(aktuell);
       }
-      aktuell.wechsel.push(e);
+      aktuell.eintraege.push(e);
+      letzteZeit = e.t;
+    } else if (e.typ === 'raus' && aktuell && aktuell.ende == null) {
+      aktuell.eintraege.push(e);
       letzteZeit = e.t;
     } else if (e.typ === 'ende' && aktuell && aktuell.ende == null) {
       aktuell.ende = e.t;
@@ -72,21 +81,26 @@ export function perioden(eintraege, jetzt = Date.now()) {
   }
 
   for (const p of ergebnis) {
-    const letzter = p.wechsel[p.wechsel.length - 1];
+    const letzter = p.eintraege[p.eintraege.length - 1];
     p.laeuft = p.ende == null && jetzt - letzter.t < AKTIV_HOECHSTENS;
-    p.tampons = p.wechsel.map((w, i) => {
-      const naechster = p.wechsel[i + 1];
+    p.letzteZeit = p.ende != null ? p.ende : letzter.t;
+    p.tampons = [];
+    p.eintraege.forEach((w, i) => {
+      if (w.typ !== 'wechsel') return;
+      // Ein Tampon endet beim nächsten Tampon, bei „Tampon raus“ oder bei „Periode beendet“.
+      const naechster = p.eintraege.slice(i + 1).find(x => x.typ === 'wechsel' || x.typ === 'raus');
       const bis = naechster ? naechster.t : (p.ende != null ? p.ende : (p.laeuft ? jetzt : null));
       const fertig = !!naechster || p.ende != null;
       const dauer = bis == null ? null : Math.max(0, bis - w.t);
-      const binde = naechster ? naechster.binde || null : null;
       const g = groesse(w.groesse);
-      return {
-        id: w.id, t: w.t, groesse: g, dauer, fertig, binde,
-        stufe: dauer == null ? null : staerke(g.tropfen, dauer, binde)
-      };
+      p.tampons.push({
+        id: w.id, t: w.t, groesse: g, dauer, fertig, auslauf: w.auslauf || null, fuell: w.fuell || null,
+        stufe: dauer == null ? null : staerke(g.tropfen, dauer, w.auslauf, w.fuell)
+      });
     });
-    p.letzteZeit = p.ende != null ? p.ende : letzter.t;
+    const letzterTampon = p.tampons[p.tampons.length - 1];
+    p.aktuellerTampon = letzterTampon && !letzterTampon.fertig && p.laeuft ? letzterTampon : null;
+    p.letzterSchutz = [...p.eintraege].reverse().find(x => x.typ === 'schutz') || null;
   }
   return ergebnis;
 }
@@ -125,11 +139,11 @@ export function starkeBlutung(p) {
   const fertig = p.tampons.filter(t => t.fertig);
   const letzte3 = fertig.slice(-3);
   const grossUndSchnell = letzte3.length === 3 &&
-    letzte3.every(t => t.groesse.tropfen >= 3 && t.dauer <= 2 * STUNDE);
+    letzte3.every(t => t.groesse.tropfen >= 3 && t.dauer <= 2 * STUNDE && !['kaum', 'halb'].includes(t.fuell));
   const letzte2 = fertig.slice(-2);
-  const bindeDeutlich = letzte2.length === 2 &&
-    letzte2.every(t => t.binde === 'deutlich' && t.dauer <= 3 * STUNDE);
-  return grossUndSchnell || bindeDeutlich;
+  const auslaufDeutlich = letzte2.length === 2 &&
+    letzte2.every(t => t.auslauf === 'deutlich' && t.dauer <= 3 * STUNDE);
+  return grossUndSchnell || auslaufDeutlich;
 }
 
 /** Übersicht früherer Perioden: Beginn, Dauer in Tagen, Abstand zum vorigen Beginn. */
@@ -142,15 +156,24 @@ export function uebersicht(liste) {
   }));
 }
 
-/** Schmierblutung der letzten Tage, nach Kalendertag gruppiert (neuester zuerst). */
-export function schmierTage(eintraege, jetzt = Date.now(), tage = SCHMIER_TAGE) {
-  const tageMap = new Map();
-  for (const e of [...eintraege].filter(e => e.typ === 'schmier').sort((a, b) => b.t - a.t)) {
-    if (kalenderTage(e.t, jetzt) >= tage) continue;
-    const d = new Date(e.t);
-    const k = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-    if (!tageMap.has(k)) tageMap.set(k, { t: e.t, mittel: [] });
-    tageMap.get(k).mittel.push(schmierMittel(e.mittel).t);
-  }
-  return [...tageMap.values()].map(x => ({ t: x.t, mittel: x.mittel.reverse() }));
+/** Migration 1 → 2: Binden-Angabe an den Tampon, den sie beschreibt; Schmierblutung → Binde/Slipeinlage. */
+export function migriere(daten, von = 1) {
+  if (!daten || !Array.isArray(daten.eintraege) || von >= 2) return daten;
+  const sortiert = [...daten.eintraege].sort((a, b) => a.t - b.t);
+  const neu = sortiert.map(e => ({ ...e }));
+  neu.forEach((e, i) => {
+    if (e.typ === 'wechsel') {
+      if (e.binde) {
+        const vorher = neu.slice(0, i).reverse().find(x => x.typ === 'wechsel');
+        if (vorher && !vorher.auslauf) vorher.auslauf = e.binde;
+      }
+      delete e.binde;
+      if (e.auslauf === undefined) e.auslauf = null;
+      if (e.fuell === undefined) e.fuell = null;
+    } else if (e.typ === 'schmier') {
+      e.typ = 'schutz';
+      e.mittel = e.mittel === 'binde' ? 'binde' : 'slipeinlage';
+    }
+  });
+  return { ...daten, eintraege: neu };
 }
