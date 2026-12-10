@@ -9,7 +9,6 @@ export const WAAGE = [
   { k: 'bmi', t: 'BMI', e: '' }
 ];
 export const UMFAENGE = [
-  { k: 'hals', t: 'Hals', h: 'knapp unter dem Kehlkopf' },
   { k: 'oberarmL', t: 'Oberarm links', h: 'dickste Stelle, Arm locker hängend' },
   { k: 'oberarmR', t: 'Oberarm rechts', h: 'dickste Stelle, Arm locker hängend' },
   { k: 'brust', t: 'Brust', h: 'dickste Stelle, im normalen BH' },

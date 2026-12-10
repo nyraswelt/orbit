@@ -1,13 +1,18 @@
 // Modul „Medikamente“ – siehe SPEC.md, Abschnitt 7.4.
 
-import { esc, icon } from '../../core/ui.js';
+import { esc, icon, tagSchluessel } from '../../core/ui.js';
 import {
   ARTEN, BESTAND_KNAPP, leer, neueId, zeitenLesen, dosenLesen, mittelVon, tagesplan, pruefen,
-  einnehmen, zuruecknehmen, bedarfHeute, hinweiseEinspielen
+  einnehmen, zuruecknehmen, bedarfHeute, hinweiseEinspielen,
+  tagStatus, tagDetails, monatZusammenfassung, gesternOffen, nachtragen, migriere
 } from './logik.js';
 
 const ID = 'medikamente';
-const SCHEMA = 1;
+const SCHEMA = 2;
+const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+
+let kalMonat = null;       // { j, m } – angezeigter Monat im Einnahme-Kalender
+let kalTag = null;         // ausgewählter Tag 'JJJJ-MM-TT'
 
 let meldungen = [];        // Hinweise nach dem letzten Abhaken (im Modul und auf „Heute“)
 let meldungOrt = 'tag';    // in welcher Karte die Hinweise erscheinen: 'tag' | 'bedarf' | 'hinweise'
@@ -214,10 +219,97 @@ function regelKarte(d) {
   </details>`;
 }
 
+/** Einnahme-Kalender für wichtige Medikamente (Monatsansicht). */
+function kalenderKarte(d) {
+  if (!d.mittel.some(m => m.art === 'wichtig' && (m.zeiten || []).length)) return '';
+  const heute = tagSchluessel();
+  if (!kalMonat) { const n = new Date(); kalMonat = { j: n.getFullYear(), m: n.getMonth() }; }
+  const { j, m } = kalMonat;
+  const erster = new Date(j, m, 1);
+  const versatz = (erster.getDay() + 6) % 7;
+  const tage = new Date(j, m + 1, 0).getDate();
+  const zellen = [];
+  for (let i = 0; i < versatz; i++) zellen.push('<span class="mk-leer"></span>');
+  for (let t = 1; t <= tage; t++) {
+    const tag = tagSchluessel(new Date(j, m, t));
+    const st = tagStatus(d, tag, heute);
+    const zeichen = { ok: '✓', teil: '◐', vergessen: '●', offen: '' }[st] || '';
+    zellen.push(`<button class="mk-tag ${st ? 'mk-' + st : ''}${tag === heute ? ' heute' : ''}${tag === kalTag ? ' gewaehlt' : ''}" data-kal-tag="${tag}" ${st ? '' : 'disabled'}
+      aria-label="${t}. ${MONATE[m]}${st ? `: ${{ ok: 'alles genommen', teil: 'teilweise', vergessen: 'vergessen', offen: 'heute noch offen' }[st]}` : ''}">
+      <span>${t}</span><i aria-hidden="true">${zeichen}</i></button>`);
+  }
+  const z = monatZusammenfassung(d, j, m, heute);
+  let details = '';
+  if (kalTag && kalTag.startsWith(`${j}-${String(m + 1).padStart(2, '0')}`)) {
+    const liste = tagDetails(d, kalTag);
+    const vergangen = kalTag <= heute;
+    details = `<div class="mk-details">
+      <b>${new Date(kalTag + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</b>
+      ${liste.map(x => `<div class="mk-zeile">
+        <span>${esc(x.mittel.name)} <small class="note-i">${x.slot} Uhr</small></span>
+        ${x.einnahme ? `<span class="mk-ok">✓ ${uhr(x.einnahme.t)}</span>` : vergangen ? `<span class="mk-nach">
+          <input class="eingabe" type="time" value="${x.slot}" aria-label="Uhrzeit nachtragen">
+          <button class="mini" data-nachtragen="${x.mittel.id}|${x.slot}|${kalTag}">Nachtragen</button></span>` : '<span class="note-i">noch offen</span>'}
+      </div>`).join('')}
+    </div>`;
+  }
+  return `<section class="card mk">
+    <h2>Einnahme-Kalender <small>wichtige Medikamente</small></h2>
+    <div class="mk-kopf">
+      <button class="mini" data-kal-monat="-1" aria-label="Voriger Monat">‹</button>
+      <b>${MONATE[m]} ${j}</b>
+      <button class="mini" data-kal-monat="1" aria-label="Nächster Monat">›</button>
+    </div>
+    <div class="mk-woche">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(w => `<span>${w}</span>`).join('')}</div>
+    <div class="mk-raster">${zellen.join('')}</div>
+    <p class="note" style="margin:8px 0 0">${z.gezaehlt ? `${MONATE[m]}: ${z.ok} von ${z.gezaehlt} ${z.gezaehlt === 1 ? 'Tag' : 'Tagen'} alles genommen.` : 'In diesem Monat gibt es noch nichts zu zählen.'}</p>
+    <div class="mk-legende"><span><i class="mk-ok">✓</i> genommen</span><span><i class="mk-teil">◐</i> teilweise</span><span><i class="mk-vergessen">●</i> vergessen</span></div>
+    ${details}
+  </section>`;
+}
+
+/** Hinweis für gestern offen gebliebene wichtige Medikamente (Heute-Karte). */
+function gesternHinweis(d) {
+  const g = gesternOffen(d);
+  if (!g.offen.length) return '';
+  const namen = [...new Set(g.offen.map(x => x.mittel.name))].join(', ');
+  return `<div class="alert warn mk-gestern">
+    <div>Gestern ${esc(namen)} nicht abgehakt.</div>
+    <div class="btns"><button class="mini" data-gestern-ok="${g.tag}">Doch genommen</button>
+    <button class="mini" data-gestern-vergessen="${g.tag}">Stimmt, vergessen</button></div>
+  </div>`;
+}
+
+/** Tipps im Kalender und im Gestern-Hinweis. Gibt true zurück, wenn gespeichert werden muss. */
+function kalenderAktion(d, el) {
+  if (el.dataset.kalMonat) {
+    const n = new Date(kalMonat.j, kalMonat.m + Number(el.dataset.kalMonat), 1);
+    kalMonat = { j: n.getFullYear(), m: n.getMonth() }; kalTag = null;
+    return false;
+  }
+  if (el.dataset.kalTag) { kalTag = kalTag === el.dataset.kalTag ? null : el.dataset.kalTag; return false; }
+  if (el.dataset.nachtragen) {
+    const [mittelId, slot, tag] = el.dataset.nachtragen.split('|');
+    const feld = el.parentElement.querySelector('input[type="time"]');
+    nachtragen(d, mittelId, tag, slot, feld && feld.value ? feld.value : slot);
+    return true;
+  }
+  if (el.dataset.gesternOk) {
+    for (const x of gesternOffen(d).offen) nachtragen(d, x.mittel.id, el.dataset.gesternOk, x.slot, x.slot);
+    return true;
+  }
+  if (el.dataset.gesternVergessen) {
+    d.vergessenGesehen = [...(d.vergessenGesehen || []), el.dataset.gesternVergessen].slice(-60);
+    return true;
+  }
+  return false;
+}
+const KAL_ZIELE = '[data-kal-monat],[data-kal-tag],[data-nachtragen],[data-gestern-ok],[data-gestern-vergessen]';
+
 async function zeichnen(container, ctx) {
   const d = await laden(ctx.speicher);
   const jetzt = Date.now();
-  container.innerHTML = tagesKarte(d, jetzt) + bedarfKarte(d, jetzt) + hinweisKarte(d) + mittelKarte(d) + regelKarte(d);
+  container.innerHTML = gesternHinweis(d) + tagesKarte(d, jetzt) + bedarfKarte(d, jetzt) + hinweisKarte(d) + kalenderKarte(d) + mittelKarte(d) + regelKarte(d);
 }
 
 /** Abhaken oder zurücknehmen einer festen Einnahme. Setzt `meldungen`. */
@@ -251,20 +343,28 @@ export default {
   schemaVersion: SCHEMA,
   heuteRang: 20,
 
-  migrate(daten) { return daten; },
+  migrate(daten, von) { return migriere(daten, von); },
 
   async render(container, ctx) {
     meldungen = [];
     meldungOrt = 'tag';
     loeschFrage = null;
     zeitEdit = null;
+    kalMonat = null; kalTag = null;
     const neu = async d => { await speichern(ctx.speicher, d); await zeichnen(container, ctx); };
 
     container.onclick = async e => {
-      const el = e.target.closest(`${PLAN_ZIELE},[data-bedarf],[data-zurueck],[data-regel-weg],[data-mittel-weg],[data-aktion]`);
+      const el = e.target.closest(`${PLAN_ZIELE},${KAL_ZIELE},[data-bedarf],[data-zurueck],[data-regel-weg],[data-mittel-weg],[data-aktion]`);
       if (!el) return;
       if (el.dataset.aktion === 'einspielen') { container.querySelector('#hinweisDatei').click(); return; }
       const d = await laden(ctx.speicher);
+      if (el.matches(KAL_ZIELE)) {
+        const y = window.scrollY;
+        if (kalenderAktion(d, el)) await speichern(ctx.speicher, d);
+        await zeichnen(container, ctx);
+        window.scrollTo(0, y);
+        return;
+      }
       meldungOrt = el.dataset.bedarf || el.dataset.zurueck ? 'bedarf' : 'tag';
       if (el.matches(PLAN_ZIELE)) {
         planAktion(d, el);
@@ -308,7 +408,7 @@ export default {
         };
         if (!daten.name) return;
         if (id) Object.assign(mittelVon(d, id), daten);
-        else d.mittel.push({ id: neueId(), ...daten });
+        else d.mittel.push({ id: neueId(), angelegt: tagSchluessel(), ...daten });
         loeschFrage = null;
       } else if (f.matches('[data-regel-form]')) {
         if (werte.a === werte.b) return;
@@ -341,12 +441,14 @@ export default {
   async today(ctx) {
     const d = await laden(ctx.speicher);
     const plan = tagesplan(d);
-    if (!plan.length) return '';
+    const gestern = gesternHinweis(d);
+    if (!plan.length && !gestern) return '';
     const offen = plan.filter(p => !p.einnahme).length;
     const html = `<section class="card" data-heute="${ID}">
+      ${gestern}
       <div class="row" style="justify-content:space-between">
         <div class="row"><span class="ic alltag">${icon('pill')}</span>
-          <div><b>Medikamente</b><div class="note" style="margin:0">${offen ? `${offen} von ${plan.length} offen` : 'Alles genommen ✓'}</div></div>
+          <div><b>Medikamente</b><div class="note" style="margin:0">${!plan.length ? '' : offen ? `${offen} von ${plan.length} offen` : 'Alles genommen ✓'}</div></div>
         </div>
         <a class="btn" href="#modul-${ID}" style="display:grid;place-items:center;text-decoration:none">Öffnen</a>
       </div>
@@ -358,10 +460,11 @@ export default {
   },
 
   async todayClick(e, ctx) {
-    const el = e.target.closest(PLAN_ZIELE);
+    const el = e.target.closest(`${PLAN_ZIELE},[data-gestern-ok],[data-gestern-vergessen]`);
     if (!el) return false;
     const d = await laden(ctx.speicher);
-    planAktion(d, el);
+    if (el.matches('[data-gestern-ok],[data-gestern-vergessen]')) kalenderAktion(d, el);
+    else planAktion(d, el);
     await speichern(ctx.speicher, d);
     return true;
   }

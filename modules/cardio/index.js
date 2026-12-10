@@ -1,6 +1,7 @@
 // Modul „Cardio & Sport“ – siehe SPEC.md, Abschnitt 8.3 (Stand 0.13).
 
 import { esc, icon } from '../../core/ui.js';
+import { profilLaden, alterVon } from '../../core/profil.js';
 import {
   FELDER, ORTE, SPORTARTEN, leer, neueId, sportart, felderVon, zahl, minSek, zeitText,
   kennzahlen, wochenStart, woche, letzteWochen, gehTrend
@@ -17,9 +18,15 @@ let gespeichert = null;   // kurze Rückmeldung
 async function laden(speicher) {
   const d = await speicher.lesen(ID, null);
   const l = leer();
-  return d ? { ...l, ...d, einstellungen: { ...l.einstellungen, ...(d.einstellungen || {}) } } : l;
+  const x = d ? { ...l, ...d, einstellungen: { ...l.einstellungen, ...(d.einstellungen || {}) } } : l;
+  // Maximalpuls: eingetragen, sonst grob aus dem Alter im Profil (220 − Alter).
+  const alter = alterVon((await profilLaden(speicher)).geburt);
+  x.pulsSchaetzung = alter != null ? 220 - alter : null;
+  x.maxPuls = x.einstellungen.maxPuls || x.pulsSchaetzung;
+  return x;
 }
-const speichern = (speicher, d) => speicher.schreiben(ID, d, SCHEMA);
+const ohneBerechnet = d => { const { pulsSchaetzung, maxPuls, ...rest } = d; return rest; };
+const speichern = (speicher, d) => speicher.schreiben(ID, ohneBerechnet(d), SCHEMA);
 
 const datumZeit = t => new Date(t).toLocaleString('de-DE', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const fuerFeld = t => { const d = new Date(t); const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; };
@@ -29,7 +36,7 @@ const alleSport = d => [...SPORTARTEN, ...d.eigene];
 /* ---------- Bausteine ---------- */
 
 function wocheKarte(d) {
-  const w = woche(d.einheiten, wochenStart(Date.now()), d.einstellungen.maxPuls);
+  const w = woche(d.einheiten, wochenStart(Date.now()), d.maxPuls);
   const verlauf = letzteWochen(d.einheiten, 6);
   const maxMin = Math.max(30, ...verlauf.map(v => v.minuten));
   const summeZonen = w.zonen.reduce((a, b) => a + b, 0);
@@ -140,10 +147,8 @@ function einstellungenKarte(d) {
   return `<details class="card" data-auf="einstellungen">
     <summary><b>Einstellungen</b></summary>
     <label class="ca-feld ca-breit"><span>Maximalpuls <small>bpm, für die Zonen-Schätzung</small></span>
-      <input class="eingabe" id="caMaxPuls" inputmode="numeric" value="${d.einstellungen.maxPuls ?? ''}"></label>
-    <p class="note">Wenn du ihn nicht kennst: Die Apple Watch zeigt in den Herzfrequenzzonen deine Zonengrenzen; die Obergrenze von Zone 5 ist ungefähr dein Maximalpuls.</p>
-    <label class="ca-feld ca-breit"><span>Bahnlänge beim Schwimmen <small>m</small></span>
-      <input class="eingabe" id="caBahn" inputmode="numeric" value="${d.einstellungen.bahnlaenge ?? 25}"></label>
+      <input class="eingabe" id="caMaxPuls" inputmode="numeric" value="${d.einstellungen.maxPuls ?? ''}" placeholder="${d.pulsSchaetzung ? `geschätzt ${d.pulsSchaetzung}` : ''}"></label>
+    <p class="note">${d.einstellungen.maxPuls ? '' : d.pulsSchaetzung ? `Solange hier nichts steht, nimmt Orbit grob 220 minus dein Alter (${d.pulsSchaetzung}). ` : 'Mit deinem Geburtsdatum im Profil kann Orbit den Maximalpuls grob schätzen. '}Genauer: Die Apple Watch zeigt in den Herzfrequenzzonen deine Zonengrenzen; die Obergrenze von Zone 5 ist ungefähr dein Maximalpuls.</p>
     ${d.eigene.length ? `<div class="lbl">Eigene Sportarten</div><ul class="list">${d.eigene.map(s => `<li><span>${esc(s.t)}</span>
       <button class="mini" data-eigene-weg="${esc(s.k)}">Entfernen</button></li>`).join('')}</ul>
       <p class="note">Entfernen blendet die Sportart nur aus der Auswahl aus; gespeicherte Einheiten bleiben.</p>` : ''}
@@ -271,10 +276,9 @@ export default {
     };
 
     container.onchange = async e => {
-      if (e.target.id !== 'caMaxPuls' && e.target.id !== 'caBahn') return;
+      if (e.target.id !== 'caMaxPuls') return;
       const d = await laden(ctx.speicher);
-      if (e.target.id === 'caMaxPuls') d.einstellungen.maxPuls = zahl(e.target.value) ? Math.round(zahl(e.target.value)) : null;
-      if (e.target.id === 'caBahn') d.einstellungen.bahnlaenge = zahl(e.target.value) || 25;
+      d.einstellungen.maxPuls = zahl(e.target.value) ? Math.round(zahl(e.target.value)) : null;
       await speichern(ctx.speicher, d);
       await neu();
     };
@@ -284,7 +288,7 @@ export default {
 
   async today(ctx) {
     const d = await laden(ctx.speicher);
-    const w = woche(d.einheiten, wochenStart(Date.now()), d.einstellungen.maxPuls);
+    const w = woche(d.einheiten, wochenStart(Date.now()), d.maxPuls);
     if (!w.einheiten) return '';
     return `<section class="card">
       <div class="row" style="justify-content:space-between">

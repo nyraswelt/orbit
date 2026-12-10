@@ -6,9 +6,10 @@ export default geplantesModul({
   area: "fitness",
   title: "Wochenplan",
   icon: "week",
-  beschreibung: "Kraft, Cardio, Ruhetage",
+  beschreibung: "Kraft, Cardio, Ruhetage, Muskel-Ampel",
   plan: [
     "Verteilt Kraft, Cardio, Mobilität und Ruhetage auf die Woche",
-    "Berücksichtigt Termine und Tages-Check"
+    "Berücksichtigt Termine und Tages-Check",
+    "Mit Muskel-Ampel: Was kommt diese Woche zu kurz?"
   ]
 });

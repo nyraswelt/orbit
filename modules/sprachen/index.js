@@ -3,7 +3,7 @@
 // dazu Wiederholung der fälligen Karten und Probegespräche.
 
 import { esc, icon } from '../../core/ui.js';
-import { vorlesen, inSchleife, stoppen, vergleichen, GESCHWINDIGKEITEN } from '../../core/sprache.js';
+import { vorlesen, inSchleife, stoppen, vergleichen, stimmeVorhanden, GESCHWINDIGKEITEN } from '../../core/sprache.js';
 import { beantworten, neuerStand } from '../../core/wiederholung.js';
 import { kurs } from './kurse.js';
 import {
@@ -375,6 +375,16 @@ function neu(ansicht, extra = {}) {
   z = { ansicht, modulId: z.modulId, ...extra };
 }
 
+/** Hinweis, wenn nichts zu hören ist (keine polnische Stimme oder Fehler). Ein Mal pro Ansicht. */
+function tonHinweis(container) {
+  if (container.querySelector('.ton-hinweis')) return;
+  const div = document.createElement('div');
+  div.className = 'alert info ton-hinweis';
+  div.setAttribute('role', 'status');
+  div.textContent = 'Kein Ton? Schalte den Stummschalter aus und lade unter Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen eine polnische Stimme (z. B. „Zosia“).';
+  container.prepend(div);
+}
+
 export default {
   id: ID,
   area: 'alltag',
@@ -398,7 +408,8 @@ export default {
 
       if ((x = el('[data-hoeren]'))) {
         stoppen(); schleifeText = null;
-        vorlesen(x.dataset.hoeren, K.stimme, GESCHWINDIGKEITEN[x.dataset.tempo] || GESCHWINDIGKEITEN.normal);
+        vorlesen(x.dataset.hoeren, K.stimme, GESCHWINDIGKEITEN[x.dataset.tempo] || GESCHWINDIGKEITEN.normal)
+          .then(ok => { if (!ok || !stimmeVorhanden(K.stimme)) tonHinweis(container); });
         if (container.querySelector('[data-schleife].an')) await neuZeichnen();
         return;
       }

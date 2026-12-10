@@ -1,6 +1,6 @@
 // Zentrale Liste aller Module.
 // Ein neues Modul = ein neuer Ordner unter modules/ plus eine Zeile hier.
-// Die Reihenfolge hier ist die Reihenfolge der Kacheln.
+// Die Reihenfolge der Kacheln steht in KACHELN (je Bereich, null = Lücke).
 
 import sprachen from './sprachen/index.js';
 import zeit from './zeit/index.js';
@@ -18,7 +18,7 @@ import kraft from './kraft/index.js';
 import cardio from './cardio/index.js';
 import mobilitaet from './mobilitaet/index.js';
 import wochenplan from './wochenplan/index.js';
-import ampel from './ampel/index.js';
+// Muskel-Ampel ist seit 0.14 Teil des Wochenplans (SPEC 8.5).
 import periode from './periode/index.js';
 import koerper from './koerper/index.js';
 import tagebuch from './tagebuch/index.js';
@@ -39,8 +39,13 @@ export const MODULE = [
   cardio,
   mobilitaet,
   wochenplan,
-  ampel,
   periode,
   koerper,
   tagebuch
 ];
+
+/** Reihenfolge der Kacheln, je zwei nebeneinander (SPEC 9). null = freie Stelle. */
+export const KACHELN = {
+  alltag: ['kalender', 'zeit', 'finanzen', 'sprachen', 'medikamente', null, 'einkauf', 'vorrat', 'fristen', 'dokumente'],
+  fitness: ['tagescheck', 'wochenplan', 'kraft', 'cardio', 'mobilitaet', 'koerper', 'periode', 'tagebuch']
+};

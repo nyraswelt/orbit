@@ -6,6 +6,7 @@ import {
   imZeitraum, vergleich, richtungZiel, pfeil, hinweis
 } from './logik.js';
 import { perioden, laufendePeriode } from '../periode/logik.js';
+import { profilLaden } from '../../core/profil.js';
 
 const ID = 'koerper';
 const SCHEMA = 1;
@@ -20,7 +21,10 @@ let foto = undefined;       // im Formular: undefined = unverändert, null = ent
 async function laden(speicher) {
   const d = await speicher.lesen(ID, null);
   const l = leer();
-  return d ? { ...l, ...d, einstellungen: { ...l.einstellungen, ...(d.einstellungen || {}) } } : l;
+  const x = d ? { ...l, ...d, einstellungen: { ...l.einstellungen, ...(d.einstellungen || {}) } } : l;
+  // Größe kommt seit 0.14 aus dem Profil (für den BMI).
+  x.einstellungen.groesse = (await profilLaden(speicher)).groesse || x.einstellungen.groesse || null;
+  return x;
 }
 const speichern = (speicher, d) => speicher.schreiben(ID, d, SCHEMA);
 
@@ -185,9 +189,8 @@ function fruehereKarte(d) {
 function einstellungenKarte(d) {
   return `<details class="card" data-auf="einstellungen">
     <summary><b>Einstellungen</b></summary>
-    <label class="ca-feld ca-breit"><span>Körpergröße <small>cm, für den BMI</small></span>
-      <input class="eingabe" id="koGroesse" inputmode="numeric" value="${d.einstellungen.groesse ?? ''}"></label>
-    <label class="schalter" style="margin-top:12px"><input type="checkbox" id="koZahlenAus" ${d.einstellungen.zahlenAus ? 'checked' : ''}><span class="schalter-bahn" aria-hidden="true"></span> Zahlen ausblenden, nur Pfeile zeigen</label>
+    <p class="note" style="margin-top:0">Die Körpergröße für den BMI steht im <a href="#mehr">Profil</a>${d.einstellungen.groesse ? ` (${d.einstellungen.groesse} cm)` : ''}.</p>
+    <label class="schalter"><input type="checkbox" id="koZahlenAus" ${d.einstellungen.zahlenAus ? 'checked' : ''}><span class="schalter-bahn" aria-hidden="true"></span> Zahlen ausblenden, nur Pfeile zeigen</label>
   </details>`;
 }
 
@@ -301,10 +304,9 @@ export default {
         } catch { /* Bild ließ sich nicht lesen – Formular bleibt, wie es ist */ }
         return;
       }
-      if (e.target.id === 'koGroesse' || e.target.id === 'koZahlenAus') {
+      if (e.target.id === 'koZahlenAus') {
         const d = await laden(ctx.speicher);
-        if (e.target.id === 'koGroesse') d.einstellungen.groesse = zahl(e.target.value) ? Math.round(zahl(e.target.value)) : null;
-        else d.einstellungen.zahlenAus = e.target.checked;
+        d.einstellungen.zahlenAus = e.target.checked;
         await speichern(ctx.speicher, d); await neu();
       }
     };
@@ -334,7 +336,10 @@ export default {
         return;
       }
       // Messung
-      const waage = {}, umfaenge = {};
+      const alteMessung = form.id ? d.messungen.find(m => m.id === form.id) : null;
+      const waage = {};
+      // Werte, die nicht mehr abgefragt werden (z. B. Hals seit 0.14), bleiben beim Bearbeiten erhalten.
+      const umfaenge = alteMessung ? Object.fromEntries(Object.entries(alteMessung.umfaenge || {}).filter(([k]) => !UMFAENGE.some(u => u.k === k))) : {};
       for (const [k, v] of Object.entries(w)) {
         const [gruppe, feld] = k.split('.');
         const n = zahl(v);
