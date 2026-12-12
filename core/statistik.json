@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-10",
- "dateien": 65,
- "zeilen": 13078,
+ "stand": "2026-12-12",
+ "dateien": 66,
+ "zeilen": 13173,
  "megabyte": 1.2,
  "nachArt": [
   {
@@ -26,8 +26,8 @@
   },
   {
    "art": "Spec und Anleitungen",
-   "dateien": 3,
-   "zeilen": 557
+   "dateien": 4,
+   "zeilen": 652
   },
   {
    "art": "Bilder und Symbole",

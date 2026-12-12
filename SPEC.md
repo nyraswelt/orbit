@@ -1,6 +1,6 @@
 # Orbit – Spezifikation
 
-Stand: 10.12.2026 · Version 0.14
+Stand: 12.12.2026 · Version 0.15
 
 Diese Datei beschreibt, was die App können soll und nach welchen Regeln sie gebaut wird. Sie ist die Grundlage für jede Arbeit am Code: **Erst wird hier geändert, dann im Code.** Wer an Orbit arbeitet, Mensch oder KI, liest diese Datei zuerst.
 
@@ -33,6 +33,16 @@ Anlass war ein bestehendes PC-Programm eines Freundes mit ähnlichen Funktionen.
 - **Hosting:** öffentliches GitHub-Repository mit GitHub Pages (kostenlos). Fremde können den Code lesen, aber nichts verändern; die Daten der Nutzerin liegen nie im Repository. Das GitHub-Konto ist mit Zwei-Faktor-Anmeldung geschützt. Im Projekt gibt es keine Passwörter oder Schlüssel.
 - **Sprachausgabe:** Web Speech API (`speechSynthesis`), Stimme passend zur Sprache (für Polnisch `pl-PL`).
 - **Spracheingabe:** über die Diktierfunktion der iPhone-Tastatur in ein Textfeld (eine Web-App darf auf dem iPhone nicht zuverlässig selbst aufs Mikrofon zugreifen).
+
+### Geplant: Umzug auf eine echte iPhone-App (Swift)
+
+Stand 0.15, Entscheidung der Nutzerin. Orbit wird als native App in Swift (SwiftUI) neu gebaut, damit Apple Health (Puls, Schlaf, Workouts) und die Apple Watch automatisch angebunden sind, Erinnerungen zuverlässig kommen und Polnisch auch im Stummmodus zu hören ist. Die Arbeit läuft mit Claude Code auf dem MacBook der Nutzerin (Xcode); gesteuert wird vom PC aus. Details, Geräte und Reihenfolge stehen in `UEBERGABE.md`.
+
+- **Diese Spec bleibt die Beschreibung der Funktionen.** Was in den Abschnitten 6 bis 9 steht, gilt auch für die Swift-App. Die Technik-Punkte oben (HTML, IndexedDB, Service Worker, GitHub Pages) gelten nur für die Web-App.
+- **Die Web-App bleibt in Betrieb**, bis die Swift-App alles kann. Bis dahin muss das Repository **öffentlich** bleiben, sonst schaltet GitHub Pages die Seite ab (passiert am 11.12.2026: 404-Fehler).
+- **Datenumzug:** Die Swift-App liest die Sicherungsdatei der Web-App (Abschnitt 9) einmal ein. JSON bleibt das Format für Sicherungen, Startdateien und den Finanzen-Ablauf.
+- **Kostenloser Apple-Account:** Die App muss alle 7 Tage vom Mac neu aufs iPhone gespielt werden (drüber installieren, nie löschen, sonst sind die Daten weg). Höchstens 3 eigene Apps gleichzeitig.
+- **Daten** liegen in der App auf dem iPhone; Health-Daten werden nur gelesen, nachdem die Nutzerin zugestimmt hat. Nichts davon kommt ins Repository.
 
 ### Bekannte Grenzen von Web-Apps auf dem iPhone
 
@@ -293,6 +303,15 @@ Stand 0.14. Angelehnt an die Budget-Tabelle, die die Nutzerin mit Claude führt.
 
 **Datei** (JSON, nur auf dem Gerät, nie im Repository): `{ "orbit": "finanzen", "version": 1, "einkommen": [...], "fixkosten": [...], "budgets": {...}, "buchungen": [...], "toepfe": [...], "schulden": [...], "hinweise": ["…"] }`. Alle Teile sind freiwillig. `hinweise` sind Punkte, die die Nutzerin prüfen soll (z. B. geschätzte Beträge); sie erscheinen als Karte „Bitte prüfen“ und lassen sich abhaken. Fixkosten, Töpfe und Schulden werden über den Namen zugeordnet (vorhandene aktualisiert), Buchungen werden ergänzt; doppelte Buchungen (gleiches Datum, gleicher Betrag, gleicher Text) werden übersprungen.
 
+**Geplant (0.15, noch nicht gebaut – erst bauen, wenn die Nutzerin es freigibt)**
+- **Umbuchungen mit „von“ und „nach“:** Konto oder Topf auf beiden Seiten (Girokonto oder einer der Töpfe), mit Betrag. Giro → Topf erhöht den Topf und erscheint in der Monatsrechnung als „gespart“; Topf → Giro senkt ihn und erscheint als „aus Töpfen geholt“. Hin und zurück im selben Monat gleicht sich aus. Beispiele: Giro → Notgroschen, Rücklage → Giro, Tagesgeld ↔ Giro.
+- **„Geld kam aus Topf …“** bei einer Ausgabe (z. B. eine Jahresversicherung aus einem Rücklagen-Topf): legt die passende Umbuchung Topf → Giro mit an, sodass „übrig“ im Monat nicht sinkt. In echt wird erst vom Sparkonto aufs Girokonto umgebucht und dann vom Girokonto gezahlt.
+- **Fixkosten verknüpfen:** Eine Fixkosten-Position kann auf einen Topf oder eine Schuld zeigen, egal welche Kategorie sie hat. Auf einen Topf: Der Topf wächst am Buchungstag um den Betrag (eine automatische Umbuchung Giro → Topf, z. B. eine monatliche Sparrate). Auf eine Schuld: Die Schuld sinkt um den Betrag; die Rate der Schuld kommt dann aus der Fixkosten-Position (z. B. eine Kreditrate). **Ändert sich der Betrag, gilt das erst ab der nächsten Buchung**; vergangene Monate bleiben, wie sie waren.
+- **Sonderzahlung** bei jeder Schuld: Betrag und Datum, Geld kommt vom Girokonto oder aus einem Topf. Eine einmalige Rückzahlung (Schuld ohne Rate) wird so auf einmal beglichen.
+- **Raketenreise** für jede Schuld (Entscheidung der Nutzerin, Variante A): Eine richtige Rakete (Spitze, Fenster, Flügel, Flamme, kein Dreieck) fliegt auf einer gestrichelten Bahn vom Start zum Ringplaneten „schuldenfrei“, leuchtend wie die Planetengläser, mit Sternen auf der Strecke. Fortschritt = bezahlt ÷ **Startbetrag** in Prozent, am Ziel das voraussichtliche Datum. Ohne Startbetrag gilt der Rest beim Anlegen als Start.
+- Daten dafür (Ergänzung, Migration nötig): Schuld `start` (Startbetrag) und `sonderzahlungen: [{id, datum, betrag, von}]`; Fixkosten `ziel: {typ: 'topf'|'schuld', id}` und `verlauf: [{ab: 'JJJJ-MM', betrag}]`; Umbuchung `von`, `nach` (`'giro'` oder Topf-id); Buchung `ausTopf` (Topf-id).
+- Startwerte der Nutzerin stehen nicht hier, sondern in ihrer privaten Finanzen-Datei.
+
 Daten (`finanzen`, schemaVersion 1): `{ einkommen: [{id, monat, art: 'pauschale'|'rest'|'sonstig', betrag, text}], fixkosten: [{id, name, betrag, tag, kategorie, ab, bis}], budgets: {kategorie: betrag}, buchungen: [{id, datum, betrag, text, kategorie, art: 'ausgabe'|'einnahme'|'umbuchung', spontan, fix}], toepfe: [{id, name, stand, ziel, glas, stichtag, notiz, tabu}], schulden: [{id, name, rest, stichmonat, rate, ab, tag}], hinweise: [{id, text}] }`
 
 ### 7.9 Lernen (zurückgestellt)
@@ -515,17 +534,20 @@ Reihenfolge (Stand 0.14): Profil, Sicherung, „So viel steckt in Orbit“, „�
 | 6 | Körper & Fortschritt (fertig ab 0.13) |
 | 7 | Alltagsmodule: Zeiterfassung mit Überstunden- und Urlaubskonto, Medikamente, Vorrat, Einkaufsliste, Fristen, Dokumente, Kalender, Finanzen |
 | 8 | Lernen, nur falls die Ausbildung kommt (zurückgestellt, siehe 7.9) |
-| später | Polnisch A2 bis C2, weitere Sprachen, Kurzbefehle für Health und Kalender, eventuell echte iPhone-App |
+| 9 | Umzug auf Swift: zuerst eine Mini-Test-App (Health lesen), dann Modul für Modul, dann Datenimport; Apple Watch danach (siehe 3 und `UEBERGABE.md`) |
+| später | Polnisch A2 bis C2, weitere Sprachen |
 
 ## 11. Offene Entscheidungen
 
 - **Erinnerungen:** wie zuverlässig Benachrichtigungen werden müssen, oder ob die iOS-Erinnerungen-App reicht.
 - **Reisetermin Polen**, um die A1-Lektionen passend zu takten.
-- **Sollarbeitszeit und Urlaubsanspruch** für die Zeiterfassung (wird in den Einstellungen eingetragen).
+- **Resturlaub ins neue Jahr übertragen?** Bis zur Klärung beginnt jedes Jahr mit dem vollen Anspruch (7.2).
+- **Polnisch im Stummmodus:** Ob der Medien-Weg der Web-App hilft, ist auf dem iPhone noch nicht bestätigt. In der Swift-App wird es über die Audio-Einstellung gelöst.
+- **Xcode-Version:** Xcode 26 unterstützt iOS 27 offiziell nicht. Erst testen, ob die Mini-Test-App startet, sonst Xcode 27.2 oder 26.6 (siehe `UEBERGABE.md`).
 
 ## 12. Arbeitsweise mit KI (Claude Code oder Codex)
 
-1. Vor jeder Aufgabe diese Spec lesen.
+1. Vor jeder Aufgabe diese Spec lesen, beim Umzug auf Swift zusätzlich `UEBERGABE.md`.
 2. Neue Wünsche oder Änderungen zuerst hier eintragen, dann umsetzen. Die Versionsnummer oben wird erhöht.
 3. In kleinen Schritten arbeiten: ein Modul oder eine Funktion pro Schritt.
 4. Jeden Schritt in einfachem Deutsch erklären: was wurde gemacht, warum, und wie man es ausprobiert. Die Nutzerin programmiert nicht selbst und will verstehen, was passiert.
